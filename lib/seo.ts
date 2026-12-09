@@ -1,0 +1,115 @@
+import type { Metadata } from "next";
+import { PRODUCTS, type ProductItem } from "@/data/fenestration";
+
+export const SITE_URL = "https://glazmarkfenestration.com";
+
+export const LOCAL_BUSINESS_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Glazmark Fenestration",
+  slogan: "From Exterior Envelope to Interior Elegance.",
+  telephone: ["+91-8983631496", "+91-9423388755"],
+  email: "glazmark.fenes@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "7, Akash Appt-1, Near Kamal Nagar, Kamatwade",
+    addressLocality: "Nashik",
+    addressRegion: "Maharashtra",
+    postalCode: "422008",
+    addressCountry: "IN",
+  },
+};
+
+export function getRelatedProducts(currentId: string, count = 4): ProductItem[] {
+  const index = PRODUCTS.findIndex((item) => item.id === currentId);
+  if (index === -1) return PRODUCTS.slice(0, count);
+
+  return Array.from({ length: count }, (_, offset) => {
+    return PRODUCTS[(index + 1 + offset) % PRODUCTS.length];
+  });
+}
+
+export function buildProductMetadata(
+  product: ProductItem,
+  options?: { indexable?: boolean }
+): Metadata {
+  const indexable = options?.indexable ?? true;
+
+  return {
+    title: product.metaTitle,
+    description: product.metaDescription,
+    alternates: {
+      canonical: `/${product.slug}`,
+    },
+    ...(indexable ? {} : { robots: { index: false, follow: true } }),
+    openGraph: {
+      title: product.metaTitle,
+      description: product.metaDescription,
+      url: `/${product.slug}`,
+      siteName: "Glazmark Fenestration",
+      locale: "en_IN",
+      type: "website",
+      images: [
+        {
+          url: product.image,
+          alt: product.imageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: product.metaTitle,
+      description: product.metaDescription,
+      images: [product.image],
+    },
+  };
+}
+
+export function buildProductSchemas(product: ProductItem) {
+  const service = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: product.title,
+    description: product.metaDescription,
+    areaServed: "Nashik, Maharashtra",
+    provider: {
+      "@type": "LocalBusiness",
+      name: "Glazmark Fenestration",
+    },
+  };
+
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: product.faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Products",
+        item: `${SITE_URL}/products`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: product.title,
+        item: `${SITE_URL}/${product.slug}`,
+      },
+    ],
+  };
+
+  return [service, faq, breadcrumb];
+}
