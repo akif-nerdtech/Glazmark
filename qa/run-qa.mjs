@@ -2,7 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 
-const BASE_URL = "http://localhost:3000";
+const BASE_URL = (process.env.BASE_URL ?? "http://localhost:3000").replace(
+  /\/+$/,
+  ""
+);
 const OUT_DIR = path.resolve("qa-screenshots");
 
 const ALL_HTML_ROUTES = [
@@ -189,19 +192,44 @@ async function run() {
 
   await deskPage.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
 
-  // Hero Carousel
-  const slide2Btn = deskPage.getByRole("tab", {
+  // Hero Carousel hover pause
+  await deskPage.locator("#home").hover();
+  const activeSlideBeforeHoverWait = await deskPage
+    .locator('#home button[aria-pressed="true"]')
+    .getAttribute("aria-label");
+  await deskPage.waitForTimeout(3800);
+  report.functionalTests.heroCarouselPausesOnHover =
+    activeSlideBeforeHoverWait ===
+    (await deskPage
+      .locator('#home button[aria-pressed="true"]')
+      .getAttribute("aria-label"));
+  await deskPage.getByRole("link", { name: "Products", exact: true }).hover();
+
+  // Hero Carousel manual selection and resumed auto-rotation
+  const slide2Btn = deskPage.getByRole("button", {
     name: "Show Premium Glass Railings",
   });
   await slide2Btn.click();
-  const slide2Selected = await slide2Btn.getAttribute("aria-selected");
-  const slide3Btn = deskPage.getByRole("tab", {
+  const slide2Selected = await slide2Btn.getAttribute("aria-pressed");
+  const slide3Btn = deskPage.getByRole("button", {
     name: "Show Slim Glass Partitions",
   });
   await slide3Btn.click();
-  const slide3Selected = await slide3Btn.getAttribute("aria-selected");
+  const slide3Selected = await slide3Btn.getAttribute("aria-pressed");
   report.functionalTests.heroCarousel =
     slide2Selected === "true" && slide3Selected === "true";
+
+  const firstSlideBtn = deskPage.getByRole("button", {
+    name: "Show Glass Facade & ACP Work",
+  });
+  const nextSlideBtn = deskPage.getByRole("button", {
+    name: "Show Wardrobe Profile Door",
+  });
+  await firstSlideBtn.click();
+  await deskPage.waitForTimeout(4500);
+  report.functionalTests.heroCarouselResumesAfterPointerSelection =
+    (await nextSlideBtn.getAttribute("aria-pressed")) === "true";
+  await deskPage.getByRole("link", { name: "Products", exact: true }).hover();
 
   // FAQ Accordion
   const faq1 = deskPage.getByRole("button", {
@@ -211,17 +239,39 @@ async function run() {
     name: "Where is Glazmark Fenestration located?",
   });
   const faq1Initial = await faq1.getAttribute("aria-expanded");
+  const faq2PanelId = await faq2.getAttribute("aria-controls");
+  const faq2Panel = deskPage.locator(`#${faq2PanelId}`);
+  const faq2PanelInitiallyHidden = !(await faq2Panel.isVisible());
   await faq2.click();
   const faq2Opened = await faq2.getAttribute("aria-expanded");
   const faq1Closed = await faq1.getAttribute("aria-expanded");
   report.functionalTests.faqAccordion =
     faq1Initial === "true" && faq2Opened === "true" && faq1Closed === "false";
+  report.functionalTests.faqPanelControls =
+    Boolean(faq2PanelId) &&
+    (await faq2Panel.count()) === 1 &&
+    faq2PanelInitiallyHidden &&
+    (await faq2Panel.isVisible());
 
-  // Enquiry Modal: open, invalid validation, Escape dismissal, valid submission
+  // Enquiry modal: validation, focus handling, dismissal, and unsent notice
   await deskPage.getByRole("button", { name: "Get a Quote" }).click();
-  const modalVisible = await deskPage
+  const modalDialog = deskPage.getByRole("dialog");
+  const modalVisible = await modalDialog.isVisible();
+  const modalFocusEntered = await deskPage.evaluate(() => {
+    const dialog = document.querySelector('[role="dialog"]');
+    return dialog?.contains(document.activeElement) ?? false;
+  });
+  await deskPage.keyboard.press("Shift+Tab");
+  const shiftTabWrapped = await deskPage
     .getByRole("dialog")
-    .isVisible();
+    .getByRole("button", { name: "Submit Request" })
+    .evaluate((element) => document.activeElement === element);
+  await deskPage.keyboard.press("Tab");
+  const tabWrapped = await deskPage
+    .getByRole("dialog")
+    .getByRole("button", { name: "Close consultation modal" })
+    .evaluate((element) => document.activeElement === element);
+
   await deskPage.locator("#quote-name").fill("   ");
   await deskPage.locator("#quote-phone").fill("123");
   await deskPage.getByRole("button", { name: "Submit Request" }).click();
@@ -230,39 +280,57 @@ async function run() {
     .getByRole("alert")
     .textContent();
 
+  await deskPage.locator("#quote-location").fill("Pune");
+  await deskPage.locator("#quote-solution").selectOption("Invisible Grills");
   await deskPage.keyboard.press("Escape");
   const modalClosedByEscape = !(await deskPage
     .getByRole("dialog")
     .isVisible());
+  const modalFocusRestored = await deskPage
+    .getByRole("button", { name: "Get a Quote" })
+    .evaluate((element) => document.activeElement === element);
 
-  // Reopen and submit valid quote
+  // Reopen and verify that no enquiry is falsely reported as sent.
   await deskPage.getByRole("button", { name: "Get a Quote" }).click();
+  const locationReset = await deskPage.locator("#quote-location").inputValue();
+  const solutionReset = await deskPage.locator("#quote-solution").inputValue();
   await deskPage.locator("#quote-name").fill("Rajesh Kulkarni");
   await deskPage.locator("#quote-phone").fill("+91 98230 11223");
   await deskPage.getByRole("button", { name: "Submit Request" }).click();
-  const modalThankYou = await deskPage
+  const modalSubmissionNotice = await deskPage
     .getByRole("dialog")
-    .getByRole("heading", { name: "Thank you!" })
-    .isVisible();
+    .getByRole("status")
+    .textContent();
   await deskPage.screenshot({
-    path: path.join(OUT_DIR, "1440px", "modal-thank-you.png"),
+    path: path.join(OUT_DIR, "1440px", "modal-submission-notice.png"),
   });
-  await deskPage
-    .getByRole("dialog")
-    .getByRole("button", { name: "Close" })
-    .click();
 
   report.functionalTests.enquiryModal = {
     opened: modalVisible,
     validationBlocked: Boolean(modalValidationAlert),
     validationText: modalValidationAlert,
+    focusEntered: modalFocusEntered,
+    focusTrapWraps: shiftTabWrapped && tabWrapped,
     escapeClosed: modalClosedByEscape,
-    thankYouShown: modalThankYou,
+    focusRestored: modalFocusRestored,
+    fieldsResetOnClose:
+      locationReset === "Nashik" && solutionReset === "General Consultation",
+    submissionNotSent:
+      modalSubmissionNotice?.includes("Your details have not been sent") ??
+      false,
   };
+  await deskPage
+    .getByRole("dialog")
+    .getByRole("button", { name: "Cancel" })
+    .click();
 
   // Desktop Navbar navigation + Product detail link
   await deskPage.getByRole("link", { name: "Products", exact: true }).click();
   await deskPage.waitForURL("**/products");
+  const productsNavCurrent =
+    (await deskPage
+      .getByRole("link", { name: "Products", exact: true })
+      .getAttribute("aria-current")) === "page";
   await deskPage
     .getByRole("link", { name: "View details" })
     .first()
@@ -270,11 +338,20 @@ async function run() {
   await deskPage.waitForURL("**/glass-facade-acp-work-nashik");
   await deskPage.getByRole("link", { name: "About Us" }).click();
   await deskPage.waitForURL("**/about");
+  const aboutNavCurrent =
+    (await deskPage
+      .getByRole("link", { name: "About Us", exact: true })
+      .getAttribute("aria-current")) === "page";
   await deskPage.getByRole("link", { name: "Contact", exact: true }).click();
   await deskPage.waitForURL("**/contact");
-  report.functionalTests.desktopNavigation = true;
+  const contactNavCurrent =
+    (await deskPage
+      .getByRole("link", { name: "Contact", exact: true })
+      .getAttribute("aria-current")) === "page";
+  report.functionalTests.desktopNavigation =
+    productsNavCurrent && aboutNavCurrent && contactNavCurrent;
 
-  // Contact form validation + valid submission
+  // Contact form validation + unsent notice
   await deskPage.locator("#contact-name").fill("  ");
   await deskPage.locator("#contact-phone").fill("1234");
   await deskPage.getByRole("button", { name: "Submit Enquiry" }).click();
@@ -290,23 +367,50 @@ async function run() {
     .selectOption("Premium Glass Railings");
   await deskPage.locator("#contact-details").fill("Balcony railing 45 rft");
   await deskPage.getByRole("button", { name: "Submit Enquiry" }).click();
-  const contactThankYou = await deskPage
-    .getByRole("heading", { name: "Thank you!" })
-    .isVisible();
-  await deskPage.getByRole("button", { name: "Close" }).click();
-  const contactResetVisible = await deskPage
-    .getByRole("button", { name: "Submit Enquiry" })
-    .isVisible();
+  const contactSubmissionNotice = await deskPage
+    .locator("form")
+    .getByRole("status")
+    .textContent();
 
   report.functionalTests.contactForm = {
     validationBlocked: Boolean(contactValidationAlert),
     validationText: contactValidationAlert,
-    thankYouShown: contactThankYou,
-    resetOnClose: contactResetVisible,
+    submissionNotSent:
+      contactSubmissionNotice?.includes("Your details have not been sent") ??
+      false,
   };
 
   detachDesk();
   await deskCtx.close();
+
+  // Reduced-motion preference should disable automatic slide changes.
+  const reducedMotionCtx = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: "reduce",
+  });
+  const reducedMotionPage = await reducedMotionCtx.newPage();
+  await reducedMotionPage.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
+  const reducedMotionSlide = reducedMotionPage.getByRole("button", {
+    name: "Show Glass Facade & ACP Work",
+  });
+  const initialReducedMotionSlide =
+    await reducedMotionSlide.getAttribute("aria-pressed");
+  const indicatorTransitionDuration = await reducedMotionSlide.evaluate(
+    (element) => getComputedStyle(element).transitionDuration
+  );
+  const reducedMotionScrollBehavior = await reducedMotionPage.evaluate(
+    () => getComputedStyle(document.documentElement).scrollBehavior
+  );
+  await reducedMotionPage.waitForTimeout(3800);
+  report.functionalTests.heroCarouselRespectsReducedMotion =
+    initialReducedMotionSlide === "true" &&
+    (await reducedMotionSlide.getAttribute("aria-pressed")) === "true";
+  report.functionalTests.reducedMotionAnimationsDisabled =
+    indicatorTransitionDuration.split(",").every((duration) => {
+      return Number.parseFloat(duration) === 0;
+    }) &&
+    reducedMotionScrollBehavior === "auto";
+  await reducedMotionCtx.close();
 
   // 3b. Mobile Navigation Test (375px)
   const mobCtx = await browser.newContext({
@@ -317,8 +421,24 @@ async function run() {
   await mobPage.goto(`${BASE_URL}/`, { waitUntil: "networkidle" });
 
   const openMenuBtn = mobPage.getByRole("button", { name: "Open menu" });
+  const mobileNavControlExists =
+    (await mobPage.locator("#mobile-navigation").count()) === 1;
+  const mobileNavInitiallyHidden = !(
+    await mobPage.locator("#mobile-navigation").isVisible()
+  );
+  const mobileNavInitiallyCollapsed =
+    (await openMenuBtn.getAttribute("aria-expanded")) === "false";
   await openMenuBtn.click();
   const mobileNavVisible = await mobPage.locator("#mobile-navigation").isVisible();
+  const mobileHomeCurrent =
+    (await mobPage
+      .locator("#mobile-navigation")
+      .getByRole("link", { name: "Home", exact: true })
+      .getAttribute("aria-current")) === "page";
+  const mobileNavExpanded =
+    (await mobPage
+      .getByRole("button", { name: "Close menu" })
+      .getAttribute("aria-expanded")) === "true";
   await mobPage.screenshot({
     path: path.join(OUT_DIR, "375px", "mobile-menu-open.png"),
   });
@@ -328,7 +448,12 @@ async function run() {
     .isVisible());
 
   report.functionalTests.mobileNavigation = {
+    controlsExist: mobileNavControlExists,
+    initiallyHidden: mobileNavInitiallyHidden,
+    initiallyCollapsed: mobileNavInitiallyCollapsed,
+    currentPageMarked: mobileHomeCurrent,
     opened: mobileNavVisible,
+    expanded: mobileNavExpanded,
     closed: mobileNavClosed,
   };
   detachMob();
@@ -338,7 +463,48 @@ async function run() {
 
   const reportPath = path.join(OUT_DIR, "qa-report.json");
   fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
-  console.log(`QA complete. Report written to ${reportPath}`);
+
+  const routeFailures = report.routesAudit.filter((route) => {
+    return (
+      route.status !== 200 ||
+      route.desktop1440.overflow ||
+      route.desktop1440.brokenImgs.length > 0 ||
+      route.mobile375.overflow
+    );
+  });
+  const screenshotOverflows = report.viewportScreenshots.filter(
+    (screenshot) => screenshot.overflow
+  );
+  const functionalFailures = Object.entries(report.functionalTests).filter(
+    ([, result]) => {
+      if (typeof result === "boolean") return !result;
+      return Object.values(result).some((value) => value === false);
+    }
+  );
+  const failures = [
+    ...(routeFailures.length ? [`${routeFailures.length} route audit(s)`] : []),
+    ...(screenshotOverflows.length
+      ? [`${screenshotOverflows.length} viewport overflow(s)`]
+      : []),
+    ...(report.consoleErrors.length
+      ? [`${report.consoleErrors.length} console error(s)`]
+      : []),
+    ...(report.pageErrors.length
+      ? [`${report.pageErrors.length} page error(s)`]
+      : []),
+    ...(report.failedRequests.length
+      ? [`${report.failedRequests.length} failed request(s)`]
+      : []),
+    ...functionalFailures.map(([name]) => `functional check: ${name}`),
+  ];
+
+  if (failures.length > 0) {
+    console.error(`QA failed: ${failures.join(", ")}.`);
+    console.error(`Report written to ${reportPath}`);
+    process.exitCode = 1;
+  } else {
+    console.log(`QA passed. Report written to ${reportPath}`);
+  }
 }
 
 run().catch((err) => {

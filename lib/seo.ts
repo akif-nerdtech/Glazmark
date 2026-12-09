@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
 import { PRODUCTS, type ProductItem } from "@/data/fenestration";
+import { BUSINESS_INFO, BUSINESS_STREET_ADDRESS } from "@/data/business";
 
 export const SITE_URL = "https://glazmarkfenestration.com";
 
 export const LOCAL_BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: "Glazmark Fenestration",
-  slogan: "From Exterior Envelope to Interior Elegance.",
-  telephone: ["+91-8983631496", "+91-9423388755"],
-  email: "glazmark.fenes@gmail.com",
+  name: BUSINESS_INFO.name,
+  slogan: BUSINESS_INFO.slogan,
+  telephone: BUSINESS_INFO.phones.map((phone) => phone.schemaTelephone),
+  email: BUSINESS_INFO.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "7, Akash Appt-1, Near Kamal Nagar, Kamatwade",
-    addressLocality: "Nashik",
-    addressRegion: "Maharashtra",
-    postalCode: "422008",
-    addressCountry: "IN",
+    streetAddress: BUSINESS_STREET_ADDRESS,
+    addressLocality: BUSINESS_INFO.address.locality,
+    addressRegion: BUSINESS_INFO.address.region,
+    postalCode: BUSINESS_INFO.address.postalCode,
+    addressCountry: BUSINESS_INFO.address.country,
   },
 };
 
@@ -74,7 +75,7 @@ export function buildProductSchemas(product: ProductItem) {
     areaServed: "Nashik, Maharashtra",
     provider: {
       "@type": "LocalBusiness",
-      name: "Glazmark Fenestration",
+      name: BUSINESS_INFO.name,
     },
   };
 

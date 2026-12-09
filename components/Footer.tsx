@@ -3,6 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PRODUCTS } from "@/data/fenestration";
+import {
+  BUSINESS_INFO,
+  BUSINESS_PHONE_SUMMARY,
+  BUSINESS_STREET_ADDRESS,
+} from "@/data/business";
 
 interface FooterProps {
   onOpenQuote: (topic?: string) => void;
@@ -14,7 +19,7 @@ interface FooterProps {
 export default function Footer({
   onOpenQuote,
   ctaHeading = "Planning a new project? Let us work together.",
-  ctaSubtitle = "Call +91 89836 31496 or +91 94233 88755",
+  ctaSubtitle = `Call ${BUSINESS_PHONE_SUMMARY}`,
   showCtaBand = true,
 }: FooterProps) {
   return (
@@ -44,14 +49,13 @@ export default function Footer({
           <div className="md:col-span-5 space-y-4">
             <Image
               src="/images/glazmark-logo-footer.png"
-              alt="Glazmark Fenestration"
+              alt={BUSINESS_INFO.name}
               width={902}
               height={210}
-              loading="eager"
               className="h-11 sm:h-12 w-auto object-contain"
             />
             <p className="text-sm leading-relaxed text-slate-300 max-w-xs">
-              From Exterior Envelope to Interior Elegance.
+              {BUSINESS_INFO.slogan}
             </p>
           </div>
 
@@ -74,34 +78,29 @@ export default function Footer({
           <div className="md:col-span-4 space-y-3">
             <h3 className="text-xs font-semibold text-white">Contact</h3>
             <ul className="space-y-1.5 text-xs text-slate-300">
+              {BUSINESS_INFO.phones.map((phone) => (
+                <li key={phone.href}>
+                  <a
+                    href={phone.href}
+                    className="hover:text-[#00A88F] transition-colors"
+                  >
+                    {phone.display}
+                  </a>
+                </li>
+              ))}
               <li>
                 <a
-                  href="tel:+918983631496"
+                  href={`mailto:${BUSINESS_INFO.email}`}
                   className="hover:text-[#00A88F] transition-colors"
                 >
-                  +91 89836 31496
-                </a>
-              </li>
-              <li>
-                <a
-                  href="tel:+919423388755"
-                  className="hover:text-[#00A88F] transition-colors"
-                >
-                  +91 94233 88755
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:glazmark.fenes@gmail.com"
-                  className="hover:text-[#00A88F] transition-colors"
-                >
-                  glazmark.fenes@gmail.com
+                  {BUSINESS_INFO.email}
                 </a>
               </li>
               <li className="pt-1 leading-relaxed text-slate-300">
-                7, Akash Appt-1, Near Kamal Nagar, Kamatwade, Nashik
+                {BUSINESS_STREET_ADDRESS},{" "}
+                {BUSINESS_INFO.address.locality}
                 <br />
-                422008
+                {BUSINESS_INFO.address.postalCode}
               </li>
             </ul>
           </div>

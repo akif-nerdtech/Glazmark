@@ -1,6 +1,7 @@
 "use client";
 
 import { PRODUCTS } from "@/data/fenestration";
+import { BUSINESS_PHONE_SUMMARY } from "@/data/business";
 import { useQuoteModal } from "@/hooks/useQuoteModal";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -61,7 +62,7 @@ export default function ProductsPageClient() {
       <Footer
         onOpenQuote={openQuote}
         ctaHeading="Not sure which solution fits your site?"
-        ctaSubtitle="Call +91 89836 31496 or +91 94233 88755"
+        ctaSubtitle={`Call ${BUSINESS_PHONE_SUMMARY}`}
       />
 
       <ConsultationModal

@@ -43,9 +43,9 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "facade",
     eyebrow: "GLAZMARK FENESTRATION · NASHIK",
-    heading: "Glass Facade, Railing & Partition Solutions in Nashik",
+    heading: "A considered exterior, in glass and ACP.",
     description:
-      "From Exterior Envelope to Interior Elegance. Precision solutions for residential and commercial projects.",
+      "Facade glazing and ACP cladding planned around your building and site requirements.",
     primaryCta: "Get Consultation",
     secondaryCta: "Explore Products",
     label: "Glass Facade & ACP Work",
@@ -56,9 +56,9 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "wardrobe",
     eyebrow: "GLAZMARK FENESTRATION · NASHIK",
-    heading: "Glass Facade, Railing & Partition Solutions in Nashik",
+    heading: "Wardrobe doors made to suit your space.",
     description:
-      "From Exterior Envelope to Interior Elegance. Precision solutions for residential and commercial projects.",
+      "Slim aluminium profiles with glass or panel inserts, sized for your wardrobe opening.",
     primaryCta: "Get Consultation",
     secondaryCta: "Explore Products",
     label: "Wardrobe Profile Door",
@@ -69,9 +69,9 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "partition",
     eyebrow: "GLAZMARK FENESTRATION · NASHIK",
-    heading: "Glass Facade, Railing & Partition Solutions in Nashik",
+    heading: "Separate a room without losing the light.",
     description:
-      "From Exterior Envelope to Interior Elegance. Precision solutions for residential and commercial projects.",
+      "Slim glass partitions for offices and homes, with layouts to suit the space.",
     primaryCta: "Get Consultation",
     secondaryCta: "Explore Products",
     label: "Slim Glass Partitions",
@@ -82,9 +82,9 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "railing",
     eyebrow: "GLAZMARK FENESTRATION · NASHIK",
-    heading: "Glass Facade, Railing & Partition Solutions in Nashik",
+    heading: "A clear edge for balconies and terraces.",
     description:
-      "From Exterior Envelope to Interior Elegance. Precision solutions for residential and commercial projects.",
+      "Glass railing options planned around your setting, fixing type and project needs.",
     primaryCta: "Get Consultation",
     secondaryCta: "Explore Products",
     label: "Premium Glass Railings",
@@ -95,9 +95,9 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "shower",
     eyebrow: "GLAZMARK FENESTRATION · NASHIK",
-    heading: "Glass Facade, Railing & Partition Solutions in Nashik",
+    heading: "A shower enclosure that fits your bathroom.",
     description:
-      "From Exterior Envelope to Interior Elegance. Precision solutions for residential and commercial projects.",
+      "Choose a straight, corner or L-shaped cubicle to make better use of the available space.",
     primaryCta: "Get Consultation",
     secondaryCta: "Explore Products",
     label: "Bathroom Shower Cubicles",
@@ -108,9 +108,9 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "mesh",
     eyebrow: "GLAZMARK FENESTRATION · NASHIK",
-    heading: "Glass Facade, Railing & Partition Solutions in Nashik",
+    heading: "Fresh air, with a finer barrier.",
     description:
-      "From Exterior Envelope to Interior Elegance. Precision solutions for residential and commercial projects.",
+      "Pleated mesh keeps insects out and folds neatly aside when you want the opening clear.",
     primaryCta: "Get Consultation",
     secondaryCta: "Explore Products",
     label: "Pleated Mosquito Mesh",
@@ -121,9 +121,9 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "grill",
     eyebrow: "GLAZMARK FENESTRATION · NASHIK",
-    heading: "Glass Facade, Railing & Partition Solutions in Nashik",
+    heading: "A low-profile barrier for open views.",
     description:
-      "From Exterior Envelope to Interior Elegance. Precision solutions for residential and commercial projects.",
+      "Stainless steel invisible grills add a discreet barrier to balconies and windows.",
     primaryCta: "Get Consultation",
     secondaryCta: "Explore Products",
     label: "Invisible Grills",

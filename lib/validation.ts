@@ -5,7 +5,7 @@ export function validateEnquiry(name: string, phone: string): string | null {
 
   const digits = phone.replace(/\D/g, "");
   if (digits.length < 10 || digits.length > 13) {
-    return "Please enter a valid 10-digit mobile or phone number.";
+    return "Please enter a valid phone number with 10 to 13 digits.";
   }
 
   return null;

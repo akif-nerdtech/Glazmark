@@ -24,6 +24,10 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
   const handleLinkClick = () => {
     setMobileOpen(false);
   };
+  const isProductRoute =
+    pathname.startsWith("/products") ||
+    PRODUCTS.some((product) => pathname === `/${product.slug}`);
+  const activeHref = isProductRoute ? "/products" : pathname;
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-[#E4E7EC]">
@@ -38,7 +42,6 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
             alt="Glazmark Fenestration"
             width={902}
             height={210}
-            preload
             className="h-8 sm:h-10 w-auto object-contain"
           />
         </Link>
@@ -48,18 +51,12 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
           className="hidden md:flex items-center gap-9"
         >
           {NAV_LINKS.map((link) => {
-            const isProductRoute =
-              pathname.startsWith("/products") ||
-              PRODUCTS.some((p) => pathname === `/${p.slug}`);
-            const isActive =
-              (link.href === "/" && pathname === "/") ||
-              (link.href === "/products" && isProductRoute) ||
-              (link.href === "/about" && pathname === "/about") ||
-              (link.href === "/contact" && pathname === "/contact");
+            const isActive = activeHref === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActive ? "page" : undefined}
                 className={`text-sm font-medium transition-colors ${
                   isActive
                     ? "text-[#062653] font-semibold"
@@ -124,37 +121,37 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
         </button>
       </div>
 
-      {mobileOpen && (
-        <div
-          id="mobile-navigation"
-          className="md:hidden bg-white border-t border-[#E4E7EC] px-4 py-4 space-y-3 shadow-md"
-        >
-          <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={handleLinkClick}
-                className="px-3 py-2.5 rounded-md text-sm font-medium text-[#062653] hover:bg-[#F4F6F8] hover:text-[#00A88F] transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="pt-2 border-t border-[#E4E7EC]">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenQuote("General Consultation");
-              }}
-              className="w-full bg-[#00A88F] hover:bg-[#008f79] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer"
+      <div
+        id="mobile-navigation"
+        hidden={!mobileOpen}
+        className="md:hidden bg-white border-t border-[#E4E7EC] px-4 py-4 space-y-3 shadow-md"
+      >
+        <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={handleLinkClick}
+              aria-current={activeHref === link.href ? "page" : undefined}
+              className="px-3 py-2.5 rounded-md text-sm font-medium text-[#062653] hover:bg-[#F4F6F8] hover:text-[#00A88F] transition-colors"
             >
-              Get a Quote
-            </button>
-          </div>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="pt-2 border-t border-[#E4E7EC]">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onOpenQuote("General Consultation");
+            }}
+            className="w-full bg-[#00A88F] hover:bg-[#008f79] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer"
+          >
+            Get a Quote
+          </button>
         </div>
-      )}
+      </div>
     </header>
   );
 }

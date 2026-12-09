@@ -20,10 +20,10 @@ The site showcases seven residential and commercial fenestration product lines a
 
 ## Features
 
-- **Interactive Hero Carousel**: Multi-slide architectural showcase (`Glass Facade & ACP Work`, `Premium Glass Railings`, `Slim Glass Partitions`) with manual tab indicators and hover-pausable auto-rotation.
+- **Interactive Hero Carousel**: Seven product-focused slides with distinct headlines and descriptions, manual controls, auto-rotation that pauses on hover or keyboard focus and resumes after pointer selection, and support for reduced-motion preferences.
 - **Product Catalog & Detail Pages**: 7 product offerings with dedicated SEO URLs, technical feature highlights, application pills, specification tables, related products, and per-product FAQs.
 - **Accessible FAQ Accordions**: Keyboard-accessible expandable sections on both the Home and Product Detail pages.
-- **Consultation & Contact Forms**: Consultation modal (`Get a Quote` / `Get Consultation` / `Send an Enquiry` with `Escape` key dismissal) and `/contact` enquiry form with shared client-side name/phone validation and `"Thank you!"` confirmation state.
+- **Consultation & Contact Forms**: Consultation modal (`Get a Quote` / `Get Consultation` / `Send an Enquiry` with `Escape` key dismissal) and `/contact` enquiry form with shared client-side name/phone validation. Both forms clearly state that enquiries are not sent until a backend is connected.
 - **Responsive Navigation**: Sticky desktop header and collapsible mobile menu drawer (`md:hidden`).
 - **Security Headers & Image Optimization**: Custom HTTP security headers (`nosniff`, `SAMEORIGIN`, `strict-origin-when-cross-origin`, `Permissions-Policy`), `poweredByHeader: false`, and AVIF/WebP image optimization via `next/image`.
 
@@ -35,7 +35,7 @@ The site showcases seven residential and commercial fenestration product lines a
 - **UI Library**: React `19.3.1`
 - **Language**: TypeScript (`^5`)
 - **Styling**: Tailwind CSS `4.3.3` (`@tailwindcss/turbopack`)
-- **Fonts**: `Geist` and `Geist_Mono` via `next/font/google`
+- **Font**: `Geist` via `next/font/google`
 - **Linting & QA**: ESLint (`^10`, `eslint-config-next`), Playwright (`1.65.2`)
 
 ---
@@ -99,6 +99,7 @@ Glazmark/
 │   ├── ProductsPageClient.tsx
 │   └── Sections.tsx
 ├── data/
+│   ├── business.ts              # Shared Glazmark contact and address details
 │   └── fenestration.ts           # Product catalog, hero slides, FAQs, process steps
 ├── hooks/
 │   └── useQuoteModal.ts          # Shared consultation modal state hook
@@ -154,19 +155,19 @@ Glazmark/
    npm run build
    ```
 
-2. Run the Playwright Chromium QA suite (install Chromium once with `npx playwright install chromium`, ensure `npm run dev` is running at `http://localhost:3000`):
+2. Run the Playwright Chromium QA suite (install Chromium once with `npx playwright install chromium`, ensure the app is running at `http://localhost:3000`):
 
    ```bash
    node qa/run-qa.mjs
    ```
 
-   Screenshots and `qa-report.json` are generated inside `qa-screenshots/` (excluded from Git via `.gitignore`).
+   Set `BASE_URL` to target a different local app URL. Screenshots and `qa-report.json` are generated inside `qa-screenshots/` (excluded from Git via `.gitignore`).
 
 ---
 
 ## Known Limitations
 
-- **Contact & Enquiry Forms**: Both the `/contact` page form and the Consultation Modal currently perform client-side validation and display a `"Thank you!"` confirmation state only. **No backend email delivery or CRM integration is connected yet.** Connecting a Next.js Route Handler (e.g., Resend or SMTP/Nodemailer) or a form webhook is required before production lead capture.
+- **Contact & Enquiry Forms**: Both forms currently validate input in the browser but do not send or store enquiries. After valid input, they explain that the details were not sent and provide the business phone and email. Connect a backend email service or form provider before relying on the forms for production lead capture.
 
 ---
 

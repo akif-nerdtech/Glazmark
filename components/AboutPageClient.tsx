@@ -5,6 +5,12 @@ import { useQuoteModal } from "@/hooks/useQuoteModal";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ConsultationModal } from "@/components/Modals";
+import {
+  BUSINESS_ADDRESS,
+  BUSINESS_INFO,
+  BUSINESS_PHONE_SUMMARY,
+} from "@/data/business";
+import { PRODUCTS } from "@/data/fenestration";
 
 const APPROACH_ITEMS = [
   {
@@ -22,19 +28,21 @@ const APPROACH_ITEMS = [
 ];
 
 const COMPANY_ROWS = [
-  { label: "Business name", value: "Glazmark Fenestration" },
+  { label: "Business name", value: BUSINESS_INFO.name },
   { label: "Founder", value: "Pankaj D. Thorat" },
   {
     label: "Address",
-    value: "7, Akash Appt-1, Near Kamal Nagar, Kamatwade, Nashik 422008",
+    value: BUSINESS_ADDRESS,
   },
   {
     label: "Products",
-    value:
-      "Glass Facade & ACP Work, Wardrobe Profile Door, Slim Glass Partitions, Premium Glass Railings, Bathroom Shower Cubicles, Pleated Mosquito Mesh, Invisible Grills",
+    value: PRODUCTS.map((product) => product.title).join(", "),
   },
-  { label: "Phone", value: "+91 89836 31496, +91 94233 88755" },
-  { label: "Email", value: "glazmark.fenes@gmail.com" },
+  {
+    label: "Phone",
+    value: BUSINESS_INFO.phones.map((phone) => phone.display).join(", "),
+  },
+  { label: "Email", value: BUSINESS_INFO.email },
 ];
 
 export default function AboutPageClient() {
@@ -152,7 +160,7 @@ export default function AboutPageClient() {
       <Footer
         onOpenQuote={openQuote}
         ctaHeading="Looking forward to working together"
-        ctaSubtitle="Call +91 89836 31496 or +91 94233 88755"
+        ctaSubtitle={`Call ${BUSINESS_PHONE_SUMMARY}`}
       />
 
       <ConsultationModal

@@ -14,14 +14,14 @@ export default function ProductCard({
   const Heading = headingLevel;
 
   return (
-    <article className="group bg-white rounded-lg overflow-hidden border border-[#E4E7EC] shadow-[0_2px_10px_rgba(16,24,40,0.04)] hover:shadow-[0_10px_24px_rgba(6,38,83,0.12)] transition-all duration-300 flex flex-col">
+    <article className="group bg-white rounded-lg overflow-hidden border border-[#E4E7EC] shadow-[0_2px_10px_rgba(16,24,40,0.04)] hover:shadow-[0_10px_24px_rgba(6,38,83,0.12)] motion-safe:transition-all motion-safe:duration-300 flex flex-col">
       <div className="relative h-36 sm:h-40 w-full overflow-hidden bg-slate-200">
         <Image
           src={product.image}
           alt={product.imageAlt}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 270px"
-          className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+          className="object-cover object-center motion-safe:group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-300"
         />
       </div>
 

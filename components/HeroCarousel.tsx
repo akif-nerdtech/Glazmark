@@ -14,13 +14,41 @@ export default function HeroCarousel({
   onExplore,
 }: HeroCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
+  const [autoPlayAfterPointerSelection, setAutoPlayAfterPointerSelection] =
+    useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+    const updatePreference = () =>
+      setPrefersReducedMotion(motionPreference.matches);
+
+    updatePreference();
+    motionPreference.addEventListener("change", updatePreference);
+    return () =>
+      motionPreference.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    const shouldPause =
+      !autoPlayAfterPointerSelection && (isHovered || hasFocus);
+    if (shouldPause || prefersReducedMotion) return;
+
     const timer = setTimeout(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 3500);
     return () => clearTimeout(timer);
-  }, [activeIndex]);
+  }, [
+    activeIndex,
+    autoPlayAfterPointerSelection,
+    hasFocus,
+    isHovered,
+    prefersReducedMotion,
+  ]);
 
   const activeSlide = HERO_SLIDES[activeIndex];
 
@@ -28,17 +56,33 @@ export default function HeroCarousel({
     <section
       id="home"
       aria-label="Glazmark Fenestration Featured Solutions"
+      onPointerEnter={() => setIsHovered(true)}
+      onPointerLeave={() => setIsHovered(false)}
+      onFocusCapture={() => {
+        setHasFocus(true);
+        setAutoPlayAfterPointerSelection(false);
+      }}
+      onKeyDownCapture={() => setAutoPlayAfterPointerSelection(false)}
+      onBlurCapture={(event) => {
+        if (
+          !(event.relatedTarget instanceof Node) ||
+          !event.currentTarget.contains(event.relatedTarget)
+        ) {
+          setHasFocus(false);
+        }
+      }}
       className="relative w-full min-h-[420px] sm:min-h-[470px] lg:min-h-[510px] overflow-hidden flex items-center bg-[#062653]"
     >
       {HERO_SLIDES.map((slide, idx) => (
         <Image
           key={slide.id}
           src={slide.image}
-          alt={slide.imageAlt}
+          alt={idx === activeIndex ? slide.imageAlt : ""}
+          aria-hidden={idx !== activeIndex}
           fill
           sizes="100vw"
           preload={idx === 0}
-          className={`object-cover object-center transition-all duration-1000 ease-in-out ${
+          className={`object-cover object-center motion-safe:transition-all motion-safe:duration-1000 motion-safe:ease-in-out ${
             idx === activeIndex
               ? "opacity-100 scale-100"
               : "opacity-0 scale-[1.03] pointer-events-none"
@@ -95,18 +139,26 @@ export default function HeroCarousel({
           </div>
 
           <div className="mt-8 flex items-center gap-3">
-            <div className="flex items-center gap-1.5" role="tablist" aria-label="Hero slides">
+            <div
+              className="flex items-center gap-1.5"
+              role="group"
+              aria-label="Choose a featured solution"
+            >
               {HERO_SLIDES.map((slide, idx) => {
                 const isActive = idx === activeIndex;
                 return (
                   <button
                     key={slide.id}
                     type="button"
-                    role="tab"
-                    aria-selected={isActive}
+                    aria-pressed={isActive}
                     aria-label={`Show ${slide.label}`}
-                    onClick={() => setActiveIndex(idx)}
-                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                    onClick={(event) => {
+                      setActiveIndex(idx);
+                      if (event.detail > 0 && !prefersReducedMotion) {
+                        setAutoPlayAfterPointerSelection(true);
+                      }
+                    }}
+                    className={`h-1.5 rounded-full motion-safe:transition-all cursor-pointer ${
                       isActive
                         ? "w-6 bg-[#00A88F]"
                         : "w-1.5 bg-white/40 hover:bg-white/70"

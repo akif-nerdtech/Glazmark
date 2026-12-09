@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import ContactPageClient from "@/components/ContactPageClient";
+import { BUSINESS_INFO } from "@/data/business";
 
 export const metadata: Metadata = {
   title: "Contact Glazmark Fenestration | Kamatwade, Nashik",
   description:
-    "Call +91 89836 31496 or email glazmark.fenes@gmail.com for a quotation.",
+    `Call ${BUSINESS_INFO.phones[0].display} or email ${BUSINESS_INFO.email} for a quotation.`,
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: "Contact Glazmark Fenestration | Kamatwade, Nashik",
-    description:
-      "Call +91 89836 31496 or email glazmark.fenes@gmail.com for a quotation.",
+    description: `Call ${BUSINESS_INFO.phones[0].display} or email ${BUSINESS_INFO.email} for a quotation.`,
     url: "/contact",
     siteName: "Glazmark Fenestration",
     locale: "en_IN",
@@ -26,8 +26,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Contact Glazmark Fenestration | Kamatwade, Nashik",
-    description:
-      "Call +91 89836 31496 or email glazmark.fenes@gmail.com for a quotation.",
+    description: `Call ${BUSINESS_INFO.phones[0].display} or email ${BUSINESS_INFO.email} for a quotation.`,
     images: ["/images/hero-facade.jpg"],
   },
 };

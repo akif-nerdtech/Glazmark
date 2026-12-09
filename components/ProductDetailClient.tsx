@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import FaqAccordion from "@/components/FaqAccordion";
 import { ConsultationModal } from "@/components/Modals";
+import { BUSINESS_INFO, BUSINESS_PHONE_SUMMARY } from "@/data/business";
 
 interface ProductDetailClientProps {
   product: ProductItem;
@@ -23,11 +24,17 @@ export default function ProductDetailClient({
 
   const specRows = [
     { label: "Service", value: product.title },
-    { label: "Provider", value: "Glazmark Fenestration" },
-    { label: "Location", value: "Kamatwade, Nashik 422008, Maharashtra" },
+    { label: "Provider", value: BUSINESS_INFO.name },
+    {
+      label: "Location",
+      value: `${BUSINESS_INFO.address.area}, ${BUSINESS_INFO.address.locality} ${BUSINESS_INFO.address.postalCode}, ${BUSINESS_INFO.address.region}`,
+    },
     { label: "Project types", value: product.projectTypes },
     { label: "Includes", value: "Custom solution, supply and installation" },
-    { label: "Contact", value: "+91 89836 31496 · glazmark.fenes@gmail.com" },
+    {
+      label: "Contact",
+      value: `${BUSINESS_INFO.phones[0].display} · ${BUSINESS_INFO.email}`,
+    },
   ];
 
   return (
@@ -180,7 +187,11 @@ export default function ProductDetailClient({
             <h2 className="text-xl sm:text-2xl font-bold text-[#062653] text-center">
               Frequently asked questions
             </h2>
-            <FaqAccordion items={product.faqs} idPrefix="product-faq" />
+            <FaqAccordion
+              key={product.id}
+              items={product.faqs}
+              idPrefix="product-faq"
+            />
           </div>
         </section>
 
@@ -205,7 +216,7 @@ export default function ProductDetailClient({
       <Footer
         onOpenQuote={openQuote}
         ctaHeading={`Get a quotation for ${product.title.toLowerCase()}`}
-        ctaSubtitle="Call +91 89836 31496 or +91 94233 88755"
+        ctaSubtitle={`Call ${BUSINESS_PHONE_SUMMARY}`}
       />
 
       <ConsultationModal

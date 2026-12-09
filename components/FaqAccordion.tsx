@@ -47,14 +47,13 @@ export default function FaqAccordion({ items, idPrefix }: FaqAccordionProps) {
                 {isOpen ? "−" : "+"}
               </span>
             </button>
-            {isOpen && (
-              <div
-                id={panelId}
-                className="px-5 pb-4 text-xs leading-relaxed text-[#475467]"
-              >
-                {item.answer}
-              </div>
-            )}
+            <div
+              id={panelId}
+              hidden={!isOpen}
+              className="px-5 pb-4 text-xs leading-relaxed text-[#475467]"
+            >
+              {item.answer}
+            </div>
           </div>
         );
       })}
