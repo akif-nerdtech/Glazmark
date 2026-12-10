@@ -9,8 +9,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import FaqAccordion from "@/components/FaqAccordion";
+import ProductGallery from "@/components/ProductGallery";
 import { ConsultationModal } from "@/components/Modals";
 import {
+  BUSINESS_ADDRESS,
   BUSINESS_INFO,
   BUSINESS_PHONE_SUMMARY,
   whatsappHref,
@@ -49,7 +51,7 @@ export default function ProductDetailClient({
     { label: "Provider", value: BUSINESS_INFO.name },
     {
       label: "Location",
-      value: `${BUSINESS_INFO.address.area}, ${BUSINESS_INFO.address.locality} ${BUSINESS_INFO.address.postalCode}, ${BUSINESS_INFO.address.region}`,
+      value: BUSINESS_ADDRESS,
     },
     { label: "Project types", value: product.projectTypes },
     ...(product.specs ?? []),
@@ -159,6 +161,16 @@ export default function ProductDetailClient({
                 {product.whatIsDescription}
               </p>
             </div>
+
+            {product.gallery && (
+              <ProductGallery
+                title={product.title}
+                images={[
+                  { src: product.image, alt: product.imageAlt },
+                  ...product.gallery,
+                ]}
+              />
+            )}
 
             <div>
               <p className="reveal text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-accent">

@@ -57,9 +57,18 @@ export default function HeroCarousel({
     <section
       id="home"
       aria-label="Glazmark Fenestration Featured Solutions"
-      onPointerEnter={() => setIsHovered(true)}
+      // Pause only for a mouse hover or keyboard focus. On touch screens a tap also fires
+      // pointerenter and focuses the button, which used to stop the slides for good on mobile.
+      onPointerEnter={(event) =>
+        event.pointerType === "mouse" && setIsHovered(true)
+      }
       onPointerLeave={() => setIsHovered(false)}
-      onFocusCapture={() => {
+      onFocusCapture={(event) => {
+        if (
+          !(event.target instanceof HTMLElement) ||
+          !event.target.matches(":focus-visible")
+        )
+          return;
         setHasFocus(true);
         setAutoPlayAfterPointerSelection(false);
       }}

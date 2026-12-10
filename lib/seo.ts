@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PRODUCTS, type ProductItem } from "@/data/fenestration";
-import { BUSINESS_INFO, BUSINESS_STREET_ADDRESS } from "@/data/business";
+import { BUSINESS_INFO } from "@/data/business";
 
 export const SITE_URL = "https://glazmarkfenestration.com";
 
@@ -13,15 +13,16 @@ export const LOCAL_BUSINESS_SCHEMA = {
   email: BUSINESS_INFO.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: BUSINESS_STREET_ADDRESS,
     addressLocality: BUSINESS_INFO.address.locality,
     addressRegion: BUSINESS_INFO.address.region,
-    postalCode: BUSINESS_INFO.address.postalCode,
     addressCountry: BUSINESS_INFO.address.country,
   },
 };
 
-export function getRelatedProducts(currentId: string, count = 4): ProductItem[] {
+export function getRelatedProducts(
+  currentId: string,
+  count = 4,
+): ProductItem[] {
   const index = PRODUCTS.findIndex((item) => item.id === currentId);
   if (index === -1) return PRODUCTS.slice(0, count);
 
@@ -32,7 +33,7 @@ export function getRelatedProducts(currentId: string, count = 4): ProductItem[] 
 
 export function buildProductMetadata(
   product: ProductItem,
-  options?: { indexable?: boolean }
+  options?: { indexable?: boolean },
 ): Metadata {
   const indexable = options?.indexable ?? true;
 

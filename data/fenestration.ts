@@ -19,6 +19,8 @@ export interface ProductItem {
   applicationsList: string[];
   projectTypes: string;
   specs?: { label: string; value: string }[];
+  /** Extra photos for the product gallery; the main image is always shown first. */
+  gallery?: { src: string; alt: string }[];
   faqs: AccordionItem[];
 }
 
@@ -147,6 +149,12 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/card-facade.jpg",
     imageAlt:
       "Modern commercial building exterior with a structural glass facade",
+    gallery: [
+      {
+        src: "/images/hero-facade.jpg",
+        alt: "Glass facade on a modern multi-storey building",
+      },
+    ],
     whatIsTitle: "What is a glass facade?",
     whatIsDescription:
       "A glass facade is an exterior building envelope that uses glass panels, generally supported by aluminium framing or other engineered structural systems. We plan structural glazing, curtain wall and aluminium-supported facades with toughened, laminated, double-glazed (DGU) or solar-control / Low-E glass. Building height, wind loads, glass thickness, safety and solar exposure are evaluated before the design is finalised.",
@@ -381,6 +389,12 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/product-wardrobe.jpg",
     imageAlt:
       "Modern walk-in wardrobe featuring sleek dark aluminium-framed glass profile doors",
+    gallery: [
+      {
+        src: "/images/gallery-wardrobe.jpg",
+        alt: "Walk-in wardrobe with lit glass profile doors in a bedroom",
+      },
+    ],
     whatIsTitle: "What is a wardrobe profile door?",
     whatIsDescription:
       "A wardrobe profile door is a shutter made of a slim aluminium frame with a glass or panel insert. It can be hinged or sliding, resists swelling from moisture and gives a wardrobe a light, premium look.",
@@ -443,6 +457,12 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/hero-partition.jpg",
     imageAlt:
       "Modern corporate conference room enclosed with slim dark-framed glass partitions",
+    gallery: [
+      {
+        src: "/images/gallery-partition.jpg",
+        alt: "Slim black-frame glass partition enclosing an office meeting room",
+      },
+    ],
     whatIsTitle: "What is a slim glass partition?",
     whatIsDescription:
       "A slim glass partition is an interior space-dividing system that uses glass panels supported by narrow aluminium profiles. It creates separate areas, such as office cabins, meeting rooms or living and dining zones, while keeping an open, modern look and letting natural light flow through. Glass options, frame finishes, sizes and configurations are chosen to suit each project.",
@@ -562,6 +582,12 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/hero-railing.jpg",
     imageAlt:
       "Premium frameless glass balcony railing on a luxury terrace at sunset",
+    gallery: [
+      {
+        src: "/images/gallery-railing.jpg",
+        alt: "Frameless glass railing on a terrace overlooking the sea at sunset",
+      },
+    ],
     whatIsTitle: "What is a premium glass railing?",
     whatIsDescription:
       "A premium glass railing is a modern railing system made with safety glass panels and specially designed supporting hardware. Unlike metal or concrete railings, it keeps views open and lets natural light through. We offer frameless, stainless steel and aluminium-profile systems in toughened or laminated safety glass, with clear, tinted or frosted finishes and a choice of hardware.",
@@ -719,6 +745,12 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/product-shower.jpg",
     imageAlt:
       "Modern luxury bathroom with frameless toughened glass shower cubicle",
+    gallery: [
+      {
+        src: "/images/gallery-shower.jpg",
+        alt: "Corner glass shower cubicle with black fittings in a grey bathroom",
+      },
+    ],
     whatIsTitle: "What is a bathroom shower cubicle?",
     whatIsDescription:
       "A bathroom shower cubicle is an enclosed bathing space made with glass panels and suitable hardware. It separates the shower from the rest of the bathroom, controls water splashes and keeps the surrounding floor comparatively dry. We offer frameless cubicles, glass shower partitions, sliding shower doors and corner enclosures in toughened safety glass, with a choice of glass finishes, hardware, opening styles and configurations to suit your layout.",
@@ -840,6 +872,12 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/product-mesh.jpg",
     imageAlt:
       "Modern sliding patio door fitted with pleated mosquito mesh screen",
+    gallery: [
+      {
+        src: "/images/gallery-mesh.jpg",
+        alt: "Pleated mosquito mesh on a sliding door opening onto a garden",
+      },
+    ],
     whatIsTitle: "What is pleated mosquito mesh?",
     whatIsDescription:
       "Pleated mosquito mesh, also called folding or retractable pleated mosquito net, is an insect screen with an accordion-style folding design. It slides sideways on a smooth track in a durable aluminium frame and stacks neatly to one side when not in use, leaving the view and access clear. The fine mesh keeps mosquitoes, flies and other insects out while letting fresh air and natural light in. Each system is customised to the size of your door or window.",
@@ -958,6 +996,12 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/product-grill.jpg",
     imageAlt:
       "Residential apartment balcony fitted with vertical stainless steel invisible safety grills",
+    gallery: [
+      {
+        src: "/images/gallery-grill.jpg",
+        alt: "Invisible grill cables on a high-rise balcony with a city view",
+      },
+    ],
     whatIsTitle: "What is an invisible grill?",
     whatIsDescription:
       "An invisible grill is a modern safety barrier made from thin, high-tensile stainless steel cables installed vertically or horizontally across balconies and windows with precision-engineered fixings. Unlike heavy metal grills, it keeps the view, natural light and ventilation open. Cables come with protective coatings for corrosion resistance, and secure anchoring keeps them correctly tensioned. Each installation is customised to the balcony or window size.",
@@ -1096,7 +1140,7 @@ export const FAQ_ITEMS: AccordionItem[] = [
     id: "location",
     question: "Where is Glazmark Fenestration located?",
     answer:
-      "We are based in Kamatwade, Nashik, Maharashtra (422008), and work on projects across Nashik and nearby regions.",
+      "We are based in Nashik, Maharashtra, and work on projects across Nashik and nearby regions.",
   },
   {
     id: "projects",
