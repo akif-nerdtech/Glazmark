@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Inter } from "next/font/google";
 import { LOCAL_BUSINESS_SCHEMA, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -46,7 +46,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
+      // Browser extensions (e.g. Scribe) add attributes to <html> before hydration.
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-[#F4F6F8] text-[#101828]">
         <script

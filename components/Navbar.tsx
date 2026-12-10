@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PRODUCTS } from "@/data/fenestration";
+import { BUSINESS_INFO } from "@/data/business";
+import { MenuIcon, PhoneIcon, XIcon } from "lucide-react";
 
 interface NavbarProps {
   onOpenQuote: (topic?: string) => void;
@@ -34,14 +36,14 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
       <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-6">
         <Link
           href="/"
-          className="inline-flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A88F] rounded"
+          className="inline-flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent rounded"
           aria-label="Glazmark Fenestration Home"
         >
           <Image
             src="/images/glazmark-logo-nav.png"
             alt="Glazmark Fenestration"
-            width={902}
-            height={210}
+            width={1200}
+            height={281}
             className="h-8 sm:h-10 w-auto object-contain"
           />
         </Link>
@@ -57,10 +59,10 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`text-sm font-medium transition-colors ${
+                className={`relative py-1 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-teal-accent after:transition-transform ${
                   isActive
-                    ? "text-[#062653] font-semibold"
-                    : "text-[#062653]/85 hover:text-[#00A88F]"
+                    ? "text-teal-accent font-semibold after:scale-x-100"
+                    : "font-medium text-navy-primary/85 hover:text-teal-accent after:scale-x-0"
                 }`}
               >
                 {link.label}
@@ -69,11 +71,18 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center">
+        <div className="hidden md:flex items-center gap-3">
+          <a
+            href={BUSINESS_INFO.phones[0].href}
+            className="press inline-flex items-center gap-2 border border-navy-primary/20 text-navy-primary hover:bg-[#F4F6F8] text-sm font-semibold px-5 py-3 rounded-lg transition-colors"
+          >
+            <PhoneIcon className="h-4 w-4" />
+            Call us
+          </a>
           <button
             type="button"
             onClick={() => onOpenQuote("General Consultation")}
-            className="bg-[#00A88F] hover:bg-[#008f79] text-white text-sm font-semibold px-6 py-3 rounded-lg transition-colors cursor-pointer"
+            className="press bg-teal-accent hover:bg-teal-hover text-white text-sm font-semibold px-6 py-3 rounded-lg transition-colors cursor-pointer"
           >
             Get a Quote
           </button>
@@ -85,38 +94,12 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="md:hidden inline-flex items-center justify-center p-2 rounded-md text-[#062653] hover:bg-[#F4F6F8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A88F]"
+          className="md:hidden inline-flex items-center justify-center p-2 rounded-md text-navy-primary hover:bg-[#F4F6F8] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent"
         >
           {mobileOpen ? (
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
+            <XIcon className="h-6 w-6" aria-hidden="true" />
           ) : (
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
+            <MenuIcon className="h-6 w-6" aria-hidden="true" />
           )}
         </button>
       </div>
@@ -133,20 +116,31 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
               href={link.href}
               onClick={handleLinkClick}
               aria-current={activeHref === link.href ? "page" : undefined}
-              className="px-3 py-2.5 rounded-md text-sm font-medium text-[#062653] hover:bg-[#F4F6F8] hover:text-[#00A88F] transition-colors"
+              className={`px-3 py-2.5 rounded-md text-sm transition-colors ${
+                activeHref === link.href
+                  ? "bg-teal-accent/10 font-semibold text-teal-accent"
+                  : "font-medium text-navy-primary hover:bg-[#F4F6F8] hover:text-teal-accent"
+              }`}
             >
               {link.label}
             </Link>
           ))}
         </nav>
-        <div className="pt-2 border-t border-[#E4E7EC]">
+        <div className="pt-2 border-t border-[#E4E7EC] grid gap-2">
+          <a
+            href={BUSINESS_INFO.phones[0].href}
+            className="press inline-flex items-center justify-center gap-2 border border-navy-primary/20 text-navy-primary text-sm font-semibold px-5 py-2.5 rounded-lg"
+          >
+            <PhoneIcon className="h-4 w-4" />
+            Call us
+          </a>
           <button
             type="button"
             onClick={() => {
               setMobileOpen(false);
               onOpenQuote("General Consultation");
             }}
-            className="w-full bg-[#00A88F] hover:bg-[#008f79] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer"
+            className="press w-full bg-teal-accent hover:bg-teal-hover text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer"
           >
             Get a Quote
           </button>

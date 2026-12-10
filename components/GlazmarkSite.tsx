@@ -5,13 +5,13 @@ import { useQuoteModal } from "@/hooks/useQuoteModal";
 import Navbar from "@/components/Navbar";
 import HeroCarousel from "@/components/HeroCarousel";
 import Sections from "@/components/Sections";
+import ProductMarquee from "@/components/ProductMarquee";
 import Footer from "@/components/Footer";
 import { ConsultationModal } from "@/components/Modals";
 
 export default function GlazmarkSite() {
-  const { isOpen, topic, openQuote, closeQuote } = useQuoteModal(
-    "Glass Facade & ACP Work"
-  );
+  const { isOpen, topic, openQuote, closeQuote } =
+    useQuoteModal("Glass Facade");
   const router = useRouter();
 
   return (
@@ -19,10 +19,14 @@ export default function GlazmarkSite() {
       <Navbar onOpenQuote={openQuote} />
 
       <main className="flex-1">
-        <HeroCarousel
-          onConsult={openQuote}
-          onExplore={() => router.push("/products")}
-        />
+        {/* Hero + marquee fill the first screen below the sticky header (65px / 77px). */}
+        <div className="relative flex flex-col min-h-[calc(100svh-65px)] sm:min-h-[calc(100svh-77px)]">
+          <HeroCarousel
+            onConsult={openQuote}
+            onExplore={() => router.push("/products")}
+          />
+          <ProductMarquee />
+        </div>
         <Sections onOpenQuote={openQuote} />
       </main>
 

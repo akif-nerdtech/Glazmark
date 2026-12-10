@@ -9,7 +9,13 @@ import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import FaqAccordion from "@/components/FaqAccordion";
 import { ConsultationModal } from "@/components/Modals";
-import { BUSINESS_INFO, BUSINESS_PHONE_SUMMARY } from "@/data/business";
+import {
+  BUSINESS_INFO,
+  BUSINESS_PHONE_SUMMARY,
+  whatsappHref,
+} from "@/data/business";
+import { ArrowRightIcon, PhoneIcon } from "lucide-react";
+import { WhatsAppIcon } from "@/components/Icons";
 
 interface ProductDetailClientProps {
   product: ProductItem;
@@ -22,6 +28,9 @@ export default function ProductDetailClient({
 }: ProductDetailClientProps) {
   const { isOpen, topic, openQuote, closeQuote } = useQuoteModal(product.title);
 
+  const secondaryCta =
+    "press inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-lg border border-[#D0D5DD] bg-white pl-2.5 pr-4 text-sm font-semibold text-navy-primary hover:border-navy-primary/40 hover:bg-[#F8FAFC] transition-colors";
+
   const specRows = [
     { label: "Service", value: product.title },
     { label: "Provider", value: BUSINESS_INFO.name },
@@ -30,6 +39,7 @@ export default function ProductDetailClient({
       value: `${BUSINESS_INFO.address.area}, ${BUSINESS_INFO.address.locality} ${BUSINESS_INFO.address.postalCode}, ${BUSINESS_INFO.address.region}`,
     },
     { label: "Project types", value: product.projectTypes },
+    ...(product.specs ?? []),
     { label: "Includes", value: "Custom solution, supply and installation" },
     {
       label: "Contact",
@@ -48,7 +58,7 @@ export default function ProductDetailClient({
               <div className="lg:col-span-5">
                 <nav
                   aria-label="Breadcrumb"
-                  className="flex items-center gap-1.5 text-xs font-medium text-[#00A88F]"
+                  className="flex items-center gap-1.5 text-xs font-medium text-teal-accent"
                 >
                   <Link href="/" className="hover:underline">
                     Home
@@ -59,7 +69,7 @@ export default function ProductDetailClient({
                   </Link>
                 </nav>
 
-                <h1 className="mt-2.5 text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#062653] leading-[1.18]">
+                <h1 className="mt-2.5 text-2xl sm:text-3xl lg:text-[34px] font-bold text-navy-primary leading-[1.18]">
                   {product.title} in Nashik
                 </h1>
 
@@ -67,32 +77,58 @@ export default function ProductDetailClient({
                   {product.shortDescription}
                 </p>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3">
+                <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-3">
                   <button
                     type="button"
                     onClick={() => openQuote(product.title)}
-                    className="bg-[#00A88F] hover:bg-[#008f79] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded transition-colors cursor-pointer"
+                    className="press group inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-navy-primary px-6 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(10,22,40,0.22)] hover:bg-navy-secondary hover:shadow-[0_10px_24px_rgba(10,22,40,0.3)] cursor-pointer"
                   >
-                    Get a Quotation
+                    Get a Quote
+                    <ArrowRightIcon className="h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
                   </button>
-                  <Link
-                    href="/products"
-                    className="bg-white hover:bg-slate-50 border border-[#062653]/30 text-[#062653] text-xs sm:text-sm font-semibold px-5 py-2.5 rounded transition-colors"
-                  >
-                    All Products
-                  </Link>
+
+                  <div className="grid grid-cols-2 gap-3 sm:flex">
+                    <a
+                      href={BUSINESS_INFO.phones[0].href}
+                      className={secondaryCta}
+                    >
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-accent/15 text-navy-primary">
+                        <PhoneIcon className="h-3.5 w-3.5" />
+                      </span>
+                      Call
+                    </a>
+                    <a
+                      href={whatsappHref(product.title)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={secondaryCta}
+                    >
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#25D366]/15 text-[#128C4B]">
+                        <WhatsAppIcon className="h-3.5 w-3.5" />
+                      </span>
+                      WhatsApp
+                    </a>
+                  </div>
                 </div>
+
+                <Link
+                  href="/products"
+                  className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#475467] hover:text-navy-primary transition-colors"
+                >
+                  Browse all products
+                  <ArrowRightIcon className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
+                </Link>
               </div>
 
               <div className="lg:col-span-7">
-                <div className="relative h-[250px] sm:h-[320px] lg:h-[350px] w-full rounded-xl overflow-hidden shadow-[0_8px_24px_rgba(6,38,83,0.08)] bg-slate-200">
+                <div className="relative h-[250px] sm:h-[320px] lg:h-[350px] w-full rounded-xl overflow-hidden shadow-[0_8px_24px_rgba(10,22,40,0.08)] bg-slate-200">
                   <Image
                     src={product.image}
                     alt={product.imageAlt}
                     fill
                     preload
                     sizes="(max-width: 1024px) 100vw, 660px"
-                    className="object-cover object-center"
+                    className="parallax-frame object-cover object-center"
                   />
                 </div>
               </div>
@@ -102,8 +138,8 @@ export default function ProductDetailClient({
 
         <section className="bg-white py-12 sm:py-16">
           <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <div className="rounded-lg bg-[#EAF8F5] px-6 py-6 sm:px-8 sm:py-7">
-              <h2 className="text-base sm:text-lg font-bold text-[#062653]">
+            <div className="reveal rounded-lg bg-[#EAF8F5] px-6 py-6 sm:px-8 sm:py-7">
+              <h2 className="text-base sm:text-lg font-bold text-navy-primary">
                 {product.whatIsTitle}
               </h2>
               <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#344054]">
@@ -112,24 +148,30 @@ export default function ProductDetailClient({
             </div>
 
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00A88F]">
+              <p className="reveal text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-accent">
                 FEATURES
               </p>
-              <h2 className="mt-1 text-xl sm:text-2xl font-bold text-[#062653]">
+              <h2 className="reveal mt-1 text-xl sm:text-2xl font-bold text-navy-primary">
                 {product.featuresHeading}
               </h2>
 
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div
+                className={`mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5 ${
+                  product.features.length % 5 === 0
+                    ? "lg:grid-cols-5"
+                    : "lg:grid-cols-4"
+                }`}
+              >
                 {product.features.map((feat) => (
                   <div
                     key={feat.title}
-                    className="bg-[#F8FAFC] border border-[#E4E7EC] rounded-lg p-5"
+                    className="reveal bg-[#F8FAFC] border border-[#E4E7EC] rounded-lg p-5"
                   >
                     <span
                       aria-hidden="true"
-                      className="inline-block w-5 h-0.5 bg-[#00A88F] mb-3"
+                      className="inline-block w-5 h-0.5 bg-teal-accent mb-3"
                     />
-                    <h3 className="text-sm font-bold text-[#062653]">
+                    <h3 className="text-sm font-bold text-navy-primary">
                       {feat.title}
                     </h3>
                     <p className="mt-1.5 text-xs text-[#475467] leading-relaxed">
@@ -144,10 +186,10 @@ export default function ProductDetailClient({
 
         <section className="bg-[#F4F6F8] py-12 sm:py-16">
           <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00A88F]">
+            <p className="reveal text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-accent">
               APPLICATIONS
             </p>
-            <h2 className="mt-1 text-xl sm:text-2xl font-bold text-[#062653]">
+            <h2 className="reveal mt-1 text-xl sm:text-2xl font-bold text-navy-primary">
               Where it is used
             </h2>
 
@@ -155,14 +197,14 @@ export default function ProductDetailClient({
               {product.applicationsList.map((app) => (
                 <span
                   key={app}
-                  className="bg-white border border-[#E4E7EC] rounded-full px-4 py-1.5 text-xs font-medium text-[#062653]"
+                  className="bg-white border border-[#E4E7EC] rounded-full px-4 py-1.5 text-xs font-medium text-navy-primary"
                 >
                   {app}
                 </span>
               ))}
             </div>
 
-            <div className="mt-7 bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
+            <div className="reveal mt-7 bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
               <dl className="divide-y divide-[#E4E7EC]">
                 {specRows.map((row, idx) => (
                   <div
@@ -171,10 +213,12 @@ export default function ProductDetailClient({
                       idx % 2 === 0 ? "bg-[#F8FAFC]" : "bg-white"
                     }`}
                   >
-                    <dt className="sm:col-span-3 font-semibold text-[#062653]">
+                    <dt className="sm:col-span-3 font-semibold text-navy-primary">
                       {row.label}
                     </dt>
-                    <dd className="sm:col-span-9 text-[#475467]">{row.value}</dd>
+                    <dd className="sm:col-span-9 text-[#475467]">
+                      {row.value}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -184,7 +228,7 @@ export default function ProductDetailClient({
 
         <section className="bg-white py-12 sm:py-16">
           <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#062653] text-center">
+            <h2 className="reveal text-xl sm:text-2xl font-bold text-navy-primary text-center">
               Frequently asked questions
             </h2>
             <FaqAccordion
@@ -197,16 +241,20 @@ export default function ProductDetailClient({
 
         <section className="bg-[#F4F6F8] py-12 sm:py-16">
           <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00A88F]">
+            <p className="reveal text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-accent">
               EXPLORE MORE
             </p>
-            <h2 className="mt-1 text-xl sm:text-2xl font-bold text-[#062653]">
+            <h2 className="reveal mt-1 text-xl sm:text-2xl font-bold text-navy-primary">
               Related products
             </h2>
 
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {relatedProducts.map((related) => (
-                <ProductCard key={related.id} product={related} />
+                <ProductCard
+                  key={related.id}
+                  product={related}
+                  onQuote={openQuote}
+                />
               ))}
             </div>
           </div>
@@ -217,6 +265,7 @@ export default function ProductDetailClient({
         onOpenQuote={openQuote}
         ctaHeading={`Get a quotation for ${product.title.toLowerCase()}`}
         ctaSubtitle={`Call ${BUSINESS_PHONE_SUMMARY}`}
+        ctaTopic={product.title}
       />
 
       <ConsultationModal
