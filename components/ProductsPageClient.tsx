@@ -10,7 +10,7 @@ import { ConsultationModal } from "@/components/Modals";
 
 export default function ProductsPageClient() {
   const { isOpen, topic, openQuote, closeQuote } = useQuoteModal(
-    "Custom Fenestration Requirement"
+    "Custom Fenestration Requirement",
   );
 
   return (
@@ -19,14 +19,14 @@ export default function ProductsPageClient() {
 
       <main className="flex-1 bg-[#F4F6F8] py-12 sm:py-16">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00A88F]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-accent">
             PRODUCTS
           </p>
-          <h1 className="mt-1.5 text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#062653] leading-tight">
+          <h1 className="mt-1.5 text-2xl sm:text-3xl lg:text-[34px] font-bold text-navy-primary leading-tight">
             Glass and Aluminium Products in Nashik
           </h1>
           <p className="mt-2.5 text-xs sm:text-sm text-[#475467] max-w-md leading-relaxed">
-            Seven solutions for building exteriors and interiors. Choose one to
+            Eight solutions for building exteriors and interiors. Choose one to
             see features, uses and answers to common questions.
           </p>
 
@@ -36,10 +36,11 @@ export default function ProductsPageClient() {
                 key={product.id}
                 product={product}
                 headingLevel="h2"
+                onQuote={openQuote}
               />
             ))}
 
-            <article className="bg-[#062653] text-white rounded-lg p-6 shadow-[0_6px_20px_rgba(6,38,83,0.16)] flex flex-col justify-center items-start">
+            <article className="reveal sm:col-span-2 lg:col-span-4 bg-navy-primary text-white rounded-lg p-6 shadow-[0_6px_20px_rgba(10,22,40,0.16)] flex flex-col justify-center items-start">
               <h2 className="text-base sm:text-lg font-bold leading-snug">
                 Need something custom?
               </h2>
@@ -50,7 +51,7 @@ export default function ProductsPageClient() {
               <button
                 type="button"
                 onClick={() => openQuote("Custom Fenestration Requirement")}
-                className="mt-5 bg-[#00A88F] hover:bg-[#008f79] text-white text-xs font-semibold px-4 py-2 rounded transition-colors cursor-pointer"
+                className="mt-5 bg-teal-accent hover:bg-teal-hover text-white text-xs font-semibold px-4 py-2 rounded transition-colors cursor-pointer"
               >
                 Talk to Us
               </button>

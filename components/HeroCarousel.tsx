@@ -22,7 +22,7 @@ export default function HeroCarousel({
 
   useEffect(() => {
     const motionPreference = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     );
     const updatePreference = () =>
       setPrefersReducedMotion(motionPreference.matches);
@@ -71,31 +71,33 @@ export default function HeroCarousel({
           setHasFocus(false);
         }
       }}
-      className="relative w-full min-h-[420px] sm:min-h-[470px] lg:min-h-[510px] overflow-hidden flex items-center bg-[#062653]"
+      className="relative w-full flex-1 min-h-[520px] sm:min-h-[570px] lg:min-h-[610px] pb-20 sm:pb-24 overflow-hidden flex items-center bg-navy-primary"
     >
-      {HERO_SLIDES.map((slide, idx) => (
-        <Image
-          key={slide.id}
-          src={slide.image}
-          alt={idx === activeIndex ? slide.imageAlt : ""}
-          aria-hidden={idx !== activeIndex}
-          fill
-          sizes="100vw"
-          preload={idx === 0}
-          className={`object-cover object-center motion-safe:transition-all motion-safe:duration-1000 motion-safe:ease-in-out ${
-            idx === activeIndex
-              ? "opacity-100 scale-100"
-              : "opacity-0 scale-[1.03] pointer-events-none"
-          }`}
-        />
-      ))}
+      <div aria-hidden="true" className="parallax-bg absolute inset-0">
+        {HERO_SLIDES.map((slide, idx) => (
+          <Image
+            key={slide.id}
+            src={slide.image}
+            alt={idx === activeIndex ? slide.imageAlt : ""}
+            aria-hidden={idx !== activeIndex}
+            fill
+            sizes="100vw"
+            preload={idx === 0}
+            className={`object-cover object-center motion-safe:transition-all motion-safe:duration-700 motion-safe:ease-smooth ${
+              idx === activeIndex
+                ? "opacity-100 scale-100"
+                : "opacity-0 scale-[1.03] pointer-events-none"
+            }`}
+          />
+        ))}
+      </div>
 
       <div
         aria-hidden="true"
         className="absolute inset-0 hidden sm:block"
         style={{
           background:
-            "linear-gradient(90deg, rgba(6, 38, 83, 0.96) 0%, rgba(6, 38, 83, 0.88) 40%, rgba(6, 38, 83, 0.45) 72%, rgba(6, 38, 83, 0.14) 100%)",
+            "linear-gradient(90deg, rgba(10,22,40, 0.96) 0%, rgba(10,22,40, 0.88) 40%, rgba(10,22,40, 0.45) 72%, rgba(10,22,40, 0.14) 100%)",
         }}
       />
       <div
@@ -103,13 +105,13 @@ export default function HeroCarousel({
         className="absolute inset-0 sm:hidden"
         style={{
           background:
-            "linear-gradient(180deg, rgba(6, 38, 83, 0.92) 0%, rgba(6, 38, 83, 0.85) 65%, rgba(6, 38, 83, 0.72) 100%)",
+            "linear-gradient(180deg, rgba(10,22,40, 0.92) 0%, rgba(10,22,40, 0.85) 65%, rgba(10,22,40, 0.72) 100%)",
         }}
       />
 
-      <div className="relative z-10 w-full max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div className="parallax-fore relative z-10 w-full max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="max-w-xl">
-          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#00A88F]">
+          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-teal-accent">
             {activeSlide.eyebrow}
           </p>
 
@@ -125,14 +127,14 @@ export default function HeroCarousel({
             <button
               type="button"
               onClick={() => onConsult(activeSlide.label)}
-              className="bg-[#00A88F] hover:bg-[#008f79] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded transition-colors shadow-xs cursor-pointer"
+              className="bg-teal-accent hover:bg-teal-hover text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded transition-colors shadow-xs cursor-pointer"
             >
               {activeSlide.primaryCta}
             </button>
             <button
               type="button"
               onClick={onExplore}
-              className="bg-white hover:bg-slate-100 text-[#062653] text-xs sm:text-sm font-semibold px-5 py-2.5 rounded transition-colors shadow-xs cursor-pointer"
+              className="bg-white hover:bg-slate-100 text-navy-primary text-xs sm:text-sm font-semibold px-5 py-2.5 rounded transition-colors shadow-xs cursor-pointer"
             >
               {activeSlide.secondaryCta}
             </button>
@@ -160,7 +162,7 @@ export default function HeroCarousel({
                     }}
                     className={`h-1.5 rounded-full motion-safe:transition-all cursor-pointer ${
                       isActive
-                        ? "w-6 bg-[#00A88F]"
+                        ? "w-6 bg-teal-accent"
                         : "w-1.5 bg-white/40 hover:bg-white/70"
                     }`}
                   />

@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 
 const BASE_URL = (process.env.BASE_URL ?? "http://localhost:3000").replace(
   /\/+$/,
-  ""
+  "",
 );
 const OUT_DIR = path.resolve("qa-screenshots");
 
@@ -13,14 +13,16 @@ const ALL_HTML_ROUTES = [
   "/products",
   "/about",
   "/contact",
-  "/glass-facade-acp-work-nashik",
+  "/glass-facade-nashik",
+  "/acp-cladding-nashik",
   "/wardrobe-profile-doors-nashik",
   "/slim-glass-partitions-nashik",
   "/glass-railings-nashik",
   "/shower-cubicles-nashik",
   "/pleated-mosquito-mesh-nashik",
   "/invisible-grills-nashik",
-  "/products/glass-facade-acp",
+  "/products/glass-facade",
+  "/products/acp-cladding",
   "/products/wardrobe-profile-door",
   "/products/slim-glass-partitions",
   "/products/premium-glass-railings",
@@ -32,7 +34,7 @@ const ALL_HTML_ROUTES = [
 const SCREENSHOT_ROUTES = [
   { path: "/", name: "home" },
   { path: "/products", name: "products" },
-  { path: "/glass-facade-acp-work-nashik", name: "product-facade" },
+  { path: "/glass-facade-nashik", name: "product-facade" },
   { path: "/about", name: "about" },
   { path: "/contact", name: "contact" },
 ];
@@ -169,7 +171,7 @@ async function run() {
       const filePath = path.join(vpDir, `${sr.name}.png`);
       await page.screenshot({ path: filePath, fullPage: true });
       const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth > window.innerWidth
+        () => document.documentElement.scrollWidth > window.innerWidth,
       );
       detach();
       report.viewportScreenshots.push({
@@ -256,6 +258,7 @@ async function run() {
   // Enquiry modal: validation, focus handling, dismissal, and unsent notice
   await deskPage.getByRole("button", { name: "Get a Quote" }).click();
   const modalDialog = deskPage.getByRole("dialog");
+  await modalDialog.getByRole("button", { name: /Glass Facade/ }).click();
   const modalVisible = await modalDialog.isVisible();
   const modalFocusEntered = await deskPage.evaluate(() => {
     const dialog = document.querySelector('[role="dialog"]');
@@ -272,30 +275,46 @@ async function run() {
     .getByRole("button", { name: "Close consultation modal" })
     .evaluate((element) => document.activeElement === element);
 
-  await deskPage.locator("#quote-name").fill("   ");
-  await deskPage.locator("#quote-phone").fill("123");
+  await deskPage.getByRole("dialog").getByLabel("Full Name").fill("   ");
+  await deskPage.getByRole("dialog").getByLabel("Phone Number").fill("123");
   await deskPage.getByRole("button", { name: "Submit Request" }).click();
   const modalValidationAlert = await deskPage
     .getByRole("dialog")
     .getByRole("alert")
     .textContent();
 
-  await deskPage.locator("#quote-location").fill("Pune");
-  await deskPage.locator("#quote-solution").selectOption("Invisible Grills");
-  await deskPage.keyboard.press("Escape");
-  const modalClosedByEscape = !(await deskPage
+  await deskPage
     .getByRole("dialog")
-    .isVisible());
+    .getByLabel("Project Location")
+    .fill("Pune");
+  await deskPage.keyboard.press("Escape");
+  const modalClosedByEscape = !(await deskPage.getByRole("dialog").isVisible());
   const modalFocusRestored = await deskPage
     .getByRole("button", { name: "Get a Quote" })
     .evaluate((element) => document.activeElement === element);
 
   // Reopen and verify that no enquiry is falsely reported as sent.
   await deskPage.getByRole("button", { name: "Get a Quote" }).click();
-  const locationReset = await deskPage.locator("#quote-location").inputValue();
-  const solutionReset = await deskPage.locator("#quote-solution").inputValue();
-  await deskPage.locator("#quote-name").fill("Rajesh Kulkarni");
-  await deskPage.locator("#quote-phone").fill("+91 98230 11223");
+  const locationReset = await deskPage
+    .getByRole("dialog")
+    .getByLabel("Project Location")
+    .inputValue();
+  const solutionReset = await deskPage
+    .getByRole("dialog")
+    .getByText("Step 1 of 2")
+    .isVisible();
+  await deskPage
+    .getByRole("dialog")
+    .getByRole("button", { name: /Invisible Grills/ })
+    .click();
+  await deskPage
+    .getByRole("dialog")
+    .getByLabel("Full Name")
+    .fill("Rajesh Kulkarni");
+  await deskPage
+    .getByRole("dialog")
+    .getByLabel("Phone Number")
+    .fill("+91 98230 11223");
   await deskPage.getByRole("button", { name: "Submit Request" }).click();
   const modalSubmissionNotice = await deskPage
     .getByRole("dialog")
@@ -313,8 +332,7 @@ async function run() {
     focusTrapWraps: shiftTabWrapped && tabWrapped,
     escapeClosed: modalClosedByEscape,
     focusRestored: modalFocusRestored,
-    fieldsResetOnClose:
-      locationReset === "Nashik" && solutionReset === "General Consultation",
+    fieldsResetOnClose: locationReset === "Nashik" && solutionReset === true,
     submissionNotSent:
       modalSubmissionNotice?.includes("Your details have not been sent") ??
       false,
@@ -331,11 +349,8 @@ async function run() {
     (await deskPage
       .getByRole("link", { name: "Products", exact: true })
       .getAttribute("aria-current")) === "page";
-  await deskPage
-    .getByRole("link", { name: "View details" })
-    .first()
-    .click();
-  await deskPage.waitForURL("**/glass-facade-acp-work-nashik");
+  await deskPage.getByRole("link", { name: "View details" }).first().click();
+  await deskPage.waitForURL("**/glass-facade-nashik");
   await deskPage.getByRole("link", { name: "About Us" }).click();
   await deskPage.waitForURL("**/about");
   const aboutNavCurrent =
@@ -351,24 +366,33 @@ async function run() {
   report.functionalTests.desktopNavigation =
     productsNavCurrent && aboutNavCurrent && contactNavCurrent;
 
-  // Contact form validation + unsent notice
-  await deskPage.locator("#contact-name").fill("  ");
-  await deskPage.locator("#contact-phone").fill("1234");
-  await deskPage.getByRole("button", { name: "Submit Enquiry" }).click();
+  // Contact form (same two-step form as the popup)
+  await deskPage
+    .locator("main")
+    .getByRole("button", { name: /Premium Glass Railing/ })
+    .click();
+  await deskPage.locator("main").getByLabel("Full Name").fill("  ");
+  await deskPage.locator("main").getByLabel("Phone Number").fill("1234");
+  await deskPage
+    .locator("main")
+    .getByRole("button", { name: "Submit Request" })
+    .click();
   const contactValidationAlert = await deskPage
-    .locator("form")
+    .locator("main form")
     .getByRole("alert")
     .textContent();
 
-  await deskPage.locator("#contact-name").fill("Anil Deshmukh");
-  await deskPage.locator("#contact-phone").fill("+91 89836 31496");
+  await deskPage.locator("main").getByLabel("Full Name").fill("Anil Deshmukh");
   await deskPage
-    .locator("#contact-product")
-    .selectOption("Premium Glass Railings");
-  await deskPage.locator("#contact-details").fill("Balcony railing 45 rft");
-  await deskPage.getByRole("button", { name: "Submit Enquiry" }).click();
+    .locator("main")
+    .getByLabel("Phone Number")
+    .fill("+91 89836 31496");
+  await deskPage
+    .locator("main")
+    .getByRole("button", { name: "Submit Request" })
+    .click();
   const contactSubmissionNotice = await deskPage
-    .locator("form")
+    .locator("main form")
     .getByRole("status")
     .textContent();
 
@@ -396,10 +420,10 @@ async function run() {
   const initialReducedMotionSlide =
     await reducedMotionSlide.getAttribute("aria-pressed");
   const indicatorTransitionDuration = await reducedMotionSlide.evaluate(
-    (element) => getComputedStyle(element).transitionDuration
+    (element) => getComputedStyle(element).transitionDuration,
   );
   const reducedMotionScrollBehavior = await reducedMotionPage.evaluate(
-    () => getComputedStyle(document.documentElement).scrollBehavior
+    () => getComputedStyle(document.documentElement).scrollBehavior,
   );
   await reducedMotionPage.waitForTimeout(3800);
   report.functionalTests.heroCarouselRespectsReducedMotion =
@@ -408,8 +432,7 @@ async function run() {
   report.functionalTests.reducedMotionAnimationsDisabled =
     indicatorTransitionDuration.split(",").every((duration) => {
       return Number.parseFloat(duration) === 0;
-    }) &&
-    reducedMotionScrollBehavior === "auto";
+    }) && reducedMotionScrollBehavior === "auto";
   await reducedMotionCtx.close();
 
   // 3b. Mobile Navigation Test (375px)
@@ -423,13 +446,15 @@ async function run() {
   const openMenuBtn = mobPage.getByRole("button", { name: "Open menu" });
   const mobileNavControlExists =
     (await mobPage.locator("#mobile-navigation").count()) === 1;
-  const mobileNavInitiallyHidden = !(
-    await mobPage.locator("#mobile-navigation").isVisible()
-  );
+  const mobileNavInitiallyHidden = !(await mobPage
+    .locator("#mobile-navigation")
+    .isVisible());
   const mobileNavInitiallyCollapsed =
     (await openMenuBtn.getAttribute("aria-expanded")) === "false";
   await openMenuBtn.click();
-  const mobileNavVisible = await mobPage.locator("#mobile-navigation").isVisible();
+  const mobileNavVisible = await mobPage
+    .locator("#mobile-navigation")
+    .isVisible();
   const mobileHomeCurrent =
     (await mobPage
       .locator("#mobile-navigation")
@@ -473,13 +498,13 @@ async function run() {
     );
   });
   const screenshotOverflows = report.viewportScreenshots.filter(
-    (screenshot) => screenshot.overflow
+    (screenshot) => screenshot.overflow,
   );
   const functionalFailures = Object.entries(report.functionalTests).filter(
     ([, result]) => {
       if (typeof result === "boolean") return !result;
       return Object.values(result).some((value) => value === false);
-    }
+    },
   );
   const failures = [
     ...(routeFailures.length ? [`${routeFailures.length} route audit(s)`] : []),

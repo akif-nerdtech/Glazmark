@@ -1,98 +1,67 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type FormEvent,
-} from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import Image from "next/image";
+import { MessageCircleQuestionMarkIcon, XIcon } from "lucide-react";
 import { PRODUCTS } from "@/data/fenestration";
 import { BUSINESS_INFO } from "@/data/business";
 import { validateEnquiry } from "@/lib/validation";
 
-interface ConsultationModalProps {
-  isOpen: boolean;
+const isProduct = (topic: string) =>
+  PRODUCTS.some((product) => product.title === topic);
+
+const tile =
+  "press flex flex-col justify-start rounded-lg border p-2 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent";
+const tileIdle =
+  "border-[#E4E7EC] hover:border-navy-primary/40 hover:bg-[#F8FAFC]";
+const tileActive =
+  "border-teal-accent bg-teal-accent/10 ring-1 ring-teal-accent";
+const label = "block text-xs font-semibold text-navy-primary mb-1";
+const input =
+  "w-full rounded-lg border border-[#D0D5DD] px-3 py-2.5 text-sm text-[#101828] focus:outline-none focus:border-navy-primary";
+
+interface QuoteFormProps {
   initialTopic: string;
-  onClose: () => void;
+  /** Focus the first control on mount (popup). Off inline, so the page doesn't jump. */
+  autoFocus?: boolean;
+  /** Shows a close button in the header (popup). */
+  onClose?: () => void;
+  titleId?: string;
 }
 
-export function ConsultationModal({
-  isOpen,
+/** Two-step quote form: pick a solution, then name / phone / location. Used by the popup and the contact page. */
+export function QuoteForm({
   initialTopic,
+  autoFocus = true,
   onClose,
-}: ConsultationModalProps) {
+  titleId,
+}: QuoteFormProps) {
+  const uid = useId();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("Nashik");
-  const [solution, setSolution] = useState(initialTopic);
-  const [notes, setNotes] = useState("");
+  // Only a product counts as already chosen; other entry points start with nothing selected.
+  const [solution, setSolution] = useState(
+    isProduct(initialTopic) ? initialTopic : "",
+  );
+  // Opened from a product: the product is already chosen, so start on step 2.
+  const [step, setStep] = useState<1 | 2>(isProduct(initialTopic) ? 2 : 1);
   const [errorMsg, setErrorMsg] = useState("");
   const [submissionUnavailable, setSubmissionUnavailable] = useState(false);
-  const dialogRef = useRef<HTMLDivElement>(null);
-
-  const handleResetAndClose = useCallback(() => {
-    setErrorMsg("");
-    setSubmissionUnavailable(false);
-    setName("");
-    setPhone("");
-    setLocation("Nashik");
-    setSolution(initialTopic);
-    setNotes("");
-    onClose();
-  }, [initialTopic, onClose]);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const skipFocus = useRef(!autoFocus);
 
   useEffect(() => {
-    if (!isOpen) return;
-    const previousFocus =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null;
-    const dialog = dialogRef.current;
-    const getFocusableElements = () =>
-      dialog?.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      );
-
-    getFocusableElements()?.[0]?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        handleResetAndClose();
-        return;
-      }
-
-      if (event.key !== "Tab" || !dialog) return;
-      const focusableElements = getFocusableElements();
-      const firstElement = focusableElements?.[0];
-      const lastElement = focusableElements?.[focusableElements.length - 1];
-
-      if (!firstElement || !lastElement) {
-        event.preventDefault();
-        dialog.focus();
-      } else if (
-        event.shiftKey &&
-        document.activeElement === firstElement
-      ) {
-        event.preventDefault();
-        lastElement.focus();
-      } else if (
-        !event.shiftKey &&
-        document.activeElement === lastElement
-      ) {
-        event.preventDefault();
-        firstElement.focus();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      previousFocus?.focus();
-    };
-  }, [isOpen, handleResetAndClose]);
-
-  if (!isOpen) return null;
+    if (skipFocus.current) {
+      skipFocus.current = false;
+      return;
+    }
+    rootRef.current
+      ?.querySelector<HTMLElement>(
+        step === 2 ? "[data-first-field]" : "[data-tile]",
+      )
+      ?.focus();
+  }, [step]);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -106,153 +75,189 @@ export function ConsultationModal({
     setSubmissionUnavailable(true);
   };
 
+  const choose = (value: string) => {
+    setSolution(value);
+    setSubmissionUnavailable(false);
+    setStep(2);
+  };
+  // Non-product entry points (navbar, footer, custom card) keep their topic for "something else".
+  const otherTopic = isProduct(initialTopic)
+    ? "General Consultation"
+    : initialTopic;
+  const solutionLabel =
+    solution === "General Consultation" ? "General consultation" : solution;
+
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="quote-modal-title"
-      tabIndex={-1}
-      ref={dialogRef}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#062653]/70 backdrop-blur-[2px] p-4"
-      onClick={handleResetAndClose}
-    >
-      <div
-        className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-[#E4E7EC]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#00A88F]">
-              {BUSINESS_INFO.name} · Nashik
-            </p>
-            <h3
-              id="quote-modal-title"
-              className="text-xl font-bold text-[#062653] mt-1"
-            >
-              Request a Free Consultation
-            </h3>
-          </div>
+    <div ref={rootRef}>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-teal-accent">
+            Step {step} of 2 ·{" "}
+            {step === 1 ? "Choose a solution" : "Your details"}
+          </p>
+          <h3 id={titleId} className="text-xl font-bold text-navy-primary mt-1">
+            Request a Free Consultation
+          </h3>
+        </div>
+        {onClose && (
           <button
             type="button"
-            onClick={handleResetAndClose}
+            onClick={onClose}
             aria-label="Close consultation modal"
-            className="text-[#475467] hover:text-[#062653] text-xl font-bold leading-none cursor-pointer"
+            className="-m-1 rounded-md p-1 text-[#475467] hover:bg-[#F4F6F8] hover:text-navy-primary transition-colors cursor-pointer"
           >
-            &times;
+            <XIcon className="h-5 w-5" aria-hidden="true" />
           </button>
-        </div>
-        <form onSubmit={handleSubmit} className="mt-4 space-y-3.5">
-          <div>
-            <label
-              htmlFor="quote-name"
-              className="block text-xs font-semibold text-[#062653] mb-1"
+        )}
+      </div>
+
+      <div aria-hidden="true" className="mt-4 grid grid-cols-2 gap-1.5">
+        <span className="h-1 rounded-full bg-teal-accent" />
+        <span
+          className={`h-1 rounded-full transition-colors ${
+            step === 2 ? "bg-teal-accent" : "bg-[#E4E7EC]"
+          }`}
+        />
+      </div>
+
+      {step === 1 ? (
+        <div key="step-1" className="step-in mt-5">
+          <p className="text-sm text-[#475467]">
+            What would you like a consultation for?
+          </p>
+          <div
+            role="group"
+            aria-label="Solution needed"
+            className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2.5"
+          >
+            {PRODUCTS.map((product) => (
+              <button
+                key={product.id}
+                type="button"
+                data-tile
+                aria-pressed={solution === product.title}
+                onClick={() => choose(product.title)}
+                className={`${tile} ${
+                  solution === product.title ? tileActive : tileIdle
+                }`}
+              >
+                <span className="relative block h-16 w-full overflow-hidden rounded-md bg-slate-200">
+                  <Image
+                    src={product.image}
+                    alt=""
+                    fill
+                    sizes="140px"
+                    className="object-cover"
+                  />
+                </span>
+                <span className="mt-2 block text-xs font-semibold leading-snug text-navy-primary">
+                  {product.title}
+                </span>
+              </button>
+            ))}
+            <button
+              type="button"
+              data-tile
+              aria-pressed={solution === otherTopic}
+              onClick={() => choose(otherTopic)}
+              className={`${tile} ${
+                solution === otherTopic ? tileActive : tileIdle
+              }`}
             >
+              <span className="relative flex h-16 w-full items-center justify-center overflow-hidden rounded-md bg-gradient-to-br from-navy-primary to-[#12294a]">
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-6 -top-6 h-16 w-16 rounded-full bg-teal-accent/25 blur-xl"
+                />
+                <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-teal-accent/20 text-teal-accent ring-1 ring-teal-accent/40">
+                  <MessageCircleQuestionMarkIcon className="h-4.5 w-4.5" />
+                </span>
+              </span>
+              <span className="mt-2 block text-xs font-semibold leading-snug text-navy-primary">
+                Something else
+              </span>
+              <span className="block text-[11px] leading-snug text-[#667085]">
+                Not sure? We&apos;ll advise
+              </span>
+            </button>
+          </div>
+        </div>
+      ) : (
+        <form
+          key="step-2"
+          onSubmit={handleSubmit}
+          className="step-in mt-5 space-y-3.5"
+        >
+          <div className="flex items-center justify-between gap-3 rounded-lg bg-[#F4F6F8] px-3.5 py-2.5">
+            <p className="text-xs text-[#475467]">
+              Solution:{" "}
+              <span className="font-semibold text-navy-primary">
+                {solutionLabel}
+              </span>
+            </p>
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className="text-xs font-semibold text-teal-hover hover:underline cursor-pointer"
+            >
+              Change
+            </button>
+          </div>
+
+          <div>
+            <label htmlFor={`${uid}-name`} className={label}>
               Full Name
             </label>
             <input
-              id="quote-name"
+              id={`${uid}-name`}
+              data-first-field
               type="text"
               required
+              autoComplete="name"
               value={name}
               onChange={(e) => {
                 setName(e.target.value);
                 setSubmissionUnavailable(false);
               }}
               placeholder="e.g. Rajesh Kulkarni"
-              className="w-full rounded-md border border-[#D0D5DD] px-3 py-2 text-sm text-[#101828] focus:outline-none focus:border-[#00A88F]"
+              className={input}
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label
-                htmlFor="quote-phone"
-                className="block text-xs font-semibold text-[#062653] mb-1"
-              >
+              <label htmlFor={`${uid}-phone`} className={label}>
                 Phone Number
               </label>
               <input
-                id="quote-phone"
+                id={`${uid}-phone`}
                 type="tel"
                 required
+                autoComplete="tel"
                 value={phone}
                 onChange={(e) => {
                   setPhone(e.target.value);
                   setSubmissionUnavailable(false);
                 }}
                 placeholder="+91 89836 XXXXX"
-                className="w-full rounded-md border border-[#D0D5DD] px-3 py-2 text-sm text-[#101828] focus:outline-none focus:border-[#00A88F]"
+                className={input}
               />
             </div>
             <div>
-              <label
-                htmlFor="quote-location"
-                className="block text-xs font-semibold text-[#062653] mb-1"
-              >
+              <label htmlFor={`${uid}-location`} className={label}>
                 Project Location
               </label>
               <input
-                id="quote-location"
+                id={`${uid}-location`}
                 type="text"
                 value={location}
                 onChange={(e) => {
                   setLocation(e.target.value);
                   setSubmissionUnavailable(false);
                 }}
-                className="w-full rounded-md border border-[#D0D5DD] px-3 py-2 text-sm text-[#101828] focus:outline-none focus:border-[#00A88F]"
+                className={input}
               />
             </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="quote-solution"
-              className="block text-xs font-semibold text-[#062653] mb-1"
-            >
-              Solution Needed
-            </label>
-            <select
-              id="quote-solution"
-              value={solution || initialTopic}
-              onChange={(e) => {
-                setSolution(e.target.value);
-                setSubmissionUnavailable(false);
-              }}
-              className="w-full rounded-md border border-[#D0D5DD] px-3 py-2 text-sm text-[#101828] bg-white focus:outline-none focus:border-[#00A88F]"
-            >
-              {PRODUCTS.map((product) => (
-                <option key={product.id} value={product.title}>
-                  {product.title}
-                </option>
-              ))}
-              <option value="General Consultation">
-                General Fenestration Consultation
-              </option>
-              <option value="Custom Fenestration Requirement">
-                Custom Fenestration Requirement
-              </option>
-              <option value="New Project Enquiry">New Project Enquiry</option>
-            </select>
-          </div>
-
-          <div>
-            <label
-              htmlFor="quote-notes"
-              className="block text-xs font-semibold text-[#062653] mb-1"
-            >
-              Project Requirements (Optional)
-            </label>
-            <textarea
-              id="quote-notes"
-              rows={2}
-              value={notes}
-              onChange={(e) => {
-                setNotes(e.target.value);
-                setSubmissionUnavailable(false);
-              }}
-              placeholder="Approx. sq. ft., commercial or residential site..."
-              className="w-full rounded-md border border-[#D0D5DD] px-3 py-2 text-sm text-[#101828] focus:outline-none focus:border-[#00A88F]"
-            />
           </div>
 
           {errorMsg && (
@@ -262,28 +267,110 @@ export function ConsultationModal({
           )}
           {submissionUnavailable && (
             <p role="status" className="text-xs leading-relaxed text-amber-800">
-              Your details have not been sent because online submissions are
-              not connected yet. Please call{" "}
-              {BUSINESS_INFO.phones[0].display} or email {BUSINESS_INFO.email}.
+              Your details have not been sent because online submissions are not
+              connected yet. Please call {BUSINESS_INFO.phones[0].display} or
+              email {BUSINESS_INFO.email}.
             </p>
           )}
 
-          <div className="pt-2 flex items-center justify-end gap-3">
+          <div className="pt-2 flex items-center justify-between gap-3">
             <button
               type="button"
-              onClick={handleResetAndClose}
-              className="px-4 py-2 rounded text-xs sm:text-sm font-semibold border border-[#D0D5DD] text-[#062653] hover:bg-slate-50 cursor-pointer"
+              onClick={() => setStep(1)}
+              className="press px-4 py-2.5 rounded-lg text-sm font-semibold border border-[#D0D5DD] text-navy-primary hover:bg-slate-50 cursor-pointer"
             >
-              Cancel
+              Back
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded text-xs sm:text-sm font-semibold bg-[#00A88F] hover:bg-[#008f79] text-white cursor-pointer"
+              className="press px-5 py-2.5 rounded-lg text-sm font-semibold bg-navy-primary hover:bg-navy-secondary text-white shadow-[0_8px_20px_rgba(10,22,40,0.2)] cursor-pointer"
             >
               Submit Request
             </button>
           </div>
         </form>
+      )}
+    </div>
+  );
+}
+
+interface ConsultationModalProps {
+  isOpen: boolean;
+  initialTopic: string;
+  onClose: () => void;
+}
+
+export function ConsultationModal({
+  isOpen,
+  initialTopic,
+  onClose,
+}: ConsultationModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  // The form unmounts on close, so it starts fresh every time it opens.
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousFocus =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    const dialog = dialogRef.current;
+    const getFocusableElements = () =>
+      dialog?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab" || !dialog) return;
+      const focusableElements = getFocusableElements();
+      const firstElement = focusableElements?.[0];
+      const lastElement = focusableElements?.[focusableElements.length - 1];
+
+      if (!firstElement || !lastElement) {
+        event.preventDefault();
+        dialog.focus();
+      } else if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      previousFocus?.focus();
+    };
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quote-modal-title"
+      tabIndex={-1}
+      ref={dialogRef}
+      className="backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-navy-primary/70 backdrop-blur-[2px] p-4"
+      onClick={onClose}
+    >
+      <div
+        className="dialog-in bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl border border-[#E4E7EC]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <QuoteForm
+          initialTopic={initialTopic}
+          onClose={onClose}
+          titleId="quote-modal-title"
+        />
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import type { AccordionItem } from "@/data/fenestration";
 
@@ -37,22 +38,28 @@ export default function FaqAccordion({ items, idPrefix }: FaqAccordionProps) {
               aria-controls={panelId}
               className="w-full px-5 py-3.5 flex items-center justify-between gap-4 text-left cursor-pointer"
             >
-              <span className="text-xs sm:text-sm font-semibold text-[#062653]">
+              <span className="text-xs sm:text-sm font-semibold text-navy-primary">
                 {item.question}
               </span>
-              <span
+              <PlusIcon
                 aria-hidden="true"
-                className="text-base font-medium text-[#062653] shrink-0 leading-none"
-              >
-                {isOpen ? "−" : "+"}
-              </span>
+                className={`h-4 w-4 shrink-0 text-navy-primary motion-safe:transition-transform ${
+                  isOpen ? "rotate-45" : ""
+                }`}
+              />
             </button>
             <div
               id={panelId}
-              hidden={!isOpen}
-              className="px-5 pb-4 text-xs leading-relaxed text-[#475467]"
+              inert={!isOpen}
+              className={`grid motion-safe:transition-[grid-template-rows] motion-safe:duration-300 ${
+                isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+              }`}
             >
-              {item.answer}
+              <div className="overflow-hidden">
+                <p className="px-5 pb-4 text-xs leading-relaxed text-[#475467]">
+                  {item.answer}
+                </p>
+              </div>
             </div>
           </div>
         );
