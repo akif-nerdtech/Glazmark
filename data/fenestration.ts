@@ -19,6 +19,15 @@ export interface ProductItem {
   applicationsList: string[];
   projectTypes: string;
   specs?: { label: string; value: string }[];
+  /**
+   * Gallery photos, different from the main image. *-0 files are Glazmark's own illustrative images;
+   * the rest are free Unsplash License photos (unsplash.com/photos/<id>): facade 1523477593243,
+   * 1621831337128, 1763121379548; acp 1488972685288, 1759898897021, 1784889491737; wardrobe 1792270219156;
+   * partition 1706074740295, 1705909773171, 1637665637343, 1658799501561; railing 1758862528822,
+   * 1762545444269, 1766156181041, 1785632662301; shower 1771929662486, 1771239048293, 1571781418606;
+   * mesh 1789857431858, 1758998222336.
+   */
+  gallery?: { src: string; alt: string }[];
   faqs: AccordionItem[];
 }
 
@@ -147,6 +156,20 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/card-facade.jpg",
     imageAlt:
       "Modern commercial building exterior with a structural glass facade",
+    gallery: [
+      {
+        src: "/images/gallery/facade-1.jpg",
+        alt: "Angular glass curtain wall reflecting the sky",
+      },
+      {
+        src: "/images/gallery/facade-2.jpg",
+        alt: "Curved high-rise with continuous blue glass facade",
+      },
+      {
+        src: "/images/gallery/facade-3.jpg",
+        alt: "Glass facade with deep vertical fins on an office building",
+      },
+    ],
     whatIsTitle: "What is a glass facade?",
     whatIsDescription:
       "A glass facade is an exterior building envelope that uses glass panels, generally supported by aluminium framing or other engineered structural systems. We plan structural glazing, curtain wall and aluminium-supported facades with toughened, laminated, double-glazed (DGU) or solar-control / Low-E glass. Building height, wind loads, glass thickness, safety and solar exposure are evaluated before the design is finalised.",
@@ -267,6 +290,20 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/product-acp.jpg",
     imageAlt:
       "Commercial building with silver aluminium composite panel (ACP) cladding and a glass curtain wall",
+    gallery: [
+      {
+        src: "/images/gallery/acp-1.jpg",
+        alt: "Folded metal composite panels wrapping a building exterior",
+      },
+      {
+        src: "/images/gallery/acp-2.jpg",
+        alt: "Silver metal cladding on a sharply angled modern building",
+      },
+      {
+        src: "/images/gallery/acp-3.jpg",
+        alt: "Orange composite panel cladding with dark window openings",
+      },
+    ],
     whatIsTitle: "What is ACP (aluminium composite panel)?",
     whatIsDescription:
       "ACP is two aluminium sheets bonded to a core material, giving a lightweight yet rigid panel. It is used for building elevations, facades, shop fronts, interior wall panelling, column coverings and branding. Finishes include wooden, metallic, matte, glossy, solid colour and stone-inspired textures, subject to availability. We handle measurement, panel selection, fabrication, support framework and installation, and suggest the right thickness, finish and fixing method for your project.",
@@ -381,6 +418,16 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/product-wardrobe.jpg",
     imageAlt:
       "Modern walk-in wardrobe featuring sleek dark aluminium-framed glass profile doors",
+    gallery: [
+      {
+        src: "/images/gallery/wardrobe-0.jpg",
+        alt: "Walk-in wardrobe with lit glass profile doors in a bedroom",
+      },
+      {
+        src: "/images/gallery/wardrobe-1.jpg",
+        alt: "Walk-in closet with glass-fronted cabinet doors",
+      },
+    ],
     whatIsTitle: "What is a wardrobe profile door?",
     whatIsDescription:
       "A wardrobe profile door is a shutter made of a slim aluminium frame with a glass or panel insert. It can be hinged or sliding, resists swelling from moisture and gives a wardrobe a light, premium look.",
@@ -443,6 +490,28 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/hero-partition.jpg",
     imageAlt:
       "Modern corporate conference room enclosed with slim dark-framed glass partitions",
+    gallery: [
+      {
+        src: "/images/gallery/partition-0.jpg",
+        alt: "Slim black-frame glass partition enclosing an office meeting room",
+      },
+      {
+        src: "/images/gallery/partition-1.jpg",
+        alt: "Glass-walled meeting room in an open office",
+      },
+      {
+        src: "/images/gallery/partition-2.jpg",
+        alt: "Private office behind a frameless glass partition",
+      },
+      {
+        src: "/images/gallery/partition-3.jpg",
+        alt: "Office corridor lined with glass partitions",
+      },
+      {
+        src: "/images/gallery/partition-4.jpg",
+        alt: "Bright open office divided by glass walls",
+      },
+    ],
     whatIsTitle: "What is a slim glass partition?",
     whatIsDescription:
       "A slim glass partition is an interior space-dividing system that uses glass panels supported by narrow aluminium profiles. It creates separate areas, such as office cabins, meeting rooms or living and dining zones, while keeping an open, modern look and letting natural light flow through. Glass options, frame finishes, sizes and configurations are chosen to suit each project.",
@@ -562,6 +631,28 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/hero-railing.jpg",
     imageAlt:
       "Premium frameless glass balcony railing on a luxury terrace at sunset",
+    gallery: [
+      {
+        src: "/images/gallery/railing-0.jpg",
+        alt: "Frameless glass railing on a terrace overlooking the sea at sunset",
+      },
+      {
+        src: "/images/gallery/railing-1.jpg",
+        alt: "Glass balcony railing along a building facade",
+      },
+      {
+        src: "/images/gallery/railing-2.jpg",
+        alt: "Outdoor staircase with glass railing and wooden deck",
+      },
+      {
+        src: "/images/gallery/railing-3.jpg",
+        alt: "Glass railing panels held by stainless steel fittings",
+      },
+      {
+        src: "/images/gallery/railing-4.jpg",
+        alt: "High-rise balconies with blue glass railings",
+      },
+    ],
     whatIsTitle: "What is a premium glass railing?",
     whatIsDescription:
       "A premium glass railing is a modern railing system made with safety glass panels and specially designed supporting hardware. Unlike metal or concrete railings, it keeps views open and lets natural light through. We offer frameless, stainless steel and aluminium-profile systems in toughened or laminated safety glass, with clear, tinted or frosted finishes and a choice of hardware.",
@@ -719,6 +810,24 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/product-shower.jpg",
     imageAlt:
       "Modern luxury bathroom with frameless toughened glass shower cubicle",
+    gallery: [
+      {
+        src: "/images/gallery/shower-0.jpg",
+        alt: "Corner glass shower cubicle with black fittings in a grey bathroom",
+      },
+      {
+        src: "/images/gallery/shower-1.jpg",
+        alt: "Frameless glass shower enclosure with marble walls",
+      },
+      {
+        src: "/images/gallery/shower-2.jpg",
+        alt: "Glass shower cubicle in a modern bathroom with vanity",
+      },
+      {
+        src: "/images/gallery/shower-3.jpg",
+        alt: "Clear glass shower screen in a tiled bathroom",
+      },
+    ],
     whatIsTitle: "What is a bathroom shower cubicle?",
     whatIsDescription:
       "A bathroom shower cubicle is an enclosed bathing space made with glass panels and suitable hardware. It separates the shower from the rest of the bathroom, controls water splashes and keeps the surrounding floor comparatively dry. We offer frameless cubicles, glass shower partitions, sliding shower doors and corner enclosures in toughened safety glass, with a choice of glass finishes, hardware, opening styles and configurations to suit your layout.",
@@ -840,6 +949,20 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/product-mesh.jpg",
     imageAlt:
       "Modern sliding patio door fitted with pleated mosquito mesh screen",
+    gallery: [
+      {
+        src: "/images/gallery/mesh-0.jpg",
+        alt: "Pleated mosquito mesh on a sliding door opening onto a garden",
+      },
+      {
+        src: "/images/gallery/mesh-1.jpg",
+        alt: "Fine insect mesh screen on a window frame",
+      },
+      {
+        src: "/images/gallery/mesh-2.jpg",
+        alt: "Black-framed windows fitted with insect screens",
+      },
+    ],
     whatIsTitle: "What is pleated mosquito mesh?",
     whatIsDescription:
       "Pleated mosquito mesh, also called folding or retractable pleated mosquito net, is an insect screen with an accordion-style folding design. It slides sideways on a smooth track in a durable aluminium frame and stacks neatly to one side when not in use, leaving the view and access clear. The fine mesh keeps mosquitoes, flies and other insects out while letting fresh air and natural light in. Each system is customised to the size of your door or window.",
@@ -958,6 +1081,12 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/product-grill.jpg",
     imageAlt:
       "Residential apartment balcony fitted with vertical stainless steel invisible safety grills",
+    gallery: [
+      {
+        src: "/images/gallery/grill-0.jpg",
+        alt: "Invisible grill cables on a high-rise balcony with a city view",
+      },
+    ],
     whatIsTitle: "What is an invisible grill?",
     whatIsDescription:
       "An invisible grill is a modern safety barrier made from thin, high-tensile stainless steel cables installed vertically or horizontally across balconies and windows with precision-engineered fixings. Unlike heavy metal grills, it keeps the view, natural light and ventilation open. Cables come with protective coatings for corrosion resistance, and secure anchoring keeps them correctly tensioned. Each installation is customised to the balcony or window size.",
@@ -1096,7 +1225,7 @@ export const FAQ_ITEMS: AccordionItem[] = [
     id: "location",
     question: "Where is Glazmark Fenestration located?",
     answer:
-      "We are based in Kamatwade, Nashik, Maharashtra (422008), and work on projects across Nashik and nearby regions.",
+      "We are based in Nashik, Maharashtra, and work on projects across Nashik and nearby regions.",
   },
   {
     id: "projects",

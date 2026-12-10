@@ -15,23 +15,16 @@ export const BUSINESS_INFO = {
   ],
   // ponytail: assumes WhatsApp is on the primary number; change here if not.
   whatsapp: "918983631496",
-  email: "glazmark.fenes@gmail.com",
+  email: "sales@glazmarkfenestration.com",
+  // Only the city is published (no street address).
   address: {
-    streetAddress: "7, Akash Appt-1, Near Kamal Nagar",
-    area: "Kamatwade",
     locality: "Nashik",
     region: "Maharashtra",
-    postalCode: "422008",
     country: "IN",
   },
 } as const;
 
-export const BUSINESS_STREET_ADDRESS = `${BUSINESS_INFO.address.streetAddress}, ${BUSINESS_INFO.address.area}`;
-
-export const BUSINESS_ADDRESS = [
-  BUSINESS_STREET_ADDRESS,
-  `${BUSINESS_INFO.address.locality} ${BUSINESS_INFO.address.postalCode}`,
-].join(", ");
+export const BUSINESS_ADDRESS = `${BUSINESS_INFO.address.locality}, ${BUSINESS_INFO.address.region}`;
 
 export const BUSINESS_PHONE_SUMMARY = BUSINESS_INFO.phones
   .map((phone) => phone.display)

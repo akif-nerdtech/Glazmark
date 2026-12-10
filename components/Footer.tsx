@@ -6,7 +6,7 @@ import { PRODUCTS } from "@/data/fenestration";
 import {
   BUSINESS_INFO,
   BUSINESS_PHONE_SUMMARY,
-  BUSINESS_STREET_ADDRESS,
+  BUSINESS_ADDRESS,
   whatsappHref,
 } from "@/data/business";
 import { ArrowRightIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
@@ -160,10 +160,7 @@ export default function Footer({
               </li>
               <li className="flex gap-3">
                 <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-teal-accent" />
-                <span className="leading-relaxed">
-                  {BUSINESS_STREET_ADDRESS}, {BUSINESS_INFO.address.locality}{" "}
-                  {BUSINESS_INFO.address.postalCode}
-                </span>
+                <span className="leading-relaxed">{BUSINESS_ADDRESS}</span>
               </li>
             </ul>
           </div>
