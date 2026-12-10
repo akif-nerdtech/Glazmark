@@ -129,9 +129,14 @@ button:focus-visible {
   animation: rise-in 200ms var(--ease-smooth);
 }
 
+.menu-in {
+  animation: rise-in 260ms var(--ease-smooth) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dialog-in,
-  .step-in {
+  .step-in,
+  .menu-in {
     animation: fade-in 150ms linear;
   }
 }
@@ -205,3 +210,4 @@ button:focus-visible {
     }
   }
 }
+

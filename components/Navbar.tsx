@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PRODUCTS } from "@/data/fenestration";
-import { BUSINESS_INFO } from "@/data/business";
-import { MenuIcon, PhoneIcon, XIcon } from "lucide-react";
+import { BUSINESS_INFO, whatsappHref } from "@/data/business";
+import { ArrowRightIcon, MenuIcon, PhoneIcon, XIcon } from "lucide-react";
+import { WhatsAppIcon } from "@/components/Icons";
 
 interface NavbarProps {
   onOpenQuote: (topic?: string) => void;
@@ -26,6 +27,20 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
   const handleLinkClick = () => {
     setMobileOpen(false);
   };
+
+  // Full-screen menu: freeze the page behind it and close on Escape.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) =>
+      e.key === "Escape" && setMobileOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      root.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobileOpen]);
   const isProductRoute =
     pathname.startsWith("/products") ||
     PRODUCTS.some((product) => pathname === `/${product.slug}`);
@@ -104,48 +119,108 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
         </button>
       </div>
 
-      <div
-        id="mobile-navigation"
-        hidden={!mobileOpen}
-        className="md:hidden bg-white border-t border-[#E4E7EC] px-4 py-4 space-y-3 shadow-md"
-      >
-        <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={handleLinkClick}
-              aria-current={activeHref === link.href ? "page" : undefined}
-              className={`px-3 py-2.5 rounded-md text-sm transition-colors ${
-                activeHref === link.href
-                  ? "bg-teal-accent/10 font-semibold text-teal-accent"
-                  : "font-medium text-navy-primary hover:bg-[#F4F6F8] hover:text-teal-accent"
-              }`}
+      {mobileOpen && (
+        <div
+          id="mobile-navigation"
+          className="menu-in md:hidden fixed inset-x-0 top-16 bottom-0 z-50 flex flex-col overflow-y-auto bg-white"
+        >
+          <nav aria-label="Mobile Navigation" className="px-4 pt-4">
+            {NAV_LINKS.map((link, i) => {
+              const isActive = activeHref === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={handleLinkClick}
+                  aria-current={isActive ? "page" : undefined}
+                  style={{ animationDelay: `${40 + i * 40}ms` }}
+                  className={`menu-in group flex items-center justify-between border-b border-[#F0F2F5] py-4 text-2xl font-semibold tracking-tight ${
+                    isActive ? "text-teal-accent" : "text-navy-primary"
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="w-6 text-xs font-medium tabular-nums text-[#98A2B3]">
+                      0{i + 1}
+                    </span>
+                    {link.label}
+                  </span>
+                  <ArrowRightIcon
+                    aria-hidden="true"
+                    className={`h-5 w-5 transition-transform group-active:translate-x-1 ${
+                      isActive ? "text-teal-accent" : "text-[#98A2B3]"
+                    }`}
+                  />
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div
+            className="menu-in px-4 pt-6"
+            style={{ animationDelay: "200ms" }}
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-accent">
+              Products
+            </p>
+            <ul className="mt-3 grid grid-cols-2 gap-2">
+              {PRODUCTS.map((product) => (
+                <li key={product.id}>
+                  <Link
+                    href={`/${product.slug}`}
+                    onClick={handleLinkClick}
+                    className="press flex items-center gap-2.5 rounded-lg border border-[#E4E7EC] p-1.5 pr-2 text-xs font-medium leading-snug text-navy-primary"
+                  >
+                    <Image
+                      src={product.image}
+                      alt=""
+                      width={40}
+                      height={40}
+                      className="h-10 w-10 shrink-0 rounded-lg object-cover"
+                    />
+                    {product.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div
+            className="menu-in mt-auto border-t border-[#E4E7EC] bg-[#F8FAFC] px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] grid grid-cols-2 gap-2"
+            style={{ animationDelay: "240ms" }}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenQuote("General Consultation");
+              }}
+              className="press col-span-2 inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-navy-primary text-sm font-semibold text-white cursor-pointer"
             >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="pt-2 border-t border-[#E4E7EC] grid gap-2">
-          <a
-            href={BUSINESS_INFO.phones[0].href}
-            className="press inline-flex items-center justify-center gap-2 border border-navy-primary/20 text-navy-primary text-sm font-semibold px-5 py-2.5 rounded-lg"
-          >
-            <PhoneIcon className="h-4 w-4" />
-            Call us
-          </a>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenQuote("General Consultation");
-            }}
-            className="press w-full bg-teal-accent hover:bg-teal-hover text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer"
-          >
-            Get a Quote
-          </button>
+              Get a Quote
+              <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <a
+              href={BUSINESS_INFO.phones[0].href}
+              className="press inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#D0D5DD] bg-white text-sm font-semibold text-navy-primary"
+            >
+              <PhoneIcon
+                className="h-4 w-4 text-teal-hover"
+                aria-hidden="true"
+              />
+              Call
+            </a>
+            <a
+              href={whatsappHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="press inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#D0D5DD] bg-white text-sm font-semibold text-navy-primary"
+            >
+              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+              WhatsApp
+            </a>
+          </div>
         </div>
-      </div>
+      )}
     </header>
   );
 }

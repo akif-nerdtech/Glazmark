@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ProductItem } from "@/data/fenestration";
@@ -27,6 +28,18 @@ export default function ProductDetailClient({
   relatedProducts,
 }: ProductDetailClientProps) {
   const { isOpen, topic, openQuote, closeQuote } = useQuoteModal(product.title);
+  // Mobile action bar appears once the hero (with its own CTAs) has scrolled away.
+  const heroRef = useRef<HTMLElement>(null);
+  const [pastHero, setPastHero] = useState(false);
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setPastHero(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
 
   const secondaryCta =
     "press inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-lg border border-[#D0D5DD] bg-white pl-2.5 pr-4 text-sm font-semibold text-navy-primary hover:border-navy-primary/40 hover:bg-[#F8FAFC] transition-colors";
@@ -52,7 +65,7 @@ export default function ProductDetailClient({
       <Navbar onOpenQuote={openQuote} />
 
       <main className="flex-1">
-        <section className="bg-[#F4F6F8] py-12 sm:py-16">
+        <section ref={heroRef} className="bg-[#F4F6F8] py-12 sm:py-16">
           <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-5">
@@ -267,6 +280,45 @@ export default function ProductDetailClient({
         ctaSubtitle={`Call ${BUSINESS_PHONE_SUMMARY}`}
         ctaTopic={product.title}
       />
+
+      {/* Mobile: spacer so the footer ends above the fixed bar. */}
+      <div
+        aria-hidden="true"
+        className="h-[calc(73px+env(safe-area-inset-bottom))] bg-navy-secondary md:hidden"
+      />
+      <div
+        inert={!pastHero}
+        className={`md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#E4E7EC] bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md shadow-[0_-8px_24px_rgba(10,22,40,0.08)] motion-safe:transition-transform motion-safe:duration-300 ${
+          pastHero ? "translate-y-0" : "translate-y-full"
+        }`}
+      >
+        <div className="flex gap-2">
+          <a
+            href={BUSINESS_INFO.phones[0].href}
+            aria-label={`Call ${BUSINESS_INFO.phones[0].display}`}
+            className="press inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#D0D5DD] bg-white text-teal-hover"
+          >
+            <PhoneIcon className="h-5 w-5" aria-hidden="true" />
+          </a>
+          <a
+            href={whatsappHref(product.title)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            className="press inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#D0D5DD] bg-white text-[#25D366]"
+          >
+            <WhatsAppIcon className="h-5 w-5" />
+          </a>
+          <button
+            type="button"
+            onClick={() => openQuote(product.title)}
+            className="press inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-navy-primary text-sm font-semibold text-white cursor-pointer"
+          >
+            Get a Quote
+            <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
 
       <ConsultationModal
         key={topic}

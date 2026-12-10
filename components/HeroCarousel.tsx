@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRightIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { HERO_SLIDES } from "@/data/fenestration";
@@ -71,7 +72,7 @@ export default function HeroCarousel({
           setHasFocus(false);
         }
       }}
-      className="relative w-full flex-1 min-h-[520px] sm:min-h-[570px] lg:min-h-[610px] pb-20 sm:pb-24 overflow-hidden flex items-center bg-navy-primary"
+      className="relative w-full flex-1 min-h-[520px] sm:min-h-[570px] lg:min-h-[610px] pb-20 sm:pb-24 overflow-hidden flex items-end sm:items-center bg-navy-primary"
     >
       <div aria-hidden="true" className="parallax-bg absolute inset-0">
         {HERO_SLIDES.map((slide, idx) => (
@@ -105,7 +106,7 @@ export default function HeroCarousel({
         className="absolute inset-0 sm:hidden"
         style={{
           background:
-            "linear-gradient(180deg, rgba(10,22,40, 0.92) 0%, rgba(10,22,40, 0.85) 65%, rgba(10,22,40, 0.72) 100%)",
+            "linear-gradient(180deg, rgba(10,22,40, 0.25) 0%, rgba(10,22,40, 0.55) 40%, rgba(10,22,40, 0.92) 70%, rgba(10,22,40, 0.96) 100%)",
         }}
       />
 
@@ -123,18 +124,22 @@ export default function HeroCarousel({
             {activeSlide.description}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:flex">
             <button
               type="button"
               onClick={() => onConsult(activeSlide.label)}
-              className="bg-teal-accent hover:bg-teal-hover text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded transition-colors shadow-xs cursor-pointer"
+              className="press group inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-teal-accent px-6 text-sm font-semibold text-navy-primary hover:bg-white cursor-pointer"
             >
               {activeSlide.primaryCta}
+              <ArrowRightIcon
+                aria-hidden="true"
+                className="hidden h-4 w-4 transition-transform group-hover:translate-x-0.5 min-[400px]:block"
+              />
             </button>
             <button
               type="button"
               onClick={onExplore}
-              className="bg-white hover:bg-slate-100 text-navy-primary text-xs sm:text-sm font-semibold px-5 py-2.5 rounded transition-colors shadow-xs cursor-pointer"
+              className="press inline-flex h-12 items-center justify-center whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/20 cursor-pointer"
             >
               {activeSlide.secondaryCta}
             </button>
