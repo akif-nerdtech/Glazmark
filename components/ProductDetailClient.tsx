@@ -163,13 +163,7 @@ export default function ProductDetailClient({
             </div>
 
             {product.gallery && (
-              <ProductGallery
-                title={product.title}
-                images={[
-                  { src: product.image, alt: product.imageAlt },
-                  ...product.gallery,
-                ]}
-              />
+              <ProductGallery title={product.title} images={product.gallery} />
             )}
 
             <div>

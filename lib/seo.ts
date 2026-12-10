@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PRODUCTS, type ProductItem } from "@/data/fenestration";
 import { BUSINESS_INFO } from "@/data/business";
 
-export const SITE_URL = "https://glazmarkfenestration.com";
+export const SITE_URL = "https://www.glazmarkfenestration.com";
 
 export const LOCAL_BUSINESS_SCHEMA = {
   "@context": "https://schema.org",

@@ -19,7 +19,14 @@ export interface ProductItem {
   applicationsList: string[];
   projectTypes: string;
   specs?: { label: string; value: string }[];
-  /** Extra photos for the product gallery; the main image is always shown first. */
+  /**
+   * Gallery photos, different from the main image. *-0 files are Glazmark's own illustrative images;
+   * the rest are free Unsplash License photos (unsplash.com/photos/<id>): facade 1523477593243,
+   * 1621831337128, 1763121379548; acp 1488972685288, 1759898897021, 1784889491737; wardrobe 1792270219156;
+   * partition 1706074740295, 1705909773171, 1637665637343, 1658799501561; railing 1758862528822,
+   * 1762545444269, 1766156181041, 1785632662301; shower 1771929662486, 1771239048293, 1571781418606;
+   * mesh 1789857431858, 1758998222336.
+   */
   gallery?: { src: string; alt: string }[];
   faqs: AccordionItem[];
 }
@@ -151,8 +158,16 @@ export const PRODUCTS: ProductItem[] = [
       "Modern commercial building exterior with a structural glass facade",
     gallery: [
       {
-        src: "/images/hero-facade.jpg",
-        alt: "Glass facade on a modern multi-storey building",
+        src: "/images/gallery/facade-1.jpg",
+        alt: "Angular glass curtain wall reflecting the sky",
+      },
+      {
+        src: "/images/gallery/facade-2.jpg",
+        alt: "Curved high-rise with continuous blue glass facade",
+      },
+      {
+        src: "/images/gallery/facade-3.jpg",
+        alt: "Glass facade with deep vertical fins on an office building",
       },
     ],
     whatIsTitle: "What is a glass facade?",
@@ -275,6 +290,20 @@ export const PRODUCTS: ProductItem[] = [
     image: "/images/product-acp.jpg",
     imageAlt:
       "Commercial building with silver aluminium composite panel (ACP) cladding and a glass curtain wall",
+    gallery: [
+      {
+        src: "/images/gallery/acp-1.jpg",
+        alt: "Folded metal composite panels wrapping a building exterior",
+      },
+      {
+        src: "/images/gallery/acp-2.jpg",
+        alt: "Silver metal cladding on a sharply angled modern building",
+      },
+      {
+        src: "/images/gallery/acp-3.jpg",
+        alt: "Orange composite panel cladding with dark window openings",
+      },
+    ],
     whatIsTitle: "What is ACP (aluminium composite panel)?",
     whatIsDescription:
       "ACP is two aluminium sheets bonded to a core material, giving a lightweight yet rigid panel. It is used for building elevations, facades, shop fronts, interior wall panelling, column coverings and branding. Finishes include wooden, metallic, matte, glossy, solid colour and stone-inspired textures, subject to availability. We handle measurement, panel selection, fabrication, support framework and installation, and suggest the right thickness, finish and fixing method for your project.",
@@ -391,8 +420,12 @@ export const PRODUCTS: ProductItem[] = [
       "Modern walk-in wardrobe featuring sleek dark aluminium-framed glass profile doors",
     gallery: [
       {
-        src: "/images/gallery-wardrobe.jpg",
+        src: "/images/gallery/wardrobe-0.jpg",
         alt: "Walk-in wardrobe with lit glass profile doors in a bedroom",
+      },
+      {
+        src: "/images/gallery/wardrobe-1.jpg",
+        alt: "Walk-in closet with glass-fronted cabinet doors",
       },
     ],
     whatIsTitle: "What is a wardrobe profile door?",
@@ -459,8 +492,24 @@ export const PRODUCTS: ProductItem[] = [
       "Modern corporate conference room enclosed with slim dark-framed glass partitions",
     gallery: [
       {
-        src: "/images/gallery-partition.jpg",
+        src: "/images/gallery/partition-0.jpg",
         alt: "Slim black-frame glass partition enclosing an office meeting room",
+      },
+      {
+        src: "/images/gallery/partition-1.jpg",
+        alt: "Glass-walled meeting room in an open office",
+      },
+      {
+        src: "/images/gallery/partition-2.jpg",
+        alt: "Private office behind a frameless glass partition",
+      },
+      {
+        src: "/images/gallery/partition-3.jpg",
+        alt: "Office corridor lined with glass partitions",
+      },
+      {
+        src: "/images/gallery/partition-4.jpg",
+        alt: "Bright open office divided by glass walls",
       },
     ],
     whatIsTitle: "What is a slim glass partition?",
@@ -584,8 +633,24 @@ export const PRODUCTS: ProductItem[] = [
       "Premium frameless glass balcony railing on a luxury terrace at sunset",
     gallery: [
       {
-        src: "/images/gallery-railing.jpg",
+        src: "/images/gallery/railing-0.jpg",
         alt: "Frameless glass railing on a terrace overlooking the sea at sunset",
+      },
+      {
+        src: "/images/gallery/railing-1.jpg",
+        alt: "Glass balcony railing along a building facade",
+      },
+      {
+        src: "/images/gallery/railing-2.jpg",
+        alt: "Outdoor staircase with glass railing and wooden deck",
+      },
+      {
+        src: "/images/gallery/railing-3.jpg",
+        alt: "Glass railing panels held by stainless steel fittings",
+      },
+      {
+        src: "/images/gallery/railing-4.jpg",
+        alt: "High-rise balconies with blue glass railings",
       },
     ],
     whatIsTitle: "What is a premium glass railing?",
@@ -747,8 +812,20 @@ export const PRODUCTS: ProductItem[] = [
       "Modern luxury bathroom with frameless toughened glass shower cubicle",
     gallery: [
       {
-        src: "/images/gallery-shower.jpg",
+        src: "/images/gallery/shower-0.jpg",
         alt: "Corner glass shower cubicle with black fittings in a grey bathroom",
+      },
+      {
+        src: "/images/gallery/shower-1.jpg",
+        alt: "Frameless glass shower enclosure with marble walls",
+      },
+      {
+        src: "/images/gallery/shower-2.jpg",
+        alt: "Glass shower cubicle in a modern bathroom with vanity",
+      },
+      {
+        src: "/images/gallery/shower-3.jpg",
+        alt: "Clear glass shower screen in a tiled bathroom",
       },
     ],
     whatIsTitle: "What is a bathroom shower cubicle?",
@@ -874,8 +951,16 @@ export const PRODUCTS: ProductItem[] = [
       "Modern sliding patio door fitted with pleated mosquito mesh screen",
     gallery: [
       {
-        src: "/images/gallery-mesh.jpg",
+        src: "/images/gallery/mesh-0.jpg",
         alt: "Pleated mosquito mesh on a sliding door opening onto a garden",
+      },
+      {
+        src: "/images/gallery/mesh-1.jpg",
+        alt: "Fine insect mesh screen on a window frame",
+      },
+      {
+        src: "/images/gallery/mesh-2.jpg",
+        alt: "Black-framed windows fitted with insect screens",
       },
     ],
     whatIsTitle: "What is pleated mosquito mesh?",
@@ -998,7 +1083,7 @@ export const PRODUCTS: ProductItem[] = [
       "Residential apartment balcony fitted with vertical stainless steel invisible safety grills",
     gallery: [
       {
-        src: "/images/gallery-grill.jpg",
+        src: "/images/gallery/grill-0.jpg",
         alt: "Invisible grill cables on a high-rise balcony with a city view",
       },
     ],
