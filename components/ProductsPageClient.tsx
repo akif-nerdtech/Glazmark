@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRightIcon } from "lucide-react";
 import { PRODUCTS } from "@/data/fenestration";
 import { BUSINESS_PHONE_SUMMARY } from "@/data/business";
 import { useQuoteModal } from "@/hooks/useQuoteModal";
@@ -51,9 +52,13 @@ export default function ProductsPageClient() {
               <button
                 type="button"
                 onClick={() => openQuote("Custom Fenestration Requirement")}
-                className="mt-5 bg-teal-accent hover:bg-teal-hover text-white text-xs font-semibold px-4 py-2 rounded transition-colors cursor-pointer"
+                className="press group mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-teal-accent px-5 text-sm font-semibold text-navy-primary hover:bg-white cursor-pointer"
               >
-                Talk to Us
+                Talk to us
+                <ArrowRightIcon
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                />
               </button>
             </article>
           </div>
