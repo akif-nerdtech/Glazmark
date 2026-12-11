@@ -7,6 +7,8 @@ import { PRODUCTS } from "@/data/fenestration";
 import { BUSINESS_INFO } from "@/data/business";
 import { validateEnquiry } from "@/lib/validation";
 
+const FORMSPREE_URL = "https://formspree.io/f/xdezekqo";
+
 const isProduct = (topic: string) =>
   PRODUCTS.some((product) => product.title === topic);
 
@@ -47,7 +49,9 @@ export function QuoteForm({
   // Opened from a product: the product is already chosen, so start on step 2.
   const [step, setStep] = useState<1 | 2>(isProduct(initialTopic) ? 2 : 1);
   const [errorMsg, setErrorMsg] = useState("");
-  const [submissionUnavailable, setSubmissionUnavailable] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">(
+    "idle",
+  );
   const rootRef = useRef<HTMLDivElement>(null);
   const skipFocus = useRef(!autoFocus);
 
@@ -63,21 +67,47 @@ export function QuoteForm({
       ?.focus();
   }, [step]);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "sending") return;
     const error = validateEnquiry(name, phone);
     if (error) {
       setErrorMsg(error);
-      setSubmissionUnavailable(false);
+      setStatus("idle");
       return;
     }
     setErrorMsg("");
-    setSubmissionUnavailable(true);
+    setStatus("sending");
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          phone: phone.trim(),
+          location: location.trim(),
+          solution,
+          page: window.location.href,
+          _subject: `New enquiry: ${solution || "General"} – ${name.trim()}`,
+          // Honeypot: bots fill hidden fields, Formspree drops those submissions.
+          _gotcha: new FormData(e.currentTarget).get("_gotcha") ?? "",
+        }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus("sent");
+      const w = window as unknown as { dataLayer?: unknown[] };
+      w.dataLayer?.push({ event: "generate_lead", solution });
+    } catch {
+      setStatus("failed");
+    }
   };
 
   const choose = (value: string) => {
     setSolution(value);
-    setSubmissionUnavailable(false);
+    setStatus("idle");
     setStep(2);
   };
   // Non-product entry points (navbar, footer, custom card) keep their topic for "something else".
@@ -120,7 +150,20 @@ export function QuoteForm({
         />
       </div>
 
-      {step === 1 ? (
+      {status === "sent" ? (
+        <div
+          role="status"
+          className="step-in mt-6 rounded-lg bg-[#EAF8F5] border border-[#BFE8DF] p-5"
+        >
+          <p className="text-sm font-semibold text-navy-primary">
+            Thank you, {name.trim().split(" ")[0]}. Your request has been sent.
+          </p>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#475467]">
+            Our team will call you on {phone.trim()} shortly. For anything
+            urgent, call {BUSINESS_INFO.phones[0].display}.
+          </p>
+        </div>
+      ) : step === 1 ? (
         <div key="step-1" className="step-in mt-5">
           <p className="text-sm text-[#475467]">
             What would you like a consultation for?
@@ -217,7 +260,7 @@ export function QuoteForm({
               value={name}
               onChange={(e) => {
                 setName(e.target.value);
-                setSubmissionUnavailable(false);
+                setStatus("idle");
               }}
               placeholder="e.g. Rajesh Kulkarni"
               className={input}
@@ -237,7 +280,7 @@ export function QuoteForm({
                 value={phone}
                 onChange={(e) => {
                   setPhone(e.target.value);
-                  setSubmissionUnavailable(false);
+                  setStatus("idle");
                 }}
                 placeholder="+91 89836 XXXXX"
                 className={input}
@@ -254,7 +297,7 @@ export function QuoteForm({
                 placeholder="City, e.g. Nashik, Pune, Mumbai"
                 onChange={(e) => {
                   setLocation(e.target.value);
-                  setSubmissionUnavailable(false);
+                  setStatus("idle");
                 }}
                 className={input}
               />
@@ -266,11 +309,18 @@ export function QuoteForm({
               {errorMsg}
             </p>
           )}
-          {submissionUnavailable && (
-            <p role="status" className="text-xs leading-relaxed text-amber-800">
-              Your details have not been sent because online submissions are not
-              connected yet. Please call {BUSINESS_INFO.phones[0].display} or
-              email {BUSINESS_INFO.email}.
+          <input
+            type="text"
+            name="_gotcha"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
+          {status === "failed" && (
+            <p role="alert" className="text-xs leading-relaxed text-red-600">
+              Sorry, your request could not be sent. Please try again, or call{" "}
+              {BUSINESS_INFO.phones[0].display} or email {BUSINESS_INFO.email}.
             </p>
           )}
 
@@ -284,9 +334,10 @@ export function QuoteForm({
             </button>
             <button
               type="submit"
-              className="press px-5 py-2.5 rounded-lg text-sm font-semibold bg-navy-primary hover:bg-navy-secondary text-white shadow-[0_8px_20px_rgba(10,22,40,0.2)] cursor-pointer"
+              disabled={status === "sending"}
+              className="press px-5 py-2.5 rounded-lg text-sm font-semibold bg-navy-primary hover:bg-navy-secondary text-white shadow-[0_8px_20px_rgba(10,22,40,0.2)] cursor-pointer disabled:opacity-60 disabled:cursor-wait"
             >
-              Submit Request
+              {status === "sending" ? "Sending…" : "Submit Request"}
             </button>
           </div>
         </form>
