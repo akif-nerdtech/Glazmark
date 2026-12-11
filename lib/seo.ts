@@ -1,13 +1,24 @@
 import type { Metadata } from "next";
 import { PRODUCTS, type ProductItem } from "@/data/fenestration";
-import { BUSINESS_INFO } from "@/data/business";
+import { BUSINESS_INFO, SERVICE_CITIES } from "@/data/business";
 
 export const SITE_URL = "https://www.glazmarkfenestration.com";
 
+const AREA_SERVED = [
+  { "@type": "State", name: "Maharashtra" },
+  ...SERVICE_CITIES.map((name) => ({ "@type": "City", name })),
+];
+
 export const LOCAL_BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": `${SITE_URL}/#business`,
   name: BUSINESS_INFO.name,
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/glazmark-logo.png`,
+  image: `${SITE_URL}/images/hero-facade.jpg`,
+  description:
+    "Glass facades, ACP cladding, slim glass partitions, glass railings, shower cubicles, wardrobe profile doors, pleated mosquito mesh and invisible grills. Based in Nashik, serving all of Maharashtra.",
   slogan: BUSINESS_INFO.slogan,
   telephone: BUSINESS_INFO.phones.map((phone) => phone.schemaTelephone),
   email: BUSINESS_INFO.email,
@@ -17,7 +28,33 @@ export const LOCAL_BUSINESS_SCHEMA = {
     addressRegion: BUSINESS_INFO.address.region,
     addressCountry: BUSINESS_INFO.address.country,
   },
+  areaServed: AREA_SERVED,
+  knowsAbout: PRODUCTS.map((product) => product.title),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Glass and aluminium solutions",
+    itemListElement: PRODUCTS.map((product) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: product.title,
+        url: `${SITE_URL}/${product.slug}`,
+      },
+    })),
+  },
 };
+
+export function buildFaqSchema(items: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
 
 export function getRelatedProducts(
   currentId: string,
@@ -73,25 +110,13 @@ export function buildProductSchemas(product: ProductItem) {
     "@type": "Service",
     name: product.title,
     description: product.metaDescription,
-    areaServed: "Nashik, Maharashtra",
-    provider: {
-      "@type": "LocalBusiness",
-      name: BUSINESS_INFO.name,
-    },
+    url: `${SITE_URL}/${product.slug}`,
+    serviceType: product.title,
+    areaServed: AREA_SERVED,
+    provider: { "@id": `${SITE_URL}/#business` },
   };
 
-  const faq = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: product.faqs.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
+  const faq = buildFaqSchema(product.faqs);
 
   const breadcrumb = {
     "@context": "https://schema.org",

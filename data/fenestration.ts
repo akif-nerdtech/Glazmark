@@ -1,3 +1,5 @@
+import { SERVICE_AREA_SAMPLE } from "@/data/business";
+
 export interface FeatureItem {
   title: string;
   description: string;
@@ -52,7 +54,7 @@ export interface AccordionItem {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "facade",
-    eyebrow: "GLAZMARK FENESTRATION · NASHIK",
+    eyebrow: "GLAZMARK FENESTRATION · NASHIK · MAHARASHTRA",
     heading: "A considered exterior, in glass and ACP.",
     description:
       "Facade glazing and ACP cladding planned around your building and site requirements.",
@@ -65,7 +67,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "wardrobe",
-    eyebrow: "GLAZMARK FENESTRATION · NASHIK",
+    eyebrow: "GLAZMARK FENESTRATION · NASHIK · MAHARASHTRA",
     heading: "Wardrobe doors made to suit your space.",
     description:
       "Slim aluminium profiles with glass or panel inserts, sized for your wardrobe opening.",
@@ -78,7 +80,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "partition",
-    eyebrow: "GLAZMARK FENESTRATION · NASHIK",
+    eyebrow: "GLAZMARK FENESTRATION · NASHIK · MAHARASHTRA",
     heading: "Separate a room without losing the light.",
     description:
       "Slim glass partitions for offices and homes, with layouts to suit the space.",
@@ -91,7 +93,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "railing",
-    eyebrow: "GLAZMARK FENESTRATION · NASHIK",
+    eyebrow: "GLAZMARK FENESTRATION · NASHIK · MAHARASHTRA",
     heading: "A clear edge for balconies and terraces.",
     description:
       "Glass railing options planned around your setting, fixing type and project needs.",
@@ -104,7 +106,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "shower",
-    eyebrow: "GLAZMARK FENESTRATION · NASHIK",
+    eyebrow: "GLAZMARK FENESTRATION · NASHIK · MAHARASHTRA",
     heading: "A shower enclosure that fits your bathroom.",
     description:
       "Choose a straight, corner or L-shaped cubicle to make better use of the available space.",
@@ -117,7 +119,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "mesh",
-    eyebrow: "GLAZMARK FENESTRATION · NASHIK",
+    eyebrow: "GLAZMARK FENESTRATION · NASHIK · MAHARASHTRA",
     heading: "Fresh air, with a finer barrier.",
     description:
       "Pleated mesh keeps insects out and folds neatly aside when you want the opening clear.",
@@ -130,7 +132,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "grill",
-    eyebrow: "GLAZMARK FENESTRATION · NASHIK",
+    eyebrow: "GLAZMARK FENESTRATION · NASHIK · MAHARASHTRA",
     heading: "A low-profile barrier for open views.",
     description:
       "Stainless steel invisible grills add a discreet barrier to balconies and windows.",
@@ -143,13 +145,13 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
 ];
 
-export const PRODUCTS: ProductItem[] = [
+const BASE_PRODUCTS: ProductItem[] = [
   {
     id: "glass-facade",
     slug: "glass-facade-nashik",
-    metaTitle: "Glass Facade Solutions in Nashik | Glazmark",
+    metaTitle: "Glass Facade Solutions in Nashik & Maharashtra | Glazmark",
     metaDescription:
-      "Structural glazing, curtain wall and aluminium-supported glass facades for residential and commercial buildings in Nashik.",
+      "Structural glazing, curtain wall and aluminium-supported glass facades for residential and commercial buildings in Nashik and across Maharashtra.",
     title: "Glass Facade",
     shortDescription:
       "Modern glass facade systems that bring daylight, weather protection and a premium exterior to homes and commercial buildings.",
@@ -274,16 +276,16 @@ export const PRODUCTS: ProductItem[] = [
         id: "facade-nashik",
         question: "Where can I get glass facade solutions in Nashik?",
         answer:
-          "Contact Glazmark Fenestration to discuss glass facade requirements for your residential or commercial construction project in Nashik.",
+          "Contact Glazmark Fenestration to discuss glass facade requirements for your residential or commercial construction project in Nashik and across Maharashtra.",
       },
     ],
   },
   {
     id: "acp-cladding",
     slug: "acp-cladding-nashik",
-    metaTitle: "ACP Cladding & Panelling Work in Nashik | Glazmark",
+    metaTitle: "ACP Cladding & Panelling Work in Nashik & Maharashtra | Glazmark",
     metaDescription:
-      "Aluminium composite panel (ACP) elevation, cladding and wall panelling for homes, shop fronts and commercial buildings in Nashik.",
+      "Aluminium composite panel (ACP) elevation, cladding and wall panelling for homes, shop fronts and commercial buildings in Nashik and across Maharashtra.",
     title: "ACP Cladding & Panelling",
     shortDescription:
       "Aluminium composite panel cladding for elevations, shop fronts and interior walls: modern, weather resistant and low maintenance.",
@@ -402,16 +404,16 @@ export const PRODUCTS: ProductItem[] = [
         id: "acp-nashik",
         question: "Does Glazmark Fenestration install ACP in Nashik?",
         answer:
-          "Yes. We offer ACP cladding and panelling for residential and commercial projects in Nashik. Enquire about design options, fabrication and installation for your project.",
+          "Yes. We offer ACP cladding and panelling for residential and commercial projects in Nashik and across Maharashtra. Enquire about design options, fabrication and installation for your project.",
       },
     ],
   },
   {
     id: "wardrobe-profile-door",
     slug: "wardrobe-profile-doors-nashik",
-    metaTitle: "Wardrobe Profile Door in Nashik | Glazmark",
+    metaTitle: "Wardrobe Profile Door in Nashik & Maharashtra | Glazmark",
     metaDescription:
-      "Slim aluminium profile shutters with glass for modern wardrobes and walk-in closets. Nashik.",
+      "Slim aluminium profile shutters with glass for modern wardrobes and walk-in closets in Nashik and across Maharashtra.",
     title: "Wardrobe Profile Door",
     shortDescription:
       "Slim aluminium profile shutters with glass for modern wardrobes and walk-in closets.",
@@ -481,9 +483,9 @@ export const PRODUCTS: ProductItem[] = [
   {
     id: "slim-glass-partitions",
     slug: "slim-glass-partitions-nashik",
-    metaTitle: "Slim Glass Partition in Nashik | Glazmark",
+    metaTitle: "Slim Glass Partition in Nashik & Maharashtra | Glazmark",
     metaDescription:
-      "Slim aluminium frame glass partitions for offices, cabins and homes in Nashik. Modern space division that keeps the light.",
+      "Slim aluminium frame glass partitions for offices, cabins and homes in Nashik and across Maharashtra. Modern space division that keeps the light.",
     title: "Slim Glass Partition",
     shortDescription:
       "Slim aluminium frame glass partitions that divide offices and homes while keeping interiors bright and open.",
@@ -615,16 +617,16 @@ export const PRODUCTS: ProductItem[] = [
         id: "partition-nashik",
         question: "Where can I get slim glass partitions in Nashik?",
         answer:
-          "Contact Glazmark Fenestration for slim glass partition solutions for your residential or commercial project in Nashik.",
+          "Contact Glazmark Fenestration for slim glass partition solutions for your residential or commercial project in Nashik and across Maharashtra.",
       },
     ],
   },
   {
     id: "premium-glass-railings",
     slug: "glass-railings-nashik",
-    metaTitle: "Premium Glass Railing in Nashik | Glazmark",
+    metaTitle: "Premium Glass Railing in Nashik & Maharashtra | Glazmark",
     metaDescription:
-      "Modern balcony, staircase and frameless glass railings for homes and commercial projects in Nashik. Enquire today.",
+      "Modern balcony, staircase and frameless glass railings for homes and commercial projects in Nashik and across Maharashtra. Enquire today.",
     title: "Premium Glass Railing",
     shortDescription:
       "Toughened or laminated safety glass railings for balconies, staircases and terraces, with an open view and a modern finish.",
@@ -794,16 +796,16 @@ export const PRODUCTS: ProductItem[] = [
         id: "railing-nashik",
         question: "Where can I get premium glass railing in Nashik?",
         answer:
-          "Contact Glazmark Fenestration for customised glass railing solutions for residential and commercial projects in Nashik.",
+          "Contact Glazmark Fenestration for customised glass railing solutions for residential and commercial projects in Nashik and across Maharashtra.",
       },
     ],
   },
   {
     id: "bathroom-shower-cubicles",
     slug: "shower-cubicles-nashik",
-    metaTitle: "Bathroom Shower Cubicles in Nashik | Glazmark",
+    metaTitle: "Bathroom Shower Cubicles in Nashik & Maharashtra | Glazmark",
     metaDescription:
-      "Frameless, semi-frameless and framed glass shower cubicles for homes, hotels and commercial bathrooms in Nashik.",
+      "Frameless, semi-frameless and framed glass shower cubicles for homes, hotels and commercial bathrooms in Nashik and across Maharashtra.",
     title: "Bathroom Shower Cubicles",
     shortDescription:
       "Toughened glass shower enclosures, frameless, semi-frameless or framed, that keep bathrooms dry and elegant.",
@@ -933,16 +935,16 @@ export const PRODUCTS: ProductItem[] = [
         id: "shower-nashik",
         question: "Where can I buy premium shower cubicles in Nashik?",
         answer:
-          "Contact Glazmark Fenestration for customised bathroom shower cubicle solutions in Nashik.",
+          "Contact Glazmark Fenestration for customised bathroom shower cubicle solutions in Nashik and across Maharashtra.",
       },
     ],
   },
   {
     id: "pleated-mosquito-mesh",
     slug: "pleated-mosquito-mesh-nashik",
-    metaTitle: "Pleated Mosquito Mesh in Nashik | Glazmark",
+    metaTitle: "Pleated Mosquito Mesh in Nashik & Maharashtra | Glazmark",
     metaDescription:
-      "Space-saving pleated mosquito mesh for sliding doors, balconies and windows in Nashik. Fresh air in, insects out.",
+      "Space-saving pleated mosquito mesh for sliding doors, balconies and windows in Nashik and across Maharashtra. Fresh air in, insects out.",
     title: "Pleated Mosquito Mesh",
     shortDescription:
       "Space-saving folding insect screens for doors, balconies and windows: fresh air and light in, mosquitoes out.",
@@ -1072,9 +1074,9 @@ export const PRODUCTS: ProductItem[] = [
   {
     id: "invisible-grills",
     slug: "invisible-grills-nashik",
-    metaTitle: "Invisible Grills in Nashik | Glazmark",
+    metaTitle: "Invisible Grills in Nashik & Maharashtra | Glazmark",
     metaDescription:
-      "High-tensile stainless steel invisible grills for balconies and windows in Nashik. Safety with an unobstructed view.",
+      "High-tensile stainless steel invisible grills for balconies and windows in Nashik and across Maharashtra. Safety with an unobstructed view.",
     title: "Invisible Grills",
     shortDescription:
       "High-tensile stainless steel cable grills that add balcony and window safety without blocking the view.",
@@ -1189,11 +1191,24 @@ export const PRODUCTS: ProductItem[] = [
         id: "grill-nashik",
         question: "Where can I get invisible grills in Nashik?",
         answer:
-          "Contact Glazmark Fenestration for invisible grill solutions in Nashik, including customisation and installation.",
+          "Contact Glazmark Fenestration for invisible grill solutions in Nashik and across Maharashtra, including customisation and installation.",
       },
     ],
   },
 ];
+
+// Every product answers the "do you work in my city?" question (AEO for Maharashtra-wide searches).
+export const PRODUCTS: ProductItem[] = BASE_PRODUCTS.map((product) => ({
+  ...product,
+  faqs: [
+    ...product.faqs,
+    {
+      id: `${product.id}-maharashtra`,
+      question: `Do you provide ${product.title.toLowerCase()} outside Nashik, across Maharashtra?`,
+      answer: `Yes. Glazmark Fenestration is based in Nashik and takes on ${product.title.toLowerCase()} projects across Maharashtra, including ${SERVICE_AREA_SAMPLE}. Share your city and project details for a site visit and quotation.`,
+    },
+  ],
+}));
 
 export const PROCESS_STEPS = [
   {
@@ -1225,7 +1240,7 @@ export const FAQ_ITEMS: AccordionItem[] = [
     id: "location",
     question: "Where is Glazmark Fenestration located?",
     answer:
-      "We are based in Nashik, Maharashtra, and work on projects across Nashik and nearby regions.",
+      "We are based in Nashik and take on projects across Maharashtra, including Mumbai, Thane, Navi Mumbai, Pune, Chhatrapati Sambhajinagar (Aurangabad), Nagpur, Kolhapur and Ahilyanagar (Ahmednagar).",
   },
   {
     id: "projects",

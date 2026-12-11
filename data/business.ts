@@ -24,6 +24,39 @@ export const BUSINESS_INFO = {
   },
 } as const;
 
+/** Maharashtra regions and cities we take projects in. Office stays Nashik-only (see address). */
+export const SERVICE_REGIONS = [
+  {
+    region: "Nashik & North Maharashtra",
+    cities: ["Nashik", "Malegaon", "Sinnar", "Igatpuri", "Dhule", "Jalgaon", "Nandurbar"],
+  },
+  {
+    region: "Mumbai Metropolitan Region",
+    cities: ["Mumbai", "Thane", "Navi Mumbai", "Kalyan-Dombivli", "Vasai-Virar", "Panvel", "Palghar"],
+  },
+  {
+    region: "Pune & Western Maharashtra",
+    cities: ["Pune", "Pimpri-Chinchwad", "Ahilyanagar (Ahmednagar)", "Shirdi", "Satara", "Sangli", "Kolhapur", "Solapur"],
+  },
+  {
+    region: "Marathwada",
+    cities: ["Chhatrapati Sambhajinagar (Aurangabad)", "Jalna", "Beed", "Latur", "Nanded", "Dharashiv (Osmanabad)"],
+  },
+  {
+    region: "Vidarbha",
+    cities: ["Nagpur", "Amravati", "Akola", "Wardha", "Chandrapur", "Yavatmal"],
+  },
+  {
+    region: "Konkan",
+    cities: ["Raigad", "Alibag", "Ratnagiri", "Sindhudurg"],
+  },
+] as const;
+
+export const SERVICE_CITIES = SERVICE_REGIONS.flatMap((r) => r.cities);
+
+export const SERVICE_AREA_SAMPLE =
+  "Mumbai, Thane, Navi Mumbai, Pune, Chhatrapati Sambhajinagar (Aurangabad), Nagpur and Kolhapur";
+
 export const BUSINESS_ADDRESS = `${BUSINESS_INFO.address.locality}, ${BUSINESS_INFO.address.region}`;
 
 export const BUSINESS_PHONE_SUMMARY = BUSINESS_INFO.phones

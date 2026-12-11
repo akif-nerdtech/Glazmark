@@ -39,7 +39,7 @@ export function QuoteForm({
   const uid = useId();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [location, setLocation] = useState("Nashik");
+  const [location, setLocation] = useState("");
   // Only a product counts as already chosen; other entry points start with nothing selected.
   const [solution, setSolution] = useState(
     isProduct(initialTopic) ? initialTopic : "",
@@ -251,6 +251,7 @@ export function QuoteForm({
                 id={`${uid}-location`}
                 type="text"
                 value={location}
+                placeholder="City, e.g. Nashik, Pune, Mumbai"
                 onChange={(e) => {
                   setLocation(e.target.value);
                   setSubmissionUnavailable(false);
