@@ -55,7 +55,7 @@ export default function AboutPageClient() {
               <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#475467]">
                 Glazmark Fenestration is a Nashik business providing premium
                 glass and aluminium solutions for residential and commercial
-                projects, from the facade of a building to the partitions,
+                projects across Maharashtra, from the facade of a building to the partitions,
                 railings and doors inside it.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-3">

@@ -24,7 +24,7 @@ export default function ProductsPageClient() {
             PRODUCTS
           </p>
           <h1 className="mt-1.5 text-2xl sm:text-3xl lg:text-[34px] font-bold text-navy-primary leading-tight">
-            Glass and Aluminium Products in Nashik
+            Glass and Aluminium Products in Nashik & Maharashtra
           </h1>
           <p className="mt-2.5 text-xs sm:text-sm text-[#475467] max-w-md leading-relaxed">
             Eight solutions for building exteriors and interiors. Choose one to

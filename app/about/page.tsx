@@ -4,14 +4,14 @@ import AboutPageClient from "@/components/AboutPageClient";
 export const metadata: Metadata = {
   title: "About Glazmark Fenestration, Nashik",
   description:
-    "Meet Glazmark Fenestration, glass and aluminium solutions for residential and commercial projects.",
+    "Meet Glazmark Fenestration, glass and aluminium solutions for residential and commercial projects across Maharashtra.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About Glazmark Fenestration, Nashik",
     description:
-      "Meet Glazmark Fenestration, glass and aluminium solutions for residential and commercial projects.",
+      "Meet Glazmark Fenestration, glass and aluminium solutions for residential and commercial projects across Maharashtra.",
     url: "/about",
     siteName: "Glazmark Fenestration",
     locale: "en_IN",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Glazmark Fenestration, Nashik",
     description:
-      "Meet Glazmark Fenestration, glass and aluminium solutions for residential and commercial projects.",
+      "Meet Glazmark Fenestration, glass and aluminium solutions for residential and commercial projects across Maharashtra.",
     images: ["/images/hero-partition.jpg"],
   },
 };

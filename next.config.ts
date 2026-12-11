@@ -17,6 +17,15 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/brochure",
+        destination: "/glazmark-fenestration-brochure.pdf",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {

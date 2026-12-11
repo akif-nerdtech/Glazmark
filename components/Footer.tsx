@@ -25,6 +25,7 @@ const COMPANY_LINKS = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Products" },
   { href: "/about", label: "About Us" },
+  { href: "/service-areas", label: "Service Areas" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -106,7 +107,7 @@ export default function Footer({
             />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
               Glass facades, ACP cladding, partitions, railings and more: custom
-              fenestration with professional installation across Nashik.
+              fenestration with professional installation across Maharashtra, from our base in Nashik.
             </p>
           </div>
 
