@@ -170,8 +170,18 @@ export default function Footer({
 
       <div className="border-t border-white/10">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-400">
-          <p>&copy; {BUSINESS_INFO.name}. Photos are illustrative.</p>
-          <p>Serving {BUSINESS_INFO.address.locality} and nearby regions</p>
+          <p>&copy; {BUSINESS_INFO.name}. All rights reserved.</p>
+          <p>
+            Designed by{" "}
+            <a
+              href="https://www.nerdtechsoftwares.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 transition-colors hover:text-white"
+            >
+              Nerdtech
+            </a>
+          </p>
         </div>
       </div>
     </footer>
