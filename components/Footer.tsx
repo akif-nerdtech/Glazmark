@@ -111,7 +111,7 @@ export default function Footer({
             </p>
           </div>
 
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <h3 className={heading}>Products</h3>
             <ul className="mt-4 grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-2.5">
               {PRODUCTS.map((product) => (
@@ -137,7 +137,7 @@ export default function Footer({
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-4">
             <h3 className={heading}>Contact</h3>
             <ul className="mt-4 space-y-3.5 text-sm text-slate-300">
               <li className="flex gap-3">
