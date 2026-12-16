@@ -41,7 +41,7 @@ export default function ProductsPageClient() {
               />
             ))}
 
-            <article className="reveal sm:col-span-2 lg:col-span-4 bg-navy-primary text-white rounded-lg p-6 shadow-[0_6px_20px_rgba(10,22,40,0.16)] flex flex-col justify-center items-start">
+            <article className="reveal sm:col-span-2 lg:col-span-3 bg-navy-primary text-white rounded-lg p-6 shadow-[0_6px_20px_rgba(10,22,40,0.16)] flex flex-col justify-center items-start">
               <h2 className="text-base sm:text-lg font-bold leading-snug">
                 Need something custom?
               </h2>
