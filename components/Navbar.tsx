@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { PRODUCTS } from "@/data/fenestration";
 import { BUSINESS_INFO, whatsappHref } from "@/data/business";
 import { ArrowRightIcon, MenuIcon, PhoneIcon, XIcon } from "lucide-react";
-import { WhatsAppIcon } from "@/components/Icons";
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/Icons";
 
 interface NavbarProps {
   onOpenQuote: (topic?: string) => void;
@@ -103,20 +103,40 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="md:hidden inline-flex items-center justify-center p-2 rounded-md text-navy-primary hover:bg-[#F4F6F8] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent"
-        >
-          {mobileOpen ? (
-            <XIcon className="h-6 w-6" aria-hidden="true" />
-          ) : (
-            <MenuIcon className="h-6 w-6" aria-hidden="true" />
-          )}
-        </button>
+        <div className="flex items-center gap-1 md:-ml-3">
+          <a
+            href={BUSINESS_INFO.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GLAZMARK on Facebook"
+            className="press inline-flex h-11 w-11 items-center justify-center rounded-lg text-navy-primary hover:bg-[#F4F6F8] hover:text-[#1877F2] transition-colors"
+          >
+            <FacebookIcon className="h-5 w-5" />
+          </a>
+          <a
+            href={BUSINESS_INFO.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GLAZMARK on Instagram"
+            className="press inline-flex h-11 w-11 items-center justify-center rounded-lg text-navy-primary hover:bg-[#F4F6F8] hover:text-[#E4405F] transition-colors"
+          >
+            <InstagramIcon className="h-5 w-5" />
+          </a>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="md:hidden inline-flex items-center justify-center p-2 rounded-md text-navy-primary hover:bg-[#F4F6F8] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent"
+          >
+            {mobileOpen ? (
+              <XIcon className="h-6 w-6" aria-hidden="true" />
+            ) : (
+              <MenuIcon className="h-6 w-6" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
