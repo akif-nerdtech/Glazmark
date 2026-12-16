@@ -102,7 +102,7 @@ export default function Footer({
               src="/images/glazmark-logo-footer.png"
               alt={BUSINESS_INFO.name}
               width={1400}
-              height={412}
+              height={338}
               className="h-16 sm:h-[72px] w-auto object-contain"
             />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">

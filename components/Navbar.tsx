@@ -58,7 +58,7 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
             src="/images/glazmark-logo-nav.png"
             alt="GLAZMARK"
             width={1200}
-            height={281}
+            height={290}
             className="h-8 sm:h-10 w-auto object-contain"
           />
         </Link>
