@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PRODUCTS } from "@/data/fenestration";
 import { BUSINESS_INFO, whatsappHref } from "@/data/business";
-import { ArrowRightIcon, MenuIcon, PhoneIcon, XIcon } from "lucide-react";
+import { ArrowRightIcon, DownloadIcon, MenuIcon, PhoneIcon, XIcon } from "lucide-react";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/Icons";
 
 interface NavbarProps {
@@ -65,7 +65,7 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-9"
+          className="hidden lg:flex items-center gap-6 xl:gap-9"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeHref === link.href;
@@ -74,7 +74,7 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative py-1 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-teal-accent after:transition-transform ${
+                className={`relative whitespace-nowrap py-1 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-teal-accent after:transition-transform ${
                   isActive
                     ? "text-teal-accent font-semibold after:scale-x-100"
                     : "font-medium text-navy-primary/85 hover:text-teal-accent after:scale-x-0"
@@ -86,10 +86,10 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <a
             href={BUSINESS_INFO.phones[0].href}
-            className="press inline-flex items-center gap-2 border border-navy-primary/20 text-navy-primary hover:bg-[#F4F6F8] text-sm font-semibold px-5 py-3 rounded-lg transition-colors"
+            className="press hidden xl:inline-flex items-center gap-2 border border-navy-primary/20 text-navy-primary hover:bg-[#F4F6F8] text-sm font-semibold px-5 py-3 rounded-lg transition-colors"
           >
             <PhoneIcon className="h-4 w-4" />
             Call us
@@ -97,13 +97,22 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
           <button
             type="button"
             onClick={() => onOpenQuote("General Consultation")}
-            className="press bg-teal-accent hover:bg-teal-hover text-white text-sm font-semibold px-6 py-3 rounded-lg transition-colors cursor-pointer"
+            className="press whitespace-nowrap bg-teal-accent hover:bg-teal-hover text-white text-sm font-semibold px-5 xl:px-6 py-3 rounded-lg transition-colors cursor-pointer"
           >
             Get a Quote
           </button>
+          <a
+            href="/glazmark-fenestration-brochure.pdf"
+            download="GLAZMARK-Brochure.pdf"
+            aria-label="Download brochure"
+            className="press inline-flex items-center gap-2 bg-navy-primary hover:bg-navy-primary/90 text-white text-sm font-semibold px-3.5 xl:px-5 py-3 rounded-lg transition-colors"
+          >
+            <DownloadIcon className="h-4 w-4" />
+            <span className="hidden xl:inline">Brochure</span>
+          </a>
         </div>
 
-        <div className="flex items-center gap-1 md:-ml-3">
+        <div className="flex items-center gap-1 lg:-ml-3">
           <a
             href={BUSINESS_INFO.facebook}
             target="_blank"
@@ -128,7 +137,7 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="md:hidden inline-flex items-center justify-center p-2 rounded-md text-navy-primary hover:bg-[#F4F6F8] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent"
+            className="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-navy-primary hover:bg-[#F4F6F8] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent"
           >
             {mobileOpen ? (
               <XIcon className="h-6 w-6" aria-hidden="true" />
@@ -142,7 +151,7 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="menu-in md:hidden fixed inset-x-0 top-16 bottom-0 z-50 flex flex-col overflow-y-auto bg-white"
+          className="menu-in lg:hidden fixed inset-x-0 top-16 sm:top-[76px] bottom-0 z-50 flex flex-col overflow-y-auto bg-white"
         >
           <nav aria-label="Mobile Navigation" className="px-4 pt-4">
             {NAV_LINKS.map((link, i) => {
@@ -219,6 +228,14 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
               Get a Quote
               <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
             </button>
+            <a
+              href="/glazmark-fenestration-brochure.pdf"
+              download="GLAZMARK-Brochure.pdf"
+              className="press col-span-2 inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-navy-primary/20 bg-white text-sm font-semibold text-navy-primary"
+            >
+              <DownloadIcon className="h-4 w-4" aria-hidden="true" />
+              Download Brochure
+            </a>
             <a
               href={BUSINESS_INFO.phones[0].href}
               className="press inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#D0D5DD] bg-white text-sm font-semibold text-navy-primary"
