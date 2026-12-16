@@ -10,7 +10,7 @@ import {
   whatsappHref,
 } from "@/data/business";
 import { ArrowRightIcon, DownloadIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
-import { WhatsAppIcon } from "@/components/Icons";
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/Icons";
 
 interface FooterProps {
   onOpenQuote: (topic?: string) => void;
@@ -117,6 +117,26 @@ export default function Footer({
               <DownloadIcon className="h-4 w-4" />
               Download Brochure
             </a>
+            <div className="mt-4 flex gap-3">
+              <a
+                href={BUSINESS_INFO.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GLAZMARK on Facebook"
+                className="press inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 text-white transition-colors hover:border-teal-accent hover:text-teal-accent"
+              >
+                <FacebookIcon />
+              </a>
+              <a
+                href={BUSINESS_INFO.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GLAZMARK on Instagram"
+                className="press inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 text-white transition-colors hover:border-teal-accent hover:text-teal-accent"
+              >
+                <InstagramIcon />
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-3">

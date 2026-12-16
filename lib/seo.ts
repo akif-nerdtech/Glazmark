@@ -21,6 +21,7 @@ export const LOCAL_BUSINESS_SCHEMA = {
   description:
     "Fenestration and glass solutions: glass facades, ACP cladding, aluminium fins, glass railings, slim glass partitions, wardrobe profile doors, shower cubicles, invisible grills and pleated mosquito mesh. Based in Nashik, serving all of Maharashtra.",
   slogan: BUSINESS_INFO.slogan,
+  sameAs: [BUSINESS_INFO.facebook, BUSINESS_INFO.instagram],
   telephone: BUSINESS_INFO.phones.map((phone) => phone.schemaTelephone),
   email: BUSINESS_INFO.email,
   address: {

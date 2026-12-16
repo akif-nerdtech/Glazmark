@@ -16,6 +16,8 @@ export const BUSINESS_INFO = {
   // ponytail: assumes WhatsApp is on the primary number; change here if not.
   whatsapp: "918983631496",
   email: "sales@glazmark.com",
+  facebook: "https://www.facebook.com/share/1ckxkRtPL5/",
+  instagram: "https://www.instagram.com/glazmarkfenestration/",
   // Only the city is published (no street address).
   address: {
     locality: "Nashik",
