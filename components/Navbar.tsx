@@ -214,7 +214,7 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
           </div>
 
           <div
-            className="menu-in mt-auto border-t border-[#E4E7EC] bg-[#F8FAFC] px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] grid grid-cols-2 gap-2"
+            className="menu-in sticky bottom-0 mt-auto border-t border-[#E4E7EC] bg-[#F8FAFC] px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] grid grid-cols-3 gap-2"
             style={{ animationDelay: "240ms" }}
           >
             <button
@@ -223,19 +223,11 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
                 setMobileOpen(false);
                 onOpenQuote("General Consultation");
               }}
-              className="press col-span-2 inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-navy-primary text-sm font-semibold text-white cursor-pointer"
+              className="press col-span-3 inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-navy-primary text-sm font-semibold text-white cursor-pointer"
             >
               Get a Quote
               <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
             </button>
-            <a
-              href="/glazmark-fenestration-brochure.pdf"
-              download="GLAZMARK-Brochure.pdf"
-              className="press col-span-2 inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-navy-primary/20 bg-white text-sm font-semibold text-navy-primary"
-            >
-              <DownloadIcon className="h-4 w-4" aria-hidden="true" />
-              Download Brochure
-            </a>
             <a
               href={BUSINESS_INFO.phones[0].href}
               className="press inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#D0D5DD] bg-white text-sm font-semibold text-navy-primary"
@@ -254,6 +246,14 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
             >
               <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
               WhatsApp
+            </a>
+            <a
+              href="/glazmark-fenestration-brochure.pdf"
+              download="GLAZMARK-Brochure.pdf"
+              className="press inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#D0D5DD] bg-white text-sm font-semibold text-navy-primary"
+            >
+              <DownloadIcon className="h-4 w-4 text-teal-hover" aria-hidden="true" />
+              Brochure
             </a>
           </div>
         </div>

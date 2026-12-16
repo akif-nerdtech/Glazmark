@@ -65,6 +65,25 @@ export const BUSINESS_PHONE_SUMMARY = BUSINESS_INFO.phones
   .map((phone) => phone.display)
   .join(" or ");
 
+export const BUSINESS_HOURS = "Monday – Saturday, 9:30 AM to 7:00 PM";
+
+// ponytail: ignores public holidays; add a date list here if needed.
+/** True during business hours in India time (Mon–Sat, 9:30–19:00 IST), whatever the visitor's own time zone. */
+export function isOpenNowIST(now = new Date()) {
+  const part = (type: string) =>
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(now)
+      .find((p) => p.type === type)!.value;
+  const minutes = Number(part("hour")) * 60 + Number(part("minute"));
+  return part("weekday") !== "Sun" && minutes >= 9 * 60 + 30 && minutes < 19 * 60;
+}
+
 export const whatsappHref = (topic?: string) =>
   `https://wa.me/${BUSINESS_INFO.whatsapp}?text=${encodeURIComponent(
     topic
