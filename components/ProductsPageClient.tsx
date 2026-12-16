@@ -27,11 +27,11 @@ export default function ProductsPageClient() {
             Glass and Aluminium Products in Nashik & Maharashtra
           </h1>
           <p className="mt-2.5 text-xs sm:text-sm text-[#475467] max-w-md leading-relaxed">
-            Eight solutions for building exteriors and interiors. Choose one to
+            Nine solutions for building exteriors and interiors. Choose one to
             see features, uses and answers to common questions.
           </p>
 
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {PRODUCTS.map((product) => (
               <ProductCard
                 key={product.id}

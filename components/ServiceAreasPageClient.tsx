@@ -32,10 +32,11 @@ export default function ServiceAreasPageClient({
             Glass &amp; Aluminium Work Across Maharashtra
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#475467]">
-            Glazmark Fenestration is based in Nashik and takes on residential
+            GLAZMARK is based in Nashik and takes on residential
             and commercial projects across Maharashtra: glass facades, ACP
-            cladding, slim glass partitions, glass railings, shower cubicles,
-            wardrobe profile doors, pleated mosquito mesh and invisible grills.
+            cladding, aluminium fins, glass railings, slim glass partitions,
+            wardrobe profile doors, shower cubicles, invisible grills and
+            pleated mosquito mesh.
           </p>
 
           <section aria-labelledby="regions" className="mt-10">

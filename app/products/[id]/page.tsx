@@ -21,7 +21,7 @@ export async function generateMetadata({
   const { id } = await params;
   const product = PRODUCTS.find((item) => item.id === id);
   if (!product) {
-    return { title: "Product Not Found | Glazmark Fenestration" };
+    return { title: "Product Not Found | GLAZMARK" };
   }
   return buildProductMetadata(product, { indexable: false });
 }

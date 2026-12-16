@@ -1,5 +1,5 @@
 export const BUSINESS_INFO = {
-  name: "Glazmark Fenestration",
+  name: "GLAZMARK",
   slogan: "From Exterior Envelope to Interior Elegance.",
   phones: [
     {
@@ -15,7 +15,7 @@ export const BUSINESS_INFO = {
   ],
   // ponytail: assumes WhatsApp is on the primary number; change here if not.
   whatsapp: "918983631496",
-  email: "sales@glazmarkfenestration.com",
+  email: "sales@glazmark.com",
   // Only the city is published (no street address).
   address: {
     locality: "Nashik",

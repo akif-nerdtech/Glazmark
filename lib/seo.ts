@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PRODUCTS, type ProductItem } from "@/data/fenestration";
 import { BUSINESS_INFO, SERVICE_CITIES } from "@/data/business";
 
-export const SITE_URL = "https://www.glazmarkfenestration.com";
+export const SITE_URL = "https://www.glazmark.com";
 
 const AREA_SERVED = [
   { "@type": "State", name: "Maharashtra" },
@@ -18,7 +18,7 @@ export const LOCAL_BUSINESS_SCHEMA = {
   logo: `${SITE_URL}/images/glazmark-logo.png`,
   image: `${SITE_URL}/images/hero-facade.jpg`,
   description:
-    "Glass facades, ACP cladding, slim glass partitions, glass railings, shower cubicles, wardrobe profile doors, pleated mosquito mesh and invisible grills. Based in Nashik, serving all of Maharashtra.",
+    "Glass facades, ACP cladding, aluminium fins, glass railings, slim glass partitions, wardrobe profile doors, shower cubicles, invisible grills and pleated mosquito mesh. Based in Nashik, serving all of Maharashtra.",
   slogan: BUSINESS_INFO.slogan,
   telephone: BUSINESS_INFO.phones.map((phone) => phone.schemaTelephone),
   email: BUSINESS_INFO.email,
@@ -85,7 +85,7 @@ export function buildProductMetadata(
       title: product.metaTitle,
       description: product.metaDescription,
       url: `/${product.slug}`,
-      siteName: "Glazmark Fenestration",
+      siteName: "GLAZMARK",
       locale: "en_IN",
       type: "website",
       images: [

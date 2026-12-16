@@ -21,14 +21,7 @@ export interface ProductItem {
   applicationsList: string[];
   projectTypes: string;
   specs?: { label: string; value: string }[];
-  /**
-   * Gallery photos, different from the main image. *-0 files are Glazmark's own illustrative images;
-   * the rest are free Unsplash License photos (unsplash.com/photos/<id>): facade 1523477593243,
-   * 1621831337128, 1763121379548; acp 1488972685288, 1759898897021, 1784889491737; wardrobe 1792270219156;
-   * partition 1706074740295, 1705909773171, 1637665637343, 1658799501561; railing 1758862528822,
-   * 1762545444269, 1766156181041, 1785632662301; shower 1771929662486, 1771239048293, 1571781418606;
-   * mesh 1789857431858, 1758998222336.
-   */
+  /** Gallery photos, different from the main image: client-supplied project photos, enhanced (2x upscale, denoise, contrast). */
   gallery?: { src: string; alt: string }[];
   faqs: AccordionItem[];
 }
@@ -54,7 +47,7 @@ export interface AccordionItem {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "facade",
-    eyebrow: "GLAZMARK FENESTRATION · NASHIK · MAHARASHTRA",
+    eyebrow: "GLAZMARK · NASHIK · MAHARASHTRA",
     heading: "A considered exterior, in glass and ACP.",
     description:
       "Facade glazing and ACP cladding planned around your building and site requirements.",
@@ -66,34 +59,8 @@ export const HERO_SLIDES: HeroSlide[] = [
       "Commercial building exterior with blue structural glass curtain wall facade",
   },
   {
-    id: "wardrobe",
-    eyebrow: "GLAZMARK FENESTRATION · NASHIK · MAHARASHTRA",
-    heading: "Wardrobe doors made to suit your space.",
-    description:
-      "Slim aluminium profiles with glass or panel inserts, sized for your wardrobe opening.",
-    primaryCta: "Get Consultation",
-    secondaryCta: "Explore Products",
-    label: "Wardrobe Profile Door",
-    image: "/images/product-wardrobe.jpg",
-    imageAlt:
-      "Modern walk-in wardrobe featuring sleek dark aluminium-framed glass profile doors",
-  },
-  {
-    id: "partition",
-    eyebrow: "GLAZMARK FENESTRATION · NASHIK · MAHARASHTRA",
-    heading: "Separate a room without losing the light.",
-    description:
-      "Slim glass partitions for offices and homes, with layouts to suit the space.",
-    primaryCta: "Get Consultation",
-    secondaryCta: "Explore Products",
-    label: "Slim Glass Partition",
-    image: "/images/hero-partition.jpg",
-    imageAlt:
-      "Modern corporate conference room with floor-to-ceiling slim framed glass partitions",
-  },
-  {
     id: "railing",
-    eyebrow: "GLAZMARK FENESTRATION · NASHIK · MAHARASHTRA",
+    eyebrow: "GLAZMARK · NASHIK · MAHARASHTRA",
     heading: "A clear edge for balconies and terraces.",
     description:
       "Glass railing options planned around your setting, fixing type and project needs.",
@@ -105,8 +72,34 @@ export const HERO_SLIDES: HeroSlide[] = [
       "Luxury balcony terrace with frameless glass railing balustrade at golden hour",
   },
   {
+    id: "partition",
+    eyebrow: "GLAZMARK · NASHIK · MAHARASHTRA",
+    heading: "Separate a room without losing the light.",
+    description:
+      "Slim glass partitions for offices and homes, with layouts to suit the space.",
+    primaryCta: "Get Consultation",
+    secondaryCta: "Explore Products",
+    label: "Slim Glass Partition",
+    image: "/images/hero-partition.jpg",
+    imageAlt:
+      "Modern corporate conference room with floor-to-ceiling slim framed glass partitions",
+  },
+  {
+    id: "wardrobe",
+    eyebrow: "GLAZMARK · NASHIK · MAHARASHTRA",
+    heading: "Wardrobe doors made to suit your space.",
+    description:
+      "Slim aluminium profiles with glass or panel inserts, sized for your wardrobe opening.",
+    primaryCta: "Get Consultation",
+    secondaryCta: "Explore Products",
+    label: "Wardrobe Profile Door",
+    image: "/images/product-wardrobe.jpg",
+    imageAlt:
+      "Modern walk-in wardrobe featuring sleek dark aluminium-framed glass profile doors",
+  },
+  {
     id: "shower",
-    eyebrow: "GLAZMARK FENESTRATION · NASHIK · MAHARASHTRA",
+    eyebrow: "GLAZMARK · NASHIK · MAHARASHTRA",
     heading: "A shower enclosure that fits your bathroom.",
     description:
       "Choose a straight, corner or L-shaped cubicle to make better use of the available space.",
@@ -118,21 +111,8 @@ export const HERO_SLIDES: HeroSlide[] = [
       "Modern luxury bathroom with frameless toughened glass shower cubicle",
   },
   {
-    id: "mesh",
-    eyebrow: "GLAZMARK FENESTRATION · NASHIK · MAHARASHTRA",
-    heading: "Fresh air, with a finer barrier.",
-    description:
-      "Pleated mesh keeps insects out and folds neatly aside when you want the opening clear.",
-    primaryCta: "Get Consultation",
-    secondaryCta: "Explore Products",
-    label: "Pleated Mosquito Mesh",
-    image: "/images/product-mesh.jpg",
-    imageAlt:
-      "Modern sliding patio door fitted with pleated mosquito mesh screen",
-  },
-  {
     id: "grill",
-    eyebrow: "GLAZMARK FENESTRATION · NASHIK · MAHARASHTRA",
+    eyebrow: "GLAZMARK · NASHIK · MAHARASHTRA",
     heading: "A low-profile barrier for open views.",
     description:
       "Stainless steel invisible grills add a discreet barrier to balconies and windows.",
@@ -143,13 +123,26 @@ export const HERO_SLIDES: HeroSlide[] = [
     imageAlt:
       "Residential apartment balcony fitted with vertical stainless steel invisible safety grills",
   },
+  {
+    id: "mesh",
+    eyebrow: "GLAZMARK · NASHIK · MAHARASHTRA",
+    heading: "Fresh air, with a finer barrier.",
+    description:
+      "Pleated mesh keeps insects out and folds neatly aside when you want the opening clear.",
+    primaryCta: "Get Consultation",
+    secondaryCta: "Explore Products",
+    label: "Pleated Mosquito Mesh",
+    image: "/images/product-mesh.jpg",
+    imageAlt:
+      "Modern sliding patio door fitted with pleated mosquito mesh screen",
+  },
 ];
 
 const BASE_PRODUCTS: ProductItem[] = [
   {
     id: "glass-facade",
     slug: "glass-facade-nashik",
-    metaTitle: "Glass Facade Solutions in Nashik & Maharashtra | Glazmark",
+    metaTitle: "Glass Facade Solutions in Nashik & Maharashtra | GLAZMARK",
     metaDescription:
       "Structural glazing, curtain wall and aluminium-supported glass facades for residential and commercial buildings in Nashik and across Maharashtra.",
     title: "Glass Facade",
@@ -161,15 +154,27 @@ const BASE_PRODUCTS: ProductItem[] = [
     gallery: [
       {
         src: "/images/gallery/facade-1.jpg",
-        alt: "Angular glass curtain wall reflecting the sky",
+        alt: "Glass curtain wall office block with external aluminium louvres",
       },
       {
         src: "/images/gallery/facade-2.jpg",
-        alt: "Curved high-rise with continuous blue glass facade",
+        alt: "Corner office building wrapped in floor-to-ceiling structural glazing",
       },
       {
         src: "/images/gallery/facade-3.jpg",
-        alt: "Glass facade with deep vertical fins on an office building",
+        alt: "Curved glass curtain wall facade glowing at dusk",
+      },
+      {
+        src: "/images/gallery/facade-4.jpg",
+        alt: "Rounded glass facade on a corner building with a glazed ground floor",
+      },
+      {
+        src: "/images/gallery/facade-5.jpg",
+        alt: "Double-height spider-fitted glass wall looking out over the city",
+      },
+      {
+        src: "/images/gallery/facade-6.jpg",
+        alt: "Corner office building with blue glass curtain wall and rounded mullions",
       },
     ],
     whatIsTitle: "What is a glass facade?",
@@ -276,14 +281,14 @@ const BASE_PRODUCTS: ProductItem[] = [
         id: "facade-nashik",
         question: "Where can I get glass facade solutions in Nashik?",
         answer:
-          "Contact Glazmark Fenestration to discuss glass facade requirements for your residential or commercial construction project in Nashik and across Maharashtra.",
+          "Contact GLAZMARK to discuss glass facade requirements for your residential or commercial construction project in Nashik and across Maharashtra.",
       },
     ],
   },
   {
     id: "acp-cladding",
     slug: "acp-cladding-nashik",
-    metaTitle: "ACP Cladding & Panelling Work in Nashik & Maharashtra | Glazmark",
+    metaTitle: "ACP Cladding & Panelling Work in Nashik & Maharashtra | GLAZMARK",
     metaDescription:
       "Aluminium composite panel (ACP) elevation, cladding and wall panelling for homes, shop fronts and commercial buildings in Nashik and across Maharashtra.",
     title: "ACP Cladding & Panelling",
@@ -295,15 +300,27 @@ const BASE_PRODUCTS: ProductItem[] = [
     gallery: [
       {
         src: "/images/gallery/acp-1.jpg",
-        alt: "Folded metal composite panels wrapping a building exterior",
+        alt: "Grey ACP cladding with a full-height glazed front on a commercial building",
       },
       {
         src: "/images/gallery/acp-2.jpg",
-        alt: "Silver metal cladding on a sharply angled modern building",
+        alt: "Silver and black ACP panels framing a glass curtain wall",
       },
       {
         src: "/images/gallery/acp-3.jpg",
-        alt: "Orange composite panel cladding with dark window openings",
+        alt: "Multi-storey office with grey ACP bands and ribbon windows",
+      },
+      {
+        src: "/images/gallery/acp-4.jpg",
+        alt: "Wood-finish ACP cladding panels on a building exterior",
+      },
+      {
+        src: "/images/gallery/acp-5.jpg",
+        alt: "Beige ACP cladding with a glass corner and vertical louvres",
+      },
+      {
+        src: "/images/gallery/acp-6.jpg",
+        alt: "Bright orange curved ACP cladding on a modern villa",
       },
     ],
     whatIsTitle: "What is ACP (aluminium composite panel)?",
@@ -402,229 +419,161 @@ const BASE_PRODUCTS: ProductItem[] = [
       },
       {
         id: "acp-nashik",
-        question: "Does Glazmark Fenestration install ACP in Nashik?",
+        question: "Does GLAZMARK install ACP in Nashik?",
         answer:
           "Yes. We offer ACP cladding and panelling for residential and commercial projects in Nashik and across Maharashtra. Enquire about design options, fabrication and installation for your project.",
       },
     ],
   },
   {
-    id: "wardrobe-profile-door",
-    slug: "wardrobe-profile-doors-nashik",
-    metaTitle: "Wardrobe Profile Door in Nashik & Maharashtra | Glazmark",
+    id: "aluminium-fins",
+    slug: "aluminium-fins-nashik",
+    metaTitle: "Aluminium Fins in Nashik & Maharashtra | GLAZMARK",
     metaDescription:
-      "Slim aluminium profile shutters with glass for modern wardrobes and walk-in closets in Nashik and across Maharashtra.",
-    title: "Wardrobe Profile Door",
+      "Architectural aluminium facade fins for sun shading, privacy and modern elevations on residential and commercial buildings in Nashik and across Maharashtra.",
+    title: "Aluminium Fins",
     shortDescription:
-      "Slim aluminium profile shutters with glass for modern wardrobes and walk-in closets.",
-    image: "/images/product-wardrobe.jpg",
+      "Architectural aluminium fins for modern elevations, sunlight control and privacy, in custom profiles, colours and finishes.",
+    image: "/images/product-fins.jpg",
     imageAlt:
-      "Modern walk-in wardrobe featuring sleek dark aluminium-framed glass profile doors",
+      "Modern building elevation with dark vertical aluminium fins over a concrete facade",
     gallery: [
       {
-        src: "/images/gallery/wardrobe-0.jpg",
-        alt: "Walk-in wardrobe with lit glass profile doors in a bedroom",
+        src: "/images/gallery/fins-1.jpg",
+        alt: "Office block wrapped in closely spaced vertical aluminium fins",
       },
       {
-        src: "/images/gallery/wardrobe-1.jpg",
-        alt: "Walk-in closet with glass-fronted cabinet doors",
+        src: "/images/gallery/fins-2.jpg",
+        alt: "Residential elevation with beige aluminium fin screens and a pergola",
+      },
+      {
+        src: "/images/gallery/fins-3.jpg",
+        alt: "Black vertical aluminium fins beside grey facade panels",
+      },
+      {
+        src: "/images/gallery/fins-4.jpg",
+        alt: "Tall wood-finish aluminium fin feature wall",
+      },
+      {
+        src: "/images/gallery/fins-5.jpg",
+        alt: "Wood-finish aluminium fins shading a multi-storey building",
+      },
+      {
+        src: "/images/gallery/fins-6.jpg",
+        alt: "Wood-finish vertical fins across apartment balconies",
       },
     ],
-    whatIsTitle: "What is a wardrobe profile door?",
+    whatIsTitle: "What are aluminium fins?",
     whatIsDescription:
-      "A wardrobe profile door is a shutter made of a slim aluminium frame with a glass or panel insert. It can be hinged or sliding, resists swelling from moisture and gives a wardrobe a light, premium look.",
-    featuresHeading: "Why choose wardrobe profile door",
+      "Aluminium fins are architectural elements fixed to a building's exterior to enhance the elevation while providing solar shading, privacy and controlled natural light. We supply customised fins in different sizes, shapes, orientations and finishes, in vertical and horizontal configurations, for facades, windows, balconies and exterior feature walls. Appropriately designed and positioned fins reduce direct sunlight through windows, which can help manage indoor heat gain and improve visual comfort, depending on building orientation and design. Aluminium profiles are lightweight, corrosion resistant and need relatively little maintenance.",
+    featuresHeading: "Key features of aluminium fins",
     features: [
       {
-        title: "Slim frame",
-        description: "Neat edges, less visible metal.",
+        title: "Modern architectural design",
+        description: "Sleek, contemporary styling for building elevations.",
       },
       {
-        title: "Moisture resistant",
-        description: "Aluminium does not swell or warp in damp air.",
+        title: "Sunlight control",
+        description:
+          "Strategically positioned fins minimise direct solar exposure.",
       },
       {
-        title: "Glass choices",
-        description: "Clear, tinted, fluted or frosted.",
+        title: "Customised profiles",
+        description: "Different shapes, dimensions and profile designs.",
       },
       {
-        title: "Made to size",
-        description: "Built to your wardrobe opening.",
+        title: "Premium aluminium",
+        description: "Lightweight construction suited to architectural use.",
+      },
+      {
+        title: "Weather resistance",
+        description: "Good resistance to corrosion and outdoor conditions.",
+      },
+      {
+        title: "Multiple finishes",
+        description: "Powder-coated, anodised and wood-finish options.",
+      },
+      {
+        title: "Vertical & horizontal",
+        description: "Suits different facade concepts and shading needs.",
+      },
+      {
+        title: "Low maintenance",
+        description: "Easier upkeep than many conventional exterior materials.",
+      },
+      {
+        title: "Design flexibility",
+        description: "Integrates with glass facades, windows and cladding.",
+      },
+      {
+        title: "Long-term performance",
+        description: "Durable exterior use with suitable installation.",
       },
     ],
     applicationsList: [
-      "Bedrooms",
-      "Walk-in closets",
-      "Dressing rooms",
-      "Display units",
+      "Bungalows, homes & apartments",
+      "Offices, IT parks & commercial complexes",
+      "Showrooms & retail spaces",
+      "Hotels, resorts & restaurants",
+      "Windows & glass facades",
+      "Architectural feature walls",
     ],
-    projectTypes: "Residential and commercial",
+    projectTypes: "Residential, commercial and hospitality",
     faqs: [
       {
-        id: "wardrobe-hinged-sliding",
-        question: "Sliding or hinged: which is better?",
+        id: "fins-uses",
+        question: "What are aluminium fins used for?",
         answer:
-          "Sliding doors save tight space; hinged doors give full access to the wardrobe in one opening.",
+          "Aluminium fins are architectural elements used to enhance building elevations, control direct sunlight, improve privacy and create modern exterior designs. They are commonly installed on residential and commercial buildings.",
       },
       {
-        id: "wardrobe-existing",
-        question: "Can profile doors fit an existing wardrobe?",
+        id: "fins-types",
+        question: "What types of aluminium fins are available?",
         answer:
-          "Yes. As long as the existing wardrobe carcass is structurally sound and square, we can measure and retrofit custom profile shutters.",
+          "Aluminium fins are available in vertical, horizontal, rectangular, box-shaped, aerofoil and customised profiles. The selection depends on the architectural design and functional requirements.",
       },
       {
-        id: "wardrobe-clutter",
-        question: "Which glass hides clutter best?",
+        id: "fins-exterior",
+        question: "Are aluminium fins suitable for exterior applications?",
         answer:
-          "Fluted (ribbed), frosted, or dark smoked tinted glass obscures the interior while preserving a sleek reflective finish.",
-      },
-    ],
-  },
-  {
-    id: "slim-glass-partitions",
-    slug: "slim-glass-partitions-nashik",
-    metaTitle: "Slim Glass Partition in Nashik & Maharashtra | Glazmark",
-    metaDescription:
-      "Slim aluminium frame glass partitions for offices, cabins and homes in Nashik and across Maharashtra. Modern space division that keeps the light.",
-    title: "Slim Glass Partition",
-    shortDescription:
-      "Slim aluminium frame glass partitions that divide offices and homes while keeping interiors bright and open.",
-    image: "/images/hero-partition.jpg",
-    imageAlt:
-      "Modern corporate conference room enclosed with slim dark-framed glass partitions",
-    gallery: [
-      {
-        src: "/images/gallery/partition-0.jpg",
-        alt: "Slim black-frame glass partition enclosing an office meeting room",
+          "Yes. Aluminium offers corrosion resistance, durability and lightweight construction. Appropriate surface treatment and installation are important for long-term performance.",
       },
       {
-        src: "/images/gallery/partition-1.jpg",
-        alt: "Glass-walled meeting room in an open office",
-      },
-      {
-        src: "/images/gallery/partition-2.jpg",
-        alt: "Private office behind a frameless glass partition",
-      },
-      {
-        src: "/images/gallery/partition-3.jpg",
-        alt: "Office corridor lined with glass partitions",
-      },
-      {
-        src: "/images/gallery/partition-4.jpg",
-        alt: "Bright open office divided by glass walls",
-      },
-    ],
-    whatIsTitle: "What is a slim glass partition?",
-    whatIsDescription:
-      "A slim glass partition is an interior space-dividing system that uses glass panels supported by narrow aluminium profiles. It creates separate areas, such as office cabins, meeting rooms or living and dining zones, while keeping an open, modern look and letting natural light flow through. Glass options, frame finishes, sizes and configurations are chosen to suit each project.",
-    featuresHeading: "Key features of slim glass partitions",
-    features: [
-      {
-        title: "Slim aluminium frame",
-        description: "Sleek profiles with minimal visual obstruction.",
-      },
-      {
-        title: "Premium glass panels",
-        description: "Glass chosen for residential or commercial use.",
-      },
-      {
-        title: "Natural light",
-        description: "Daylight flows freely between divided spaces.",
-      },
-      {
-        title: "Modern aesthetics",
-        description: "Lifts the look of contemporary interiors.",
-      },
-      {
-        title: "Customised designs",
-        description: "Panel sizes, configurations and finishes made to suit.",
-      },
-      {
-        title: "Strong support",
-        description: "Quality aluminium framing gives a stable system.",
-      },
-      {
-        title: "Space optimisation",
-        description: "Separate areas without a congested feel.",
-      },
-      {
-        title: "Easy maintenance",
-        description: "Smooth glass and aluminium are simple to clean.",
-      },
-      {
-        title: "Versatile configurations",
-        description: "Fixed partitions with compatible door options.",
-      },
-      {
-        title: "Professional finish",
-        description: "Made for premium homes and commercial spaces.",
-      },
-    ],
-    applicationsList: [
-      "Office cabins",
-      "Conference & meeting rooms",
-      "Living & dining areas",
-      "Showrooms",
-      "Hotel receptions & lounges",
-      "Commercial buildings",
-      "Interior design projects",
-    ],
-    projectTypes: "Residential and commercial",
-    faqs: [
-      {
-        id: "partition-what",
-        question: "What is a slim glass partition?",
+        id: "fins-custom",
+        question: "Can aluminium fins be customised to the building design?",
         answer:
-          "An interior space-dividing system that uses glass panels supported by narrow aluminium profiles. It creates separate areas while maintaining an open and modern appearance.",
+          "Yes. Dimensions, profile shapes, spacing, orientation, colours and surface finishes can all be customised to project requirements.",
       },
       {
-        id: "partition-benefits",
-        question: "What are the benefits of slim aluminium glass partitions?",
+        id: "fins-heat",
+        question: "Do aluminium fins help reduce heat inside buildings?",
         answer:
-          "A modern appearance, improved natural lighting, efficient use of space, flexible designs and easy maintenance.",
+          "Yes. Properly designed and positioned fins reduce direct solar radiation entering through windows, helping manage indoor heat gain and improve thermal comfort.",
       },
       {
-        id: "partition-glass",
-        question: "Which glass options are available?",
+        id: "fins-finishes",
+        question: "What colours and finishes are available for aluminium fins?",
         answer:
-          "Depending on the system, options include clear toughened glass, laminated glass, frosted glass and tinted glass.",
+          "Depending on the product range, options include powder-coated finishes, anodised finishes, metallic shades and wood-finish appearances. Custom colours can also be discussed.",
       },
       {
-        id: "partition-office",
-        question: "Are slim glass partitions suitable for offices?",
+        id: "fins-price",
+        question: "What is the price of aluminium fins in Nashik?",
         answer:
-          "Yes. They are ideal for office cabins, conference rooms, meeting spaces, reception areas and modern commercial interiors.",
+          "The price depends on profile dimensions, aluminium thickness, design, finish, quantity, installation requirements and project complexity. Contact GLAZMARK for a customised quotation.",
       },
       {
-        id: "partition-custom",
-        question: "Can slim glass partitions be customised?",
+        id: "fins-nashik",
+        question: "Where can I get aluminium fins in Nashik?",
         answer:
-          "Yes. Glass type, thickness, aluminium frame finish, dimensions and configuration can be selected to suit project requirements and system compatibility.",
-      },
-      {
-        id: "partition-home",
-        question: "Are slim glass partitions suitable for homes?",
-        answer:
-          "Absolutely. They can separate living and dining areas, create study spaces, divide kitchens and enhance contemporary home interiors.",
-      },
-      {
-        id: "partition-maintenance",
-        question: "Are slim glass partitions easy to maintain?",
-        answer:
-          "Yes. Regular cleaning with a suitable glass cleaner and a soft cloth keeps them looking good, and the aluminium profiles need minimal routine care.",
-      },
-      {
-        id: "partition-nashik",
-        question: "Where can I get slim glass partitions in Nashik?",
-        answer:
-          "Contact Glazmark Fenestration for slim glass partition solutions for your residential or commercial project in Nashik and across Maharashtra.",
+          "Contact GLAZMARK for customised aluminium fin solutions for residential and commercial projects in Nashik and across Maharashtra.",
       },
     ],
   },
   {
     id: "premium-glass-railings",
     slug: "glass-railings-nashik",
-    metaTitle: "Premium Glass Railing in Nashik & Maharashtra | Glazmark",
+    metaTitle: "Premium Glass Railing in Nashik & Maharashtra | GLAZMARK",
     metaDescription:
       "Modern balcony, staircase and frameless glass railings for homes and commercial projects in Nashik and across Maharashtra. Enquire today.",
     title: "Premium Glass Railing",
@@ -635,24 +584,28 @@ const BASE_PRODUCTS: ProductItem[] = [
       "Premium frameless glass balcony railing on a luxury terrace at sunset",
     gallery: [
       {
-        src: "/images/gallery/railing-0.jpg",
-        alt: "Frameless glass railing on a terrace overlooking the sea at sunset",
-      },
-      {
         src: "/images/gallery/railing-1.jpg",
-        alt: "Glass balcony railing along a building facade",
+        alt: "Staircase with frosted glass railing and steel handrail",
       },
       {
         src: "/images/gallery/railing-2.jpg",
-        alt: "Outdoor staircase with glass railing and wooden deck",
+        alt: "Balcony with glass railing and stainless steel top rail",
       },
       {
         src: "/images/gallery/railing-3.jpg",
-        alt: "Glass railing panels held by stainless steel fittings",
+        alt: "Terrace edge with frameless glass railing on spigots",
       },
       {
         src: "/images/gallery/railing-4.jpg",
-        alt: "High-rise balconies with blue glass railings",
+        alt: "Terrace with frameless glass railing at a new home",
+      },
+      {
+        src: "/images/gallery/railing-5.jpg",
+        alt: "Glass balustrade with stainless steel handrail and standoff posts",
+      },
+      {
+        src: "/images/gallery/railing-6.jpg",
+        alt: "Staircase with black-framed glass railing and step lights",
       },
     ],
     whatIsTitle: "What is a premium glass railing?",
@@ -796,14 +749,247 @@ const BASE_PRODUCTS: ProductItem[] = [
         id: "railing-nashik",
         question: "Where can I get premium glass railing in Nashik?",
         answer:
-          "Contact Glazmark Fenestration for customised glass railing solutions for residential and commercial projects in Nashik and across Maharashtra.",
+          "Contact GLAZMARK for customised glass railing solutions for residential and commercial projects in Nashik and across Maharashtra.",
+      },
+    ],
+  },
+  {
+    id: "slim-glass-partitions",
+    slug: "slim-glass-partitions-nashik",
+    metaTitle: "Slim Glass Partition in Nashik & Maharashtra | GLAZMARK",
+    metaDescription:
+      "Slim aluminium frame glass partitions for offices, cabins and homes in Nashik and across Maharashtra. Modern space division that keeps the light.",
+    title: "Slim Glass Partition",
+    shortDescription:
+      "Slim aluminium frame glass partitions that divide offices and homes while keeping interiors bright and open.",
+    image: "/images/hero-partition.jpg",
+    imageAlt:
+      "Modern corporate conference room enclosed with slim dark-framed glass partitions",
+    gallery: [
+      {
+        src: "/images/gallery/partition-1.jpg",
+        alt: "Black-framed glass office cabin with frosted privacy bands",
+      },
+      {
+        src: "/images/gallery/partition-2.jpg",
+        alt: "Frameless glass partition and door for a private office",
+      },
+      {
+        src: "/images/gallery/partition-3.jpg",
+        alt: "Frosted glass double door with a decorative wave pattern",
+      },
+      {
+        src: "/images/gallery/partition-4.jpg",
+        alt: "Frameless clear glass partition dividing an open office",
+      },
+      {
+        src: "/images/gallery/partition-5.jpg",
+        alt: "Corridor of glass office partitions with frosted film stripes",
+      },
+      {
+        src: "/images/gallery/partition-6.jpg",
+        alt: "Clear glass meeting room partition with a frosted band and pull handle",
+      },
+    ],
+    whatIsTitle: "What is a slim glass partition?",
+    whatIsDescription:
+      "A slim glass partition is an interior space-dividing system that uses glass panels supported by narrow aluminium profiles. It creates separate areas, such as office cabins, meeting rooms or living and dining zones, while keeping an open, modern look and letting natural light flow through. Glass options, frame finishes, sizes and configurations are chosen to suit each project.",
+    featuresHeading: "Key features of slim glass partitions",
+    features: [
+      {
+        title: "Slim aluminium frame",
+        description: "Sleek profiles with minimal visual obstruction.",
+      },
+      {
+        title: "Premium glass panels",
+        description: "Glass chosen for residential or commercial use.",
+      },
+      {
+        title: "Natural light",
+        description: "Daylight flows freely between divided spaces.",
+      },
+      {
+        title: "Modern aesthetics",
+        description: "Lifts the look of contemporary interiors.",
+      },
+      {
+        title: "Customised designs",
+        description: "Panel sizes, configurations and finishes made to suit.",
+      },
+      {
+        title: "Strong support",
+        description: "Quality aluminium framing gives a stable system.",
+      },
+      {
+        title: "Space optimisation",
+        description: "Separate areas without a congested feel.",
+      },
+      {
+        title: "Easy maintenance",
+        description: "Smooth glass and aluminium are simple to clean.",
+      },
+      {
+        title: "Versatile configurations",
+        description: "Fixed partitions with compatible door options.",
+      },
+      {
+        title: "Professional finish",
+        description: "Made for premium homes and commercial spaces.",
+      },
+    ],
+    applicationsList: [
+      "Office cabins",
+      "Conference & meeting rooms",
+      "Living & dining areas",
+      "Showrooms",
+      "Hotel receptions & lounges",
+      "Commercial buildings",
+      "Interior design projects",
+    ],
+    projectTypes: "Residential and commercial",
+    faqs: [
+      {
+        id: "partition-what",
+        question: "What is a slim glass partition?",
+        answer:
+          "An interior space-dividing system that uses glass panels supported by narrow aluminium profiles. It creates separate areas while maintaining an open and modern appearance.",
+      },
+      {
+        id: "partition-benefits",
+        question: "What are the benefits of slim aluminium glass partitions?",
+        answer:
+          "A modern appearance, improved natural lighting, efficient use of space, flexible designs and easy maintenance.",
+      },
+      {
+        id: "partition-glass",
+        question: "Which glass options are available?",
+        answer:
+          "Depending on the system, options include clear toughened glass, laminated glass, frosted glass and tinted glass.",
+      },
+      {
+        id: "partition-office",
+        question: "Are slim glass partitions suitable for offices?",
+        answer:
+          "Yes. They are ideal for office cabins, conference rooms, meeting spaces, reception areas and modern commercial interiors.",
+      },
+      {
+        id: "partition-custom",
+        question: "Can slim glass partitions be customised?",
+        answer:
+          "Yes. Glass type, thickness, aluminium frame finish, dimensions and configuration can be selected to suit project requirements and system compatibility.",
+      },
+      {
+        id: "partition-home",
+        question: "Are slim glass partitions suitable for homes?",
+        answer:
+          "Absolutely. They can separate living and dining areas, create study spaces, divide kitchens and enhance contemporary home interiors.",
+      },
+      {
+        id: "partition-maintenance",
+        question: "Are slim glass partitions easy to maintain?",
+        answer:
+          "Yes. Regular cleaning with a suitable glass cleaner and a soft cloth keeps them looking good, and the aluminium profiles need minimal routine care.",
+      },
+      {
+        id: "partition-nashik",
+        question: "Where can I get slim glass partitions in Nashik?",
+        answer:
+          "Contact GLAZMARK for slim glass partition solutions for your residential or commercial project in Nashik and across Maharashtra.",
+      },
+    ],
+  },
+  {
+    id: "wardrobe-profile-door",
+    slug: "wardrobe-profile-doors-nashik",
+    metaTitle: "Wardrobe Profile Door in Nashik & Maharashtra | GLAZMARK",
+    metaDescription:
+      "Slim aluminium profile shutters with glass for modern wardrobes and walk-in closets in Nashik and across Maharashtra.",
+    title: "Wardrobe Profile Door",
+    shortDescription:
+      "Slim aluminium profile shutters with glass for modern wardrobes and walk-in closets.",
+    image: "/images/product-wardrobe.jpg",
+    imageAlt:
+      "Modern walk-in wardrobe featuring sleek dark aluminium-framed glass profile doors",
+    gallery: [
+      {
+        src: "/images/gallery/wardrobe-1.jpg",
+        alt: "Walk-in wardrobe enclosed in black-framed smoked glass doors",
+      },
+      {
+        src: "/images/gallery/wardrobe-2.jpg",
+        alt: "Floor-to-ceiling fluted glass wardrobe doors in a bedroom",
+      },
+      {
+        src: "/images/gallery/wardrobe-3.jpg",
+        alt: "Fluted glass wardrobe shutters with long brass handles",
+      },
+      {
+        src: "/images/gallery/wardrobe-4.jpg",
+        alt: "Bronze fluted glass wardrobe doors with slim dark profiles",
+      },
+      {
+        src: "/images/gallery/wardrobe-5.jpg",
+        alt: "Textured glass wardrobe doors with slim black handles",
+      },
+      {
+        src: "/images/gallery/wardrobe-6.jpg",
+        alt: "Close-up of a woven-texture glass wardrobe door and handle",
+      },
+    ],
+    whatIsTitle: "What is a wardrobe profile door?",
+    whatIsDescription:
+      "A wardrobe profile door is a shutter made of a slim aluminium frame with a glass or panel insert. It can be hinged or sliding, resists swelling from moisture and gives a wardrobe a light, premium look.",
+    featuresHeading: "Why choose wardrobe profile door",
+    features: [
+      {
+        title: "Slim frame",
+        description: "Neat edges, less visible metal.",
+      },
+      {
+        title: "Moisture resistant",
+        description: "Aluminium does not swell or warp in damp air.",
+      },
+      {
+        title: "Glass choices",
+        description: "Clear, tinted, fluted or frosted.",
+      },
+      {
+        title: "Made to size",
+        description: "Built to your wardrobe opening.",
+      },
+    ],
+    applicationsList: [
+      "Bedrooms",
+      "Walk-in closets",
+      "Dressing rooms",
+      "Display units",
+    ],
+    projectTypes: "Residential and commercial",
+    faqs: [
+      {
+        id: "wardrobe-hinged-sliding",
+        question: "Sliding or hinged: which is better?",
+        answer:
+          "Sliding doors save tight space; hinged doors give full access to the wardrobe in one opening.",
+      },
+      {
+        id: "wardrobe-existing",
+        question: "Can profile doors fit an existing wardrobe?",
+        answer:
+          "Yes. As long as the existing wardrobe carcass is structurally sound and square, we can measure and retrofit custom profile shutters.",
+      },
+      {
+        id: "wardrobe-clutter",
+        question: "Which glass hides clutter best?",
+        answer:
+          "Fluted (ribbed), frosted, or dark smoked tinted glass obscures the interior while preserving a sleek reflective finish.",
       },
     ],
   },
   {
     id: "bathroom-shower-cubicles",
     slug: "shower-cubicles-nashik",
-    metaTitle: "Bathroom Shower Cubicles in Nashik & Maharashtra | Glazmark",
+    metaTitle: "Bathroom Shower Cubicles in Nashik & Maharashtra | GLAZMARK",
     metaDescription:
       "Frameless, semi-frameless and framed glass shower cubicles for homes, hotels and commercial bathrooms in Nashik and across Maharashtra.",
     title: "Bathroom Shower Cubicles",
@@ -814,20 +1000,28 @@ const BASE_PRODUCTS: ProductItem[] = [
       "Modern luxury bathroom with frameless toughened glass shower cubicle",
     gallery: [
       {
-        src: "/images/gallery/shower-0.jpg",
-        alt: "Corner glass shower cubicle with black fittings in a grey bathroom",
-      },
-      {
         src: "/images/gallery/shower-1.jpg",
-        alt: "Frameless glass shower enclosure with marble walls",
+        alt: "Frameless corner glass shower enclosure with marble walls",
       },
       {
         src: "/images/gallery/shower-2.jpg",
-        alt: "Glass shower cubicle in a modern bathroom with vanity",
+        alt: "Black-framed corner shower cubicle in a dark tiled bathroom",
       },
       {
         src: "/images/gallery/shower-3.jpg",
-        alt: "Clear glass shower screen in a tiled bathroom",
+        alt: "Sliding frosted glass shower door on a barn-style track",
+      },
+      {
+        src: "/images/gallery/shower-4.jpg",
+        alt: "Black-framed square shower enclosure beside a wall-hung vanity",
+      },
+      {
+        src: "/images/gallery/shower-5.jpg",
+        alt: "Three-panel black-framed glass shower cubicle",
+      },
+      {
+        src: "/images/gallery/shower-6.jpg",
+        alt: "Frosted glass shower screen in a black frame within a stone niche",
       },
     ],
     whatIsTitle: "What is a bathroom shower cubicle?",
@@ -935,146 +1129,14 @@ const BASE_PRODUCTS: ProductItem[] = [
         id: "shower-nashik",
         question: "Where can I buy premium shower cubicles in Nashik?",
         answer:
-          "Contact Glazmark Fenestration for customised bathroom shower cubicle solutions in Nashik and across Maharashtra.",
-      },
-    ],
-  },
-  {
-    id: "pleated-mosquito-mesh",
-    slug: "pleated-mosquito-mesh-nashik",
-    metaTitle: "Pleated Mosquito Mesh in Nashik & Maharashtra | Glazmark",
-    metaDescription:
-      "Space-saving pleated mosquito mesh for sliding doors, balconies and windows in Nashik and across Maharashtra. Fresh air in, insects out.",
-    title: "Pleated Mosquito Mesh",
-    shortDescription:
-      "Space-saving folding insect screens for doors, balconies and windows: fresh air and light in, mosquitoes out.",
-    image: "/images/product-mesh.jpg",
-    imageAlt:
-      "Modern sliding patio door fitted with pleated mosquito mesh screen",
-    gallery: [
-      {
-        src: "/images/gallery/mesh-0.jpg",
-        alt: "Pleated mosquito mesh on a sliding door opening onto a garden",
-      },
-      {
-        src: "/images/gallery/mesh-1.jpg",
-        alt: "Fine insect mesh screen on a window frame",
-      },
-      {
-        src: "/images/gallery/mesh-2.jpg",
-        alt: "Black-framed windows fitted with insect screens",
-      },
-    ],
-    whatIsTitle: "What is pleated mosquito mesh?",
-    whatIsDescription:
-      "Pleated mosquito mesh, also called folding or retractable pleated mosquito net, is an insect screen with an accordion-style folding design. It slides sideways on a smooth track in a durable aluminium frame and stacks neatly to one side when not in use, leaving the view and access clear. The fine mesh keeps mosquitoes, flies and other insects out while letting fresh air and natural light in. Each system is customised to the size of your door or window.",
-    featuresHeading: "Key features of pleated mosquito mesh",
-    features: [
-      {
-        title: "Space-saving folding",
-        description: "Accordion mesh folds neatly to one side.",
-      },
-      {
-        title: "Insect protection",
-        description: "Keeps mosquitoes, flies and insects out.",
-      },
-      {
-        title: "Smooth sliding",
-        description: "Easy side-to-side movement every day.",
-      },
-      {
-        title: "Aluminium frame",
-        description: "Durable profiles with an elegant finish.",
-      },
-      {
-        title: "Custom dimensions",
-        description: "Made to fit your door and window openings.",
-      },
-      {
-        title: "Ventilation",
-        description: "Fresh air circulates while insects stay out.",
-      },
-      {
-        title: "Clear visibility",
-        description: "Fine mesh keeps the view and daylight.",
-      },
-      {
-        title: "Modern look",
-        description: "Suits contemporary homes and interiors.",
-      },
-      {
-        title: "Easy maintenance",
-        description: "Simple routine cleaning keeps it fresh.",
-      },
-      {
-        title: "Versatile installation",
-        description: "Balconies, sliding doors, windows and wide openings.",
-      },
-    ],
-    applicationsList: [
-      "Balcony doors",
-      "Residential windows",
-      "French doors",
-      "Commercial buildings",
-      "Villas & bungalows",
-      "Interior & architectural projects",
-    ],
-    projectTypes: "Residential and commercial",
-    faqs: [
-      {
-        id: "mesh-what",
-        question: "What is pleated mosquito mesh?",
-        answer:
-          "A retractable insect screen with an accordion-style folding design. It slides horizontally and folds neatly to one side when not needed, helping keep mosquitoes and insects out.",
-      },
-      {
-        id: "mesh-vs-regular",
-        question: "How is it better than a regular mosquito net?",
-        answer:
-          "It has a space-saving folding mechanism, convenient operation and a modern appearance. Unlike a fixed net, you can open and close it whenever you need.",
-      },
-      {
-        id: "mesh-balcony",
-        question: "Can it be installed on balcony sliding doors?",
-        answer:
-          "Yes. It is especially suited to balcony doors, large sliding openings, French doors and other wide openings, subject to site dimensions and system compatibility.",
-      },
-      {
-        id: "mesh-custom",
-        question: "Is it available in customised sizes?",
-        answer:
-          "Yes. Each system is customised to the dimensions and configuration of your doors and windows.",
-      },
-      {
-        id: "mesh-cleaning",
-        question: "Is pleated mosquito mesh easy to maintain?",
-        answer:
-          "Yes. Clean it routinely with a soft brush or gentle cloth to remove dust, and avoid excessive force while operating or cleaning it.",
-      },
-      {
-        id: "mesh-airflow",
-        question: "Does it let in fresh air and sunlight?",
-        answer:
-          "Yes. The mesh lets in ventilation and natural light while helping keep mosquitoes and common insects out.",
-      },
-      {
-        id: "mesh-builders",
-        question: "Is it suitable for architects and builders?",
-        answer:
-          "Absolutely. Its custom sizing and modern folding design suit apartments, villas, commercial buildings and architectural projects.",
-      },
-      {
-        id: "mesh-nashik",
-        question: "Where can I buy pleated mosquito mesh in Nashik?",
-        answer:
-          "Contact Glazmark Fenestration with your door and window dimensions and preferences to receive product details and a quotation.",
+          "Contact GLAZMARK for customised bathroom shower cubicle solutions in Nashik and across Maharashtra.",
       },
     ],
   },
   {
     id: "invisible-grills",
     slug: "invisible-grills-nashik",
-    metaTitle: "Invisible Grills in Nashik & Maharashtra | Glazmark",
+    metaTitle: "Invisible Grills in Nashik & Maharashtra | GLAZMARK",
     metaDescription:
       "High-tensile stainless steel invisible grills for balconies and windows in Nashik and across Maharashtra. Safety with an unobstructed view.",
     title: "Invisible Grills",
@@ -1085,8 +1147,28 @@ const BASE_PRODUCTS: ProductItem[] = [
       "Residential apartment balcony fitted with vertical stainless steel invisible safety grills",
     gallery: [
       {
-        src: "/images/gallery/grill-0.jpg",
-        alt: "Invisible grill cables on a high-rise balcony with a city view",
+        src: "/images/gallery/grill-1.jpg",
+        alt: "Child at a balcony protected by stainless steel invisible grills",
+      },
+      {
+        src: "/images/gallery/grill-2.jpg",
+        alt: "Apartment balcony with invisible grills and an open view",
+      },
+      {
+        src: "/images/gallery/grill-3.jpg",
+        alt: "Sit-out balcony with floor-to-ceiling invisible grill cables",
+      },
+      {
+        src: "/images/gallery/grill-4.jpg",
+        alt: "Invisible grill cables behind a sliding window",
+      },
+      {
+        src: "/images/gallery/grill-5.jpg",
+        alt: "Children at a high-rise balcony with invisible safety grills",
+      },
+      {
+        src: "/images/gallery/grill-6.jpg",
+        alt: "Invisible grills on a balcony overlooking the city at night",
       },
     ],
     whatIsTitle: "What is an invisible grill?",
@@ -1191,7 +1273,143 @@ const BASE_PRODUCTS: ProductItem[] = [
         id: "grill-nashik",
         question: "Where can I get invisible grills in Nashik?",
         answer:
-          "Contact Glazmark Fenestration for invisible grill solutions in Nashik and across Maharashtra, including customisation and installation.",
+          "Contact GLAZMARK for invisible grill solutions in Nashik and across Maharashtra, including customisation and installation.",
+      },
+    ],
+  },
+  {
+    id: "pleated-mosquito-mesh",
+    slug: "pleated-mosquito-mesh-nashik",
+    metaTitle: "Pleated Mosquito Mesh in Nashik & Maharashtra | GLAZMARK",
+    metaDescription:
+      "Space-saving pleated mosquito mesh for sliding doors, balconies and windows in Nashik and across Maharashtra. Fresh air in, insects out.",
+    title: "Pleated Mosquito Mesh",
+    shortDescription:
+      "Space-saving folding insect screens for doors, balconies and windows: fresh air and light in, mosquitoes out.",
+    image: "/images/product-mesh.jpg",
+    imageAlt:
+      "Modern sliding patio door fitted with pleated mosquito mesh screen",
+    gallery: [
+      {
+        src: "/images/gallery/mesh-1.jpg",
+        alt: "Pleated mosquito mesh across a wide sliding patio door",
+      },
+      {
+        src: "/images/gallery/mesh-2.jpg",
+        alt: "Pleated mesh screen on a full-height glass wall facing a garden",
+      },
+      {
+        src: "/images/gallery/mesh-3.jpg",
+        alt: "Close-up of pleated mosquito mesh in a sliding window frame",
+      },
+      {
+        src: "/images/gallery/mesh-4.jpg",
+        alt: "Pleated insect screen pulled across a timber-framed window",
+      },
+    ],
+    whatIsTitle: "What is pleated mosquito mesh?",
+    whatIsDescription:
+      "Pleated mosquito mesh, also called folding or retractable pleated mosquito net, is an insect screen with an accordion-style folding design. It slides sideways on a smooth track in a durable aluminium frame and stacks neatly to one side when not in use, leaving the view and access clear. The fine mesh keeps mosquitoes, flies and other insects out while letting fresh air and natural light in. Each system is customised to the size of your door or window.",
+    featuresHeading: "Key features of pleated mosquito mesh",
+    features: [
+      {
+        title: "Space-saving folding",
+        description: "Accordion mesh folds neatly to one side.",
+      },
+      {
+        title: "Insect protection",
+        description: "Keeps mosquitoes, flies and insects out.",
+      },
+      {
+        title: "Smooth sliding",
+        description: "Easy side-to-side movement every day.",
+      },
+      {
+        title: "Aluminium frame",
+        description: "Durable profiles with an elegant finish.",
+      },
+      {
+        title: "Custom dimensions",
+        description: "Made to fit your door and window openings.",
+      },
+      {
+        title: "Ventilation",
+        description: "Fresh air circulates while insects stay out.",
+      },
+      {
+        title: "Clear visibility",
+        description: "Fine mesh keeps the view and daylight.",
+      },
+      {
+        title: "Modern look",
+        description: "Suits contemporary homes and interiors.",
+      },
+      {
+        title: "Easy maintenance",
+        description: "Simple routine cleaning keeps it fresh.",
+      },
+      {
+        title: "Versatile installation",
+        description: "Balconies, sliding doors, windows and wide openings.",
+      },
+    ],
+    applicationsList: [
+      "Balcony doors",
+      "Residential windows",
+      "French doors",
+      "Commercial buildings",
+      "Villas & bungalows",
+      "Interior & architectural projects",
+    ],
+    projectTypes: "Residential and commercial",
+    faqs: [
+      {
+        id: "mesh-what",
+        question: "What is pleated mosquito mesh?",
+        answer:
+          "A retractable insect screen with an accordion-style folding design. It slides horizontally and folds neatly to one side when not needed, helping keep mosquitoes and insects out.",
+      },
+      {
+        id: "mesh-vs-regular",
+        question: "How is it better than a regular mosquito net?",
+        answer:
+          "It has a space-saving folding mechanism, convenient operation and a modern appearance. Unlike a fixed net, you can open and close it whenever you need.",
+      },
+      {
+        id: "mesh-balcony",
+        question: "Can it be installed on balcony sliding doors?",
+        answer:
+          "Yes. It is especially suited to balcony doors, large sliding openings, French doors and other wide openings, subject to site dimensions and system compatibility.",
+      },
+      {
+        id: "mesh-custom",
+        question: "Is it available in customised sizes?",
+        answer:
+          "Yes. Each system is customised to the dimensions and configuration of your doors and windows.",
+      },
+      {
+        id: "mesh-cleaning",
+        question: "Is pleated mosquito mesh easy to maintain?",
+        answer:
+          "Yes. Clean it routinely with a soft brush or gentle cloth to remove dust, and avoid excessive force while operating or cleaning it.",
+      },
+      {
+        id: "mesh-airflow",
+        question: "Does it let in fresh air and sunlight?",
+        answer:
+          "Yes. The mesh lets in ventilation and natural light while helping keep mosquitoes and common insects out.",
+      },
+      {
+        id: "mesh-builders",
+        question: "Is it suitable for architects and builders?",
+        answer:
+          "Absolutely. Its custom sizing and modern folding design suit apartments, villas, commercial buildings and architectural projects.",
+      },
+      {
+        id: "mesh-nashik",
+        question: "Where can I buy pleated mosquito mesh in Nashik?",
+        answer:
+          "Contact GLAZMARK with your door and window dimensions and preferences to receive product details and a quotation.",
       },
     ],
   },
@@ -1205,7 +1423,7 @@ export const PRODUCTS: ProductItem[] = BASE_PRODUCTS.map((product) => ({
     {
       id: `${product.id}-maharashtra`,
       question: `Do you provide ${product.title.toLowerCase()} outside Nashik, across Maharashtra?`,
-      answer: `Yes. Glazmark Fenestration is based in Nashik and takes on ${product.title.toLowerCase()} projects across Maharashtra, including ${SERVICE_AREA_SAMPLE}. Share your city and project details for a site visit and quotation.`,
+      answer: `Yes. GLAZMARK is based in Nashik and takes on ${product.title.toLowerCase()} projects across Maharashtra, including ${SERVICE_AREA_SAMPLE}. Share your city and project details for a site visit and quotation.`,
     },
   ],
 }));
@@ -1232,13 +1450,13 @@ export const PROCESS_STEPS = [
 export const FAQ_ITEMS: AccordionItem[] = [
   {
     id: "services",
-    question: "Which services does Glazmark Fenestration offer?",
+    question: "Which services does GLAZMARK offer?",
     answer:
-      "Glass facades, ACP cladding and panelling, wardrobe profile doors, slim glass partitions, premium glass railings, bathroom shower cubicles, pleated mosquito mesh and invisible grills: from the outside of a building to the interiors.",
+      "Glass facades, ACP cladding and panelling, aluminium fins, premium glass railings, slim glass partitions, wardrobe profile doors, bathroom shower cubicles, invisible grills and pleated mosquito mesh: from the outside of a building to the interiors.",
   },
   {
     id: "location",
-    question: "Where is Glazmark Fenestration located?",
+    question: "Where is GLAZMARK located?",
     answer:
       "We are based in Nashik and take on projects across Maharashtra, including Mumbai, Thane, Navi Mumbai, Pune, Chhatrapati Sambhajinagar (Aurangabad), Nagpur, Kolhapur and Ahilyanagar (Ahmednagar).",
   },

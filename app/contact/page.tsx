@@ -3,28 +3,28 @@ import ContactPageClient from "@/components/ContactPageClient";
 import { BUSINESS_INFO } from "@/data/business";
 
 export const metadata: Metadata = {
-  title: "Contact Glazmark Fenestration | Nashik, Maharashtra",
+  title: "Contact GLAZMARK | Nashik, Maharashtra",
   description: `Call ${BUSINESS_INFO.phones[0].display} or email ${BUSINESS_INFO.email} for a quotation.`,
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: "Contact Glazmark Fenestration | Nashik, Maharashtra",
+    title: "Contact GLAZMARK | Nashik, Maharashtra",
     description: `Call ${BUSINESS_INFO.phones[0].display} or email ${BUSINESS_INFO.email} for a quotation.`,
     url: "/contact",
-    siteName: "Glazmark Fenestration",
+    siteName: "GLAZMARK",
     locale: "en_IN",
     type: "website",
     images: [
       {
         url: "/images/hero-facade.jpg",
-        alt: "Contact Glazmark Fenestration in Nashik",
+        alt: "Contact GLAZMARK in Nashik",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Glazmark Fenestration | Nashik, Maharashtra",
+    title: "Contact GLAZMARK | Nashik, Maharashtra",
     description: `Call ${BUSINESS_INFO.phones[0].display} or email ${BUSINESS_INFO.email} for a quotation.`,
     images: ["/images/hero-facade.jpg"],
   },

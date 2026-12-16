@@ -19,6 +19,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Domain migration: every path on the old domain 308s to the same path on glazmark.com.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(www\\.)?glazmarkfenestration\\.com" }],
+        destination: "https://www.glazmark.com/:path*",
+        permanent: true,
+      },
       {
         source: "/brochure",
         destination: "/glazmark-fenestration-brochure.pdf",
