@@ -20,7 +20,6 @@ export interface ProductItem {
   features: FeatureItem[];
   applicationsList: string[];
   projectTypes: string;
-  specs?: { label: string; value: string }[];
   /** Gallery photos, different from the main image: client-supplied project photos, enhanced (2x upscale, denoise, contrast). */
   gallery?: { src: string; alt: string }[];
   faqs: AccordionItem[];
@@ -614,7 +613,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     featuresHeading: "Key features of premium glass railings",
     features: [
       {
-        title: "Toughened safety glass",
+        title: "Toughened / laminated safety glass",
         description: "Strength and safety when built to applicable standards.",
       },
       {
@@ -663,45 +662,6 @@ const BASE_PRODUCTS: ProductItem[] = [
       "Luxury villas & duplexes",
     ],
     projectTypes: "Residential and commercial",
-    specs: [
-      {
-        label: "Glass type",
-        value: "Toughened / laminated safety glass",
-      },
-      {
-        label: "Glass thickness",
-        value: "10 mm, 12 mm, 15 mm or as per engineering requirements",
-      },
-      {
-        label: "Glass finish",
-        value: "Clear, tinted, frosted",
-      },
-      {
-        label: "Railing design",
-        value: "Frameless, semi-frameless, post-based",
-      },
-      {
-        label: "Supporting material",
-        value: "Stainless steel / aluminium",
-      },
-      {
-        label: "Hardware options",
-        value: "Clamps, spigots, channels, brackets",
-      },
-      {
-        label: "Mounting options",
-        value: "Top-mounted / side-mounted",
-      },
-      {
-        label: "Application",
-        value: "Indoor and outdoor",
-      },
-      {
-        label: "Note",
-        value:
-          "Specifications are indicative. Final glass thickness, height, hardware and fixing are set by site conditions, applicable codes and structural engineering.",
-      },
-    ],
     faqs: [
       {
         id: "railing-what",

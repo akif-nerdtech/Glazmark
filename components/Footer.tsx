@@ -9,7 +9,7 @@ import {
   BUSINESS_ADDRESS,
   whatsappHref,
 } from "@/data/business";
-import { ArrowRightIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
+import { ArrowRightIcon, DownloadIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 import { WhatsAppIcon } from "@/components/Icons";
 
 interface FooterProps {
@@ -102,13 +102,21 @@ export default function Footer({
               src="/images/glazmark-logo-footer.png"
               alt={BUSINESS_INFO.name}
               width={1400}
-              height={412}
+              height={338}
               className="h-16 sm:h-[72px] w-auto object-contain"
             />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
               Glass facades, ACP cladding, partitions, railings and more: custom
               fenestration with professional installation across Maharashtra, from our base in Nashik.
             </p>
+            <a
+              href="/glazmark-fenestration-brochure.pdf"
+              download="GLAZMARK-Brochure.pdf"
+              className="press mt-6 inline-flex h-11 items-center gap-2 rounded-lg border border-white/20 px-4 text-sm font-semibold text-white transition-colors hover:border-teal-accent hover:text-teal-accent"
+            >
+              <DownloadIcon className="h-4 w-4" />
+              Download Brochure
+            </a>
           </div>
 
           <div className="lg:col-span-3">

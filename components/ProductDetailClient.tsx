@@ -54,7 +54,6 @@ export default function ProductDetailClient({
       value: BUSINESS_ADDRESS,
     },
     { label: "Project types", value: product.projectTypes },
-    ...(product.specs ?? []),
     { label: "Includes", value: "Custom solution, supply and installation" },
     {
       label: "Contact",
