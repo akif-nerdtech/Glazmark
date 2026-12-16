@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { MessageCircleQuestionMarkIcon, XIcon } from "lucide-react";
 import { PRODUCTS } from "@/data/fenestration";
-import { BUSINESS_INFO } from "@/data/business";
+import { BUSINESS_HOURS, BUSINESS_INFO, isOpenNowIST } from "@/data/business";
 import { validateEnquiry } from "@/lib/validation";
 
 const FORMSPREE_URL = "https://formspree.io/f/xdezekqo";
@@ -52,6 +52,7 @@ export function QuoteForm({
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">(
     "idle",
   );
+  const [afterHours, setAfterHours] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const skipFocus = useRef(!autoFocus);
 
@@ -97,6 +98,7 @@ export function QuoteForm({
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      setAfterHours(!isOpenNowIST());
       setStatus("sent");
       const w = window as unknown as { dataLayer?: unknown[] };
       w.dataLayer?.push({ event: "generate_lead", solution });
@@ -150,7 +152,30 @@ export function QuoteForm({
         />
       </div>
 
-      {status === "sent" ? (
+      {status === "sent" && afterHours ? (
+        <div
+          role="status"
+          className="step-in mt-6 space-y-2 rounded-lg bg-[#EAF8F5] border border-[#BFE8DF] p-5 text-xs leading-relaxed text-[#475467]"
+        >
+          <p className="text-sm font-semibold text-navy-primary">
+            Thank you for contacting GLAZMARK FENESTRATION.
+          </p>
+          <p>
+            We have received your message. Our team is currently unavailable.
+          </p>
+          <p>We will get back to you as soon as possible during business hours.</p>
+          <p>
+            <span className="font-semibold text-navy-primary">Business Hours:</span>{" "}
+            {BUSINESS_HOURS}.
+          </p>
+          <p>Thank you for your patience!</p>
+          <p className="font-semibold text-navy-primary">
+            GLAZMARK FENESTRATION
+            <br />
+            <span className="font-normal text-[#475467]">Nashik, Maharashtra.</span>
+          </p>
+        </div>
+      ) : status === "sent" ? (
         <div
           role="status"
           className="step-in mt-6 rounded-lg bg-[#EAF8F5] border border-[#BFE8DF] p-5"
