@@ -14,11 +14,12 @@ export const LOCAL_BUSINESS_SCHEMA = {
   "@type": "HomeAndConstructionBusiness",
   "@id": `${SITE_URL}/#business`,
   name: BUSINESS_INFO.name,
+  alternateName: ["GLAZMARK Fenestration", "Glazmark Fenestration"],
   url: SITE_URL,
   logo: `${SITE_URL}/images/glazmark-logo.png`,
   image: `${SITE_URL}/images/hero-facade.jpg`,
   description:
-    "Glass facades, ACP cladding, aluminium fins, glass railings, slim glass partitions, wardrobe profile doors, shower cubicles, invisible grills and pleated mosquito mesh. Based in Nashik, serving all of Maharashtra.",
+    "Fenestration and glass solutions: glass facades, ACP cladding, aluminium fins, glass railings, slim glass partitions, wardrobe profile doors, shower cubicles, invisible grills and pleated mosquito mesh. Based in Nashik, serving all of Maharashtra.",
   slogan: BUSINESS_INFO.slogan,
   telephone: BUSINESS_INFO.phones.map((phone) => phone.schemaTelephone),
   email: BUSINESS_INFO.email,
@@ -85,7 +86,7 @@ export function buildProductMetadata(
       title: product.metaTitle,
       description: product.metaDescription,
       url: `/${product.slug}`,
-      siteName: "GLAZMARK",
+      siteName: "GLAZMARK Fenestration",
       locale: "en_IN",
       type: "website",
       images: [
