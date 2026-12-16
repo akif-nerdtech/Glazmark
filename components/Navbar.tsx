@@ -52,11 +52,11 @@ export default function Navbar({ onOpenQuote }: NavbarProps) {
         <Link
           href="/"
           className="inline-flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent rounded"
-          aria-label="Glazmark Fenestration Home"
+          aria-label="GLAZMARK Home"
         >
           <Image
             src="/images/glazmark-logo-nav.png"
-            alt="Glazmark Fenestration"
+            alt="GLAZMARK"
             width={1200}
             height={281}
             className="h-8 sm:h-10 w-auto object-contain"

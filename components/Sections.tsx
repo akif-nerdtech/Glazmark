@@ -21,7 +21,7 @@ export default function Sections({ onOpenQuote }: SectionsProps) {
             Our products and services
           </h2>
 
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {PRODUCTS.map((product) => (
               <ProductCard
                 key={product.id}

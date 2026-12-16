@@ -4,7 +4,7 @@ import { SERVICE_AREA_SAMPLE } from "@/data/business";
 import type { AccordionItem } from "@/data/fenestration";
 import { buildFaqSchema } from "@/lib/seo";
 
-const title = "Service Areas Across Maharashtra | Glazmark Fenestration";
+const title = "Service Areas Across Maharashtra | GLAZMARK";
 const description =
   "Glass facades, ACP cladding, glass railings, partitions and more across Maharashtra: Mumbai, Thane, Pune, Nashik, Aurangabad, Nagpur, Kolhapur and beyond.";
 
@@ -16,10 +16,10 @@ export const metadata: Metadata = {
     title,
     description,
     url: "/service-areas",
-    siteName: "Glazmark Fenestration",
+    siteName: "GLAZMARK",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/images/hero-facade.jpg", alt: "Glass facade by Glazmark Fenestration" }],
+    images: [{ url: "/images/hero-facade.jpg", alt: "Glass facade by GLAZMARK" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const FAQS: AccordionItem[] = [
   {
     id: "where",
-    question: "Which areas of Maharashtra does Glazmark Fenestration serve?",
+    question: "Which areas of Maharashtra does GLAZMARK serve?",
     answer: `We are based in Nashik and take on projects across Maharashtra, including ${SERVICE_AREA_SAMPLE}, as well as North Maharashtra, Marathwada, Vidarbha and the Konkan.`,
   },
   {

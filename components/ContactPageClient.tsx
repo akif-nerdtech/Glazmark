@@ -19,7 +19,7 @@ export default function ContactPageClient() {
             CONTACT
           </p>
           <h1 className="mt-1.5 text-2xl sm:text-3xl lg:text-[34px] font-bold text-navy-primary leading-tight">
-            Contact Glazmark Fenestration in Nashik
+            Contact GLAZMARK in Nashik
           </h1>
 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

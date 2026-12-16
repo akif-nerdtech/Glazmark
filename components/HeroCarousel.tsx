@@ -56,7 +56,7 @@ export default function HeroCarousel({
   return (
     <section
       id="home"
-      aria-label="Glazmark Fenestration Featured Solutions"
+      aria-label="GLAZMARK Featured Solutions"
       // Pause only for a mouse hover or keyboard focus. On touch screens a tap also fires
       // pointerenter and focuses the button, which used to stop the slides for good on mobile.
       onPointerEnter={(event) =>

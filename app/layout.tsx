@@ -11,18 +11,18 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Glass Facade & Railings in Nashik & Maharashtra | Glazmark",
+  title: "Glass Facade & Railings in Nashik & Maharashtra | GLAZMARK",
   description:
     "Glass facade, ACP work, railings, partitions, shower cubicles, mosquito mesh and invisible grills. Based in Nashik, serving Mumbai, Pune and all of Maharashtra.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Glass Facade & Railings in Nashik & Maharashtra | Glazmark",
+    title: "Glass Facade & Railings in Nashik & Maharashtra | GLAZMARK",
     description:
       "Glass facade, ACP work, railings, partitions, shower cubicles, mosquito mesh and invisible grills. Based in Nashik, serving Mumbai, Pune and all of Maharashtra.",
     url: "/",
-    siteName: "Glazmark Fenestration",
+    siteName: "GLAZMARK",
     locale: "en_IN",
     type: "website",
     images: [
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
         url: "/images/hero-facade.jpg",
         width: 1200,
         height: 675,
-        alt: "Glazmark Fenestration glass facade building exterior in Nashik",
+        alt: "GLAZMARK glass facade building exterior in Nashik",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Glass Facade & Railings in Nashik & Maharashtra | Glazmark",
+    title: "Glass Facade & Railings in Nashik & Maharashtra | GLAZMARK",
     description:
       "Glass facade, ACP work, railings, partitions, shower cubicles, mosquito mesh and invisible grills. Based in Nashik, serving Mumbai, Pune and all of Maharashtra.",
     images: ["/images/hero-facade.jpg"],
